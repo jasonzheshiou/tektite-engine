@@ -1,0 +1,5 @@
+benefit,default rate
+Death,interpolated in table, clamped at the ends
+CI,8.9960
+TPD,2.2067
+IP,12.5206

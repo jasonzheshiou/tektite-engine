@@ -1,0 +1,44 @@
+[
+ {
+  "name": "calibration_to_claim_targets_baseline.csv",
+  "sha256": "c36cde9339980c54b86b15c609db099d1169d8665b563d8e147a455be11cea51",
+  "bytes": 133,
+  "kept_from": "your bytes"
+ },
+ {
+  "name": "default_rates_outside_the_table_ages_baseline.csv",
+  "sha256": "516ea2848dea8e2cefb79dfde4c17391961d88cc0c8a136d9d64eabd044ae1a5",
+  "bytes": 118,
+  "kept_from": "your bytes"
+ },
+ {
+  "name": "gender_factors_baseline.csv",
+  "sha256": "61f3e0c4a4def4275a44805617e6af8b51e9df25669fa5c3f7241e389b64ffaa",
+  "bytes": 67,
+  "kept_from": "your bytes"
+ },
+ {
+  "name": "incidence_curves_by_attained_age_baseline.csv",
+  "sha256": "d0e95c47b90e5e0c2c4d95a16d9f1fb88cbe12ed250c77a26fb0a39aff0117e0",
+  "bytes": 560,
+  "kept_from": "your bytes"
+ },
+ {
+  "name": "occupation_multipliers_baseline.csv",
+  "sha256": "6046107c1ce036fd3bcafc239bc7ee7872ad44d5a984fc97a9242dc1a7c17a19",
+  "bytes": 421,
+  "kept_from": "your bytes"
+ },
+ {
+  "name": "assumed_ip_recovery_curves_baseline.csv",
+  "sha256": "a5f22344333fc42cee81cd557d1b6513a15b2ca4bb0169a07b3ba72d90b2295f",
+  "bytes": 5603,
+  "kept_from": "your bytes"
+ },
+ {
+  "name": "assumption_curves_baseline.csv",
+  "sha256": "a7cad26738b45acfa72c8afef941b477e76907dd86615abb5931d0e57c8d2fc9",
+  "bytes": 205,
+  "kept_from": "your bytes"
+ }
+]

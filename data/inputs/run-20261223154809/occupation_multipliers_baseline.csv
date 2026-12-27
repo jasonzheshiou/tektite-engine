@@ -1,0 +1,8 @@
+class,Death,CI,TPD,IP
+Occupation — Professional,0.60,0.70,0.70,1.20
+Occupation — White Collar,1.00,1.00,1.00,1.00
+Occupation — Light Manual,1.30,1.20,1.40,1.10
+Occupation — Blue Collar,1.60,1.40,2.00,1.20
+Occupation — Heavy Manual,2.20,1.80,3.00,1.40
+Occupation — Hazardous,3.50,2.50,4.50,1.60
+Occupation — Homemaker,0.90,0.85,1.20,0.50
