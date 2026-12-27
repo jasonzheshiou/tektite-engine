@@ -1,0 +1,2161 @@
+Benefit,Diagnosis,DurationMonth,AssumedRate
+IP Termination,Cancer,0,0.075
+IP Termination,Cancer,1,0.07272727273
+IP Termination,Cancer,2,0.07045454545
+IP Termination,Cancer,3,0.06818181818
+IP Termination,Cancer,4,0.06590909091
+IP Termination,Cancer,5,0.06363636364
+IP Termination,Cancer,6,0.06136363636
+IP Termination,Cancer,7,0.05909090909
+IP Termination,Cancer,8,0.05681818182
+IP Termination,Cancer,9,0.05454545455
+IP Termination,Cancer,10,0.05227272727
+IP Termination,Cancer,11,0.05
+IP Termination,Cancer,12,0.035
+IP Termination,Cancer,13,0.03409090909
+IP Termination,Cancer,14,0.03318181818
+IP Termination,Cancer,15,0.03227272727
+IP Termination,Cancer,16,0.03136363636
+IP Termination,Cancer,17,0.03045454545
+IP Termination,Cancer,18,0.02954545455
+IP Termination,Cancer,19,0.02863636364
+IP Termination,Cancer,20,0.02772727273
+IP Termination,Cancer,21,0.02681818182
+IP Termination,Cancer,22,0.02590909091
+IP Termination,Cancer,23,0.025
+IP Termination,Cancer,24,0.007
+IP Termination,Cancer,25,0.006914285714
+IP Termination,Cancer,26,0.006828571429
+IP Termination,Cancer,27,0.006742857143
+IP Termination,Cancer,28,0.006657142857
+IP Termination,Cancer,29,0.006571428571
+IP Termination,Cancer,30,0.006485714286
+IP Termination,Cancer,31,0.0064
+IP Termination,Cancer,32,0.006314285714
+IP Termination,Cancer,33,0.006228571429
+IP Termination,Cancer,34,0.006142857143
+IP Termination,Cancer,35,0.006057142857
+IP Termination,Cancer,36,0.005971428571
+IP Termination,Cancer,37,0.005885714286
+IP Termination,Cancer,38,0.0058
+IP Termination,Cancer,39,0.005714285714
+IP Termination,Cancer,40,0.005628571429
+IP Termination,Cancer,41,0.005542857143
+IP Termination,Cancer,42,0.005457142857
+IP Termination,Cancer,43,0.005371428571
+IP Termination,Cancer,44,0.005285714286
+IP Termination,Cancer,45,0.0052
+IP Termination,Cancer,46,0.005114285714
+IP Termination,Cancer,47,0.005028571429
+IP Termination,Cancer,48,0.004942857143
+IP Termination,Cancer,49,0.004857142857
+IP Termination,Cancer,50,0.004771428571
+IP Termination,Cancer,51,0.004685714286
+IP Termination,Cancer,52,0.0046
+IP Termination,Cancer,53,0.004514285714
+IP Termination,Cancer,54,0.004428571429
+IP Termination,Cancer,55,0.004342857143
+IP Termination,Cancer,56,0.004257142857
+IP Termination,Cancer,57,0.004171428571
+IP Termination,Cancer,58,0.004085714286
+IP Termination,Cancer,59,0.004
+IP Termination,Cancer,60,0.003
+IP Termination,Cancer,61,0.003
+IP Termination,Cancer,62,0.003
+IP Termination,Cancer,63,0.003
+IP Termination,Cancer,64,0.003
+IP Termination,Cancer,65,0.003
+IP Termination,Cancer,66,0.003
+IP Termination,Cancer,67,0.003
+IP Termination,Cancer,68,0.003
+IP Termination,Cancer,69,0.003
+IP Termination,Cancer,70,0.003
+IP Termination,Cancer,71,0.003
+IP Termination,Cancer,72,0.003
+IP Termination,Cancer,73,0.003
+IP Termination,Cancer,74,0.003
+IP Termination,Cancer,75,0.003
+IP Termination,Cancer,76,0.003
+IP Termination,Cancer,77,0.003
+IP Termination,Cancer,78,0.003
+IP Termination,Cancer,79,0.003
+IP Termination,Cancer,80,0.003
+IP Termination,Cancer,81,0.003
+IP Termination,Cancer,82,0.003
+IP Termination,Cancer,83,0.003
+IP Termination,Cancer,84,0.003
+IP Termination,Cancer,85,0.003
+IP Termination,Cancer,86,0.003
+IP Termination,Cancer,87,0.003
+IP Termination,Cancer,88,0.003
+IP Termination,Cancer,89,0.003
+IP Termination,Cancer,90,0.003
+IP Termination,Cancer,91,0.003
+IP Termination,Cancer,92,0.003
+IP Termination,Cancer,93,0.003
+IP Termination,Cancer,94,0.003
+IP Termination,Cancer,95,0.003
+IP Termination,Cancer,96,0.003
+IP Termination,Cancer,97,0.003
+IP Termination,Cancer,98,0.003
+IP Termination,Cancer,99,0.003
+IP Termination,Cancer,100,0.003
+IP Termination,Cancer,101,0.003
+IP Termination,Cancer,102,0.003
+IP Termination,Cancer,103,0.003
+IP Termination,Cancer,104,0.003
+IP Termination,Cancer,105,0.003
+IP Termination,Cancer,106,0.003
+IP Termination,Cancer,107,0.003
+IP Termination,Cancer,108,0.003
+IP Termination,Cancer,109,0.003
+IP Termination,Cancer,110,0.003
+IP Termination,Cancer,111,0.003
+IP Termination,Cancer,112,0.003
+IP Termination,Cancer,113,0.003
+IP Termination,Cancer,114,0.003
+IP Termination,Cancer,115,0.003
+IP Termination,Cancer,116,0.003
+IP Termination,Cancer,117,0.003
+IP Termination,Cancer,118,0.003
+IP Termination,Cancer,119,0.003
+IP Termination,Cancer,120,0.003
+IP Termination,Cancer,121,0.003
+IP Termination,Cancer,122,0.003
+IP Termination,Cancer,123,0.003
+IP Termination,Cancer,124,0.003
+IP Termination,Cancer,125,0.003
+IP Termination,Cancer,126,0.003
+IP Termination,Cancer,127,0.003
+IP Termination,Cancer,128,0.003
+IP Termination,Cancer,129,0.003
+IP Termination,Cancer,130,0.003
+IP Termination,Cancer,131,0.003
+IP Termination,Cancer,132,0.003
+IP Termination,Cancer,133,0.003
+IP Termination,Cancer,134,0.003
+IP Termination,Cancer,135,0.003
+IP Termination,Cancer,136,0.003
+IP Termination,Cancer,137,0.003
+IP Termination,Cancer,138,0.003
+IP Termination,Cancer,139,0.003
+IP Termination,Cancer,140,0.003
+IP Termination,Cancer,141,0.003
+IP Termination,Cancer,142,0.003
+IP Termination,Cancer,143,0.003
+IP Termination,Cancer,144,0.003
+IP Termination,Cancer,145,0.003
+IP Termination,Cancer,146,0.003
+IP Termination,Cancer,147,0.003
+IP Termination,Cancer,148,0.003
+IP Termination,Cancer,149,0.003
+IP Termination,Cancer,150,0.003
+IP Termination,Cancer,151,0.003
+IP Termination,Cancer,152,0.003
+IP Termination,Cancer,153,0.003
+IP Termination,Cancer,154,0.003
+IP Termination,Cancer,155,0.003
+IP Termination,Cancer,156,0.003
+IP Termination,Cancer,157,0.003
+IP Termination,Cancer,158,0.003
+IP Termination,Cancer,159,0.003
+IP Termination,Cancer,160,0.003
+IP Termination,Cancer,161,0.003
+IP Termination,Cancer,162,0.003
+IP Termination,Cancer,163,0.003
+IP Termination,Cancer,164,0.003
+IP Termination,Cancer,165,0.003
+IP Termination,Cancer,166,0.003
+IP Termination,Cancer,167,0.003
+IP Termination,Cancer,168,0.003
+IP Termination,Cancer,169,0.003
+IP Termination,Cancer,170,0.003
+IP Termination,Cancer,171,0.003
+IP Termination,Cancer,172,0.003
+IP Termination,Cancer,173,0.003
+IP Termination,Cancer,174,0.003
+IP Termination,Cancer,175,0.003
+IP Termination,Cancer,176,0.003
+IP Termination,Cancer,177,0.003
+IP Termination,Cancer,178,0.003
+IP Termination,Cancer,179,0.003
+IP Termination,Cancer,180,0.003
+IP Termination,Cancer,181,0.003
+IP Termination,Cancer,182,0.003
+IP Termination,Cancer,183,0.003
+IP Termination,Cancer,184,0.003
+IP Termination,Cancer,185,0.003
+IP Termination,Cancer,186,0.003
+IP Termination,Cancer,187,0.003
+IP Termination,Cancer,188,0.003
+IP Termination,Cancer,189,0.003
+IP Termination,Cancer,190,0.003
+IP Termination,Cancer,191,0.003
+IP Termination,Cancer,192,0.003
+IP Termination,Cancer,193,0.003
+IP Termination,Cancer,194,0.003
+IP Termination,Cancer,195,0.003
+IP Termination,Cancer,196,0.003
+IP Termination,Cancer,197,0.003
+IP Termination,Cancer,198,0.003
+IP Termination,Cancer,199,0.003
+IP Termination,Cancer,200,0.003
+IP Termination,Cancer,201,0.003
+IP Termination,Cancer,202,0.003
+IP Termination,Cancer,203,0.003
+IP Termination,Cancer,204,0.003
+IP Termination,Cancer,205,0.003
+IP Termination,Cancer,206,0.003
+IP Termination,Cancer,207,0.003
+IP Termination,Cancer,208,0.003
+IP Termination,Cancer,209,0.003
+IP Termination,Cancer,210,0.003
+IP Termination,Cancer,211,0.003
+IP Termination,Cancer,212,0.003
+IP Termination,Cancer,213,0.003
+IP Termination,Cancer,214,0.003
+IP Termination,Cancer,215,0.003
+IP Termination,Cancer,216,0.003
+IP Termination,Cancer,217,0.003
+IP Termination,Cancer,218,0.003
+IP Termination,Cancer,219,0.003
+IP Termination,Cancer,220,0.003
+IP Termination,Cancer,221,0.003
+IP Termination,Cancer,222,0.003
+IP Termination,Cancer,223,0.003
+IP Termination,Cancer,224,0.003
+IP Termination,Cancer,225,0.003
+IP Termination,Cancer,226,0.003
+IP Termination,Cancer,227,0.003
+IP Termination,Cancer,228,0.003
+IP Termination,Cancer,229,0.003
+IP Termination,Cancer,230,0.003
+IP Termination,Cancer,231,0.003
+IP Termination,Cancer,232,0.003
+IP Termination,Cancer,233,0.003
+IP Termination,Cancer,234,0.003
+IP Termination,Cancer,235,0.003
+IP Termination,Cancer,236,0.003
+IP Termination,Cancer,237,0.003
+IP Termination,Cancer,238,0.003
+IP Termination,Cancer,239,0.003
+IP Termination,Cancer,240,0.003
+IP Termination,Cancer,241,0.003
+IP Termination,Cancer,242,0.003
+IP Termination,Cancer,243,0.003
+IP Termination,Cancer,244,0.003
+IP Termination,Cancer,245,0.003
+IP Termination,Cancer,246,0.003
+IP Termination,Cancer,247,0.003
+IP Termination,Cancer,248,0.003
+IP Termination,Cancer,249,0.003
+IP Termination,Cancer,250,0.003
+IP Termination,Cancer,251,0.003
+IP Termination,Cancer,252,0.003
+IP Termination,Cancer,253,0.003
+IP Termination,Cancer,254,0.003
+IP Termination,Cancer,255,0.003
+IP Termination,Cancer,256,0.003
+IP Termination,Cancer,257,0.003
+IP Termination,Cancer,258,0.003
+IP Termination,Cancer,259,0.003
+IP Termination,Cancer,260,0.003
+IP Termination,Cancer,261,0.003
+IP Termination,Cancer,262,0.003
+IP Termination,Cancer,263,0.003
+IP Termination,Cancer,264,0.003
+IP Termination,Cancer,265,0.003
+IP Termination,Cancer,266,0.003
+IP Termination,Cancer,267,0.003
+IP Termination,Cancer,268,0.003
+IP Termination,Cancer,269,0.003
+IP Termination,Cancer,270,0.003
+IP Termination,Cancer,271,0.003
+IP Termination,Cancer,272,0.003
+IP Termination,Cancer,273,0.003
+IP Termination,Cancer,274,0.003
+IP Termination,Cancer,275,0.003
+IP Termination,Cancer,276,0.003
+IP Termination,Cancer,277,0.003
+IP Termination,Cancer,278,0.003
+IP Termination,Cancer,279,0.003
+IP Termination,Cancer,280,0.003
+IP Termination,Cancer,281,0.003
+IP Termination,Cancer,282,0.003
+IP Termination,Cancer,283,0.003
+IP Termination,Cancer,284,0.003
+IP Termination,Cancer,285,0.003
+IP Termination,Cancer,286,0.003
+IP Termination,Cancer,287,0.003
+IP Termination,Cancer,288,0.003
+IP Termination,Cancer,289,0.003
+IP Termination,Cancer,290,0.003
+IP Termination,Cancer,291,0.003
+IP Termination,Cancer,292,0.003
+IP Termination,Cancer,293,0.003
+IP Termination,Cancer,294,0.003
+IP Termination,Cancer,295,0.003
+IP Termination,Cancer,296,0.003
+IP Termination,Cancer,297,0.003
+IP Termination,Cancer,298,0.003
+IP Termination,Cancer,299,0.003
+IP Termination,Cancer,300,0.003
+IP Termination,Cancer,301,0.003
+IP Termination,Cancer,302,0.003
+IP Termination,Cancer,303,0.003
+IP Termination,Cancer,304,0.003
+IP Termination,Cancer,305,0.003
+IP Termination,Cancer,306,0.003
+IP Termination,Cancer,307,0.003
+IP Termination,Cancer,308,0.003
+IP Termination,Cancer,309,0.003
+IP Termination,Cancer,310,0.003
+IP Termination,Cancer,311,0.003
+IP Termination,Cancer,312,0.003
+IP Termination,Cancer,313,0.003
+IP Termination,Cancer,314,0.003
+IP Termination,Cancer,315,0.003
+IP Termination,Cancer,316,0.003
+IP Termination,Cancer,317,0.003
+IP Termination,Cancer,318,0.003
+IP Termination,Cancer,319,0.003
+IP Termination,Cancer,320,0.003
+IP Termination,Cancer,321,0.003
+IP Termination,Cancer,322,0.003
+IP Termination,Cancer,323,0.003
+IP Termination,Cancer,324,0.003
+IP Termination,Cancer,325,0.003
+IP Termination,Cancer,326,0.003
+IP Termination,Cancer,327,0.003
+IP Termination,Cancer,328,0.003
+IP Termination,Cancer,329,0.003
+IP Termination,Cancer,330,0.003
+IP Termination,Cancer,331,0.003
+IP Termination,Cancer,332,0.003
+IP Termination,Cancer,333,0.003
+IP Termination,Cancer,334,0.003
+IP Termination,Cancer,335,0.003
+IP Termination,Cancer,336,0.003
+IP Termination,Cancer,337,0.003
+IP Termination,Cancer,338,0.003
+IP Termination,Cancer,339,0.003
+IP Termination,Cancer,340,0.003
+IP Termination,Cancer,341,0.003
+IP Termination,Cancer,342,0.003
+IP Termination,Cancer,343,0.003
+IP Termination,Cancer,344,0.003
+IP Termination,Cancer,345,0.003
+IP Termination,Cancer,346,0.003
+IP Termination,Cancer,347,0.003
+IP Termination,Cancer,348,0.003
+IP Termination,Cancer,349,0.003
+IP Termination,Cancer,350,0.003
+IP Termination,Cancer,351,0.003
+IP Termination,Cancer,352,0.003
+IP Termination,Cancer,353,0.003
+IP Termination,Cancer,354,0.003
+IP Termination,Cancer,355,0.003
+IP Termination,Cancer,356,0.003
+IP Termination,Cancer,357,0.003
+IP Termination,Cancer,358,0.003
+IP Termination,Cancer,359,0.003
+IP Termination,Cardiovascular,0,0.095
+IP Termination,Cardiovascular,1,0.09181818182
+IP Termination,Cardiovascular,2,0.08863636364
+IP Termination,Cardiovascular,3,0.08545454545
+IP Termination,Cardiovascular,4,0.08227272727
+IP Termination,Cardiovascular,5,0.07909090909
+IP Termination,Cardiovascular,6,0.07590909091
+IP Termination,Cardiovascular,7,0.07272727273
+IP Termination,Cardiovascular,8,0.06954545455
+IP Termination,Cardiovascular,9,0.06636363636
+IP Termination,Cardiovascular,10,0.06318181818
+IP Termination,Cardiovascular,11,0.06
+IP Termination,Cardiovascular,12,0.045
+IP Termination,Cardiovascular,13,0.04363636364
+IP Termination,Cardiovascular,14,0.04227272727
+IP Termination,Cardiovascular,15,0.04090909091
+IP Termination,Cardiovascular,16,0.03954545455
+IP Termination,Cardiovascular,17,0.03818181818
+IP Termination,Cardiovascular,18,0.03681818182
+IP Termination,Cardiovascular,19,0.03545454545
+IP Termination,Cardiovascular,20,0.03409090909
+IP Termination,Cardiovascular,21,0.03272727273
+IP Termination,Cardiovascular,22,0.03136363636
+IP Termination,Cardiovascular,23,0.03
+IP Termination,Cardiovascular,24,0.009
+IP Termination,Cardiovascular,25,0.008885714286
+IP Termination,Cardiovascular,26,0.008771428571
+IP Termination,Cardiovascular,27,0.008657142857
+IP Termination,Cardiovascular,28,0.008542857143
+IP Termination,Cardiovascular,29,0.008428571429
+IP Termination,Cardiovascular,30,0.008314285714
+IP Termination,Cardiovascular,31,0.0082
+IP Termination,Cardiovascular,32,0.008085714286
+IP Termination,Cardiovascular,33,0.007971428571
+IP Termination,Cardiovascular,34,0.007857142857
+IP Termination,Cardiovascular,35,0.007742857143
+IP Termination,Cardiovascular,36,0.007628571429
+IP Termination,Cardiovascular,37,0.007514285714
+IP Termination,Cardiovascular,38,0.0074
+IP Termination,Cardiovascular,39,0.007285714286
+IP Termination,Cardiovascular,40,0.007171428571
+IP Termination,Cardiovascular,41,0.007057142857
+IP Termination,Cardiovascular,42,0.006942857143
+IP Termination,Cardiovascular,43,0.006828571429
+IP Termination,Cardiovascular,44,0.006714285714
+IP Termination,Cardiovascular,45,0.0066
+IP Termination,Cardiovascular,46,0.006485714286
+IP Termination,Cardiovascular,47,0.006371428571
+IP Termination,Cardiovascular,48,0.006257142857
+IP Termination,Cardiovascular,49,0.006142857143
+IP Termination,Cardiovascular,50,0.006028571429
+IP Termination,Cardiovascular,51,0.005914285714
+IP Termination,Cardiovascular,52,0.0058
+IP Termination,Cardiovascular,53,0.005685714286
+IP Termination,Cardiovascular,54,0.005571428571
+IP Termination,Cardiovascular,55,0.005457142857
+IP Termination,Cardiovascular,56,0.005342857143
+IP Termination,Cardiovascular,57,0.005228571429
+IP Termination,Cardiovascular,58,0.005114285714
+IP Termination,Cardiovascular,59,0.005
+IP Termination,Cardiovascular,60,0.004
+IP Termination,Cardiovascular,61,0.004
+IP Termination,Cardiovascular,62,0.004
+IP Termination,Cardiovascular,63,0.004
+IP Termination,Cardiovascular,64,0.004
+IP Termination,Cardiovascular,65,0.004
+IP Termination,Cardiovascular,66,0.004
+IP Termination,Cardiovascular,67,0.004
+IP Termination,Cardiovascular,68,0.004
+IP Termination,Cardiovascular,69,0.004
+IP Termination,Cardiovascular,70,0.004
+IP Termination,Cardiovascular,71,0.004
+IP Termination,Cardiovascular,72,0.004
+IP Termination,Cardiovascular,73,0.004
+IP Termination,Cardiovascular,74,0.004
+IP Termination,Cardiovascular,75,0.004
+IP Termination,Cardiovascular,76,0.004
+IP Termination,Cardiovascular,77,0.004
+IP Termination,Cardiovascular,78,0.004
+IP Termination,Cardiovascular,79,0.004
+IP Termination,Cardiovascular,80,0.004
+IP Termination,Cardiovascular,81,0.004
+IP Termination,Cardiovascular,82,0.004
+IP Termination,Cardiovascular,83,0.004
+IP Termination,Cardiovascular,84,0.004
+IP Termination,Cardiovascular,85,0.004
+IP Termination,Cardiovascular,86,0.004
+IP Termination,Cardiovascular,87,0.004
+IP Termination,Cardiovascular,88,0.004
+IP Termination,Cardiovascular,89,0.004
+IP Termination,Cardiovascular,90,0.004
+IP Termination,Cardiovascular,91,0.004
+IP Termination,Cardiovascular,92,0.004
+IP Termination,Cardiovascular,93,0.004
+IP Termination,Cardiovascular,94,0.004
+IP Termination,Cardiovascular,95,0.004
+IP Termination,Cardiovascular,96,0.004
+IP Termination,Cardiovascular,97,0.004
+IP Termination,Cardiovascular,98,0.004
+IP Termination,Cardiovascular,99,0.004
+IP Termination,Cardiovascular,100,0.004
+IP Termination,Cardiovascular,101,0.004
+IP Termination,Cardiovascular,102,0.004
+IP Termination,Cardiovascular,103,0.004
+IP Termination,Cardiovascular,104,0.004
+IP Termination,Cardiovascular,105,0.004
+IP Termination,Cardiovascular,106,0.004
+IP Termination,Cardiovascular,107,0.004
+IP Termination,Cardiovascular,108,0.004
+IP Termination,Cardiovascular,109,0.004
+IP Termination,Cardiovascular,110,0.004
+IP Termination,Cardiovascular,111,0.004
+IP Termination,Cardiovascular,112,0.004
+IP Termination,Cardiovascular,113,0.004
+IP Termination,Cardiovascular,114,0.004
+IP Termination,Cardiovascular,115,0.004
+IP Termination,Cardiovascular,116,0.004
+IP Termination,Cardiovascular,117,0.004
+IP Termination,Cardiovascular,118,0.004
+IP Termination,Cardiovascular,119,0.004
+IP Termination,Cardiovascular,120,0.004
+IP Termination,Cardiovascular,121,0.004
+IP Termination,Cardiovascular,122,0.004
+IP Termination,Cardiovascular,123,0.004
+IP Termination,Cardiovascular,124,0.004
+IP Termination,Cardiovascular,125,0.004
+IP Termination,Cardiovascular,126,0.004
+IP Termination,Cardiovascular,127,0.004
+IP Termination,Cardiovascular,128,0.004
+IP Termination,Cardiovascular,129,0.004
+IP Termination,Cardiovascular,130,0.004
+IP Termination,Cardiovascular,131,0.004
+IP Termination,Cardiovascular,132,0.004
+IP Termination,Cardiovascular,133,0.004
+IP Termination,Cardiovascular,134,0.004
+IP Termination,Cardiovascular,135,0.004
+IP Termination,Cardiovascular,136,0.004
+IP Termination,Cardiovascular,137,0.004
+IP Termination,Cardiovascular,138,0.004
+IP Termination,Cardiovascular,139,0.004
+IP Termination,Cardiovascular,140,0.004
+IP Termination,Cardiovascular,141,0.004
+IP Termination,Cardiovascular,142,0.004
+IP Termination,Cardiovascular,143,0.004
+IP Termination,Cardiovascular,144,0.004
+IP Termination,Cardiovascular,145,0.004
+IP Termination,Cardiovascular,146,0.004
+IP Termination,Cardiovascular,147,0.004
+IP Termination,Cardiovascular,148,0.004
+IP Termination,Cardiovascular,149,0.004
+IP Termination,Cardiovascular,150,0.004
+IP Termination,Cardiovascular,151,0.004
+IP Termination,Cardiovascular,152,0.004
+IP Termination,Cardiovascular,153,0.004
+IP Termination,Cardiovascular,154,0.004
+IP Termination,Cardiovascular,155,0.004
+IP Termination,Cardiovascular,156,0.004
+IP Termination,Cardiovascular,157,0.004
+IP Termination,Cardiovascular,158,0.004
+IP Termination,Cardiovascular,159,0.004
+IP Termination,Cardiovascular,160,0.004
+IP Termination,Cardiovascular,161,0.004
+IP Termination,Cardiovascular,162,0.004
+IP Termination,Cardiovascular,163,0.004
+IP Termination,Cardiovascular,164,0.004
+IP Termination,Cardiovascular,165,0.004
+IP Termination,Cardiovascular,166,0.004
+IP Termination,Cardiovascular,167,0.004
+IP Termination,Cardiovascular,168,0.004
+IP Termination,Cardiovascular,169,0.004
+IP Termination,Cardiovascular,170,0.004
+IP Termination,Cardiovascular,171,0.004
+IP Termination,Cardiovascular,172,0.004
+IP Termination,Cardiovascular,173,0.004
+IP Termination,Cardiovascular,174,0.004
+IP Termination,Cardiovascular,175,0.004
+IP Termination,Cardiovascular,176,0.004
+IP Termination,Cardiovascular,177,0.004
+IP Termination,Cardiovascular,178,0.004
+IP Termination,Cardiovascular,179,0.004
+IP Termination,Cardiovascular,180,0.004
+IP Termination,Cardiovascular,181,0.004
+IP Termination,Cardiovascular,182,0.004
+IP Termination,Cardiovascular,183,0.004
+IP Termination,Cardiovascular,184,0.004
+IP Termination,Cardiovascular,185,0.004
+IP Termination,Cardiovascular,186,0.004
+IP Termination,Cardiovascular,187,0.004
+IP Termination,Cardiovascular,188,0.004
+IP Termination,Cardiovascular,189,0.004
+IP Termination,Cardiovascular,190,0.004
+IP Termination,Cardiovascular,191,0.004
+IP Termination,Cardiovascular,192,0.004
+IP Termination,Cardiovascular,193,0.004
+IP Termination,Cardiovascular,194,0.004
+IP Termination,Cardiovascular,195,0.004
+IP Termination,Cardiovascular,196,0.004
+IP Termination,Cardiovascular,197,0.004
+IP Termination,Cardiovascular,198,0.004
+IP Termination,Cardiovascular,199,0.004
+IP Termination,Cardiovascular,200,0.004
+IP Termination,Cardiovascular,201,0.004
+IP Termination,Cardiovascular,202,0.004
+IP Termination,Cardiovascular,203,0.004
+IP Termination,Cardiovascular,204,0.004
+IP Termination,Cardiovascular,205,0.004
+IP Termination,Cardiovascular,206,0.004
+IP Termination,Cardiovascular,207,0.004
+IP Termination,Cardiovascular,208,0.004
+IP Termination,Cardiovascular,209,0.004
+IP Termination,Cardiovascular,210,0.004
+IP Termination,Cardiovascular,211,0.004
+IP Termination,Cardiovascular,212,0.004
+IP Termination,Cardiovascular,213,0.004
+IP Termination,Cardiovascular,214,0.004
+IP Termination,Cardiovascular,215,0.004
+IP Termination,Cardiovascular,216,0.004
+IP Termination,Cardiovascular,217,0.004
+IP Termination,Cardiovascular,218,0.004
+IP Termination,Cardiovascular,219,0.004
+IP Termination,Cardiovascular,220,0.004
+IP Termination,Cardiovascular,221,0.004
+IP Termination,Cardiovascular,222,0.004
+IP Termination,Cardiovascular,223,0.004
+IP Termination,Cardiovascular,224,0.004
+IP Termination,Cardiovascular,225,0.004
+IP Termination,Cardiovascular,226,0.004
+IP Termination,Cardiovascular,227,0.004
+IP Termination,Cardiovascular,228,0.004
+IP Termination,Cardiovascular,229,0.004
+IP Termination,Cardiovascular,230,0.004
+IP Termination,Cardiovascular,231,0.004
+IP Termination,Cardiovascular,232,0.004
+IP Termination,Cardiovascular,233,0.004
+IP Termination,Cardiovascular,234,0.004
+IP Termination,Cardiovascular,235,0.004
+IP Termination,Cardiovascular,236,0.004
+IP Termination,Cardiovascular,237,0.004
+IP Termination,Cardiovascular,238,0.004
+IP Termination,Cardiovascular,239,0.004
+IP Termination,Cardiovascular,240,0.004
+IP Termination,Cardiovascular,241,0.004
+IP Termination,Cardiovascular,242,0.004
+IP Termination,Cardiovascular,243,0.004
+IP Termination,Cardiovascular,244,0.004
+IP Termination,Cardiovascular,245,0.004
+IP Termination,Cardiovascular,246,0.004
+IP Termination,Cardiovascular,247,0.004
+IP Termination,Cardiovascular,248,0.004
+IP Termination,Cardiovascular,249,0.004
+IP Termination,Cardiovascular,250,0.004
+IP Termination,Cardiovascular,251,0.004
+IP Termination,Cardiovascular,252,0.004
+IP Termination,Cardiovascular,253,0.004
+IP Termination,Cardiovascular,254,0.004
+IP Termination,Cardiovascular,255,0.004
+IP Termination,Cardiovascular,256,0.004
+IP Termination,Cardiovascular,257,0.004
+IP Termination,Cardiovascular,258,0.004
+IP Termination,Cardiovascular,259,0.004
+IP Termination,Cardiovascular,260,0.004
+IP Termination,Cardiovascular,261,0.004
+IP Termination,Cardiovascular,262,0.004
+IP Termination,Cardiovascular,263,0.004
+IP Termination,Cardiovascular,264,0.004
+IP Termination,Cardiovascular,265,0.004
+IP Termination,Cardiovascular,266,0.004
+IP Termination,Cardiovascular,267,0.004
+IP Termination,Cardiovascular,268,0.004
+IP Termination,Cardiovascular,269,0.004
+IP Termination,Cardiovascular,270,0.004
+IP Termination,Cardiovascular,271,0.004
+IP Termination,Cardiovascular,272,0.004
+IP Termination,Cardiovascular,273,0.004
+IP Termination,Cardiovascular,274,0.004
+IP Termination,Cardiovascular,275,0.004
+IP Termination,Cardiovascular,276,0.004
+IP Termination,Cardiovascular,277,0.004
+IP Termination,Cardiovascular,278,0.004
+IP Termination,Cardiovascular,279,0.004
+IP Termination,Cardiovascular,280,0.004
+IP Termination,Cardiovascular,281,0.004
+IP Termination,Cardiovascular,282,0.004
+IP Termination,Cardiovascular,283,0.004
+IP Termination,Cardiovascular,284,0.004
+IP Termination,Cardiovascular,285,0.004
+IP Termination,Cardiovascular,286,0.004
+IP Termination,Cardiovascular,287,0.004
+IP Termination,Cardiovascular,288,0.004
+IP Termination,Cardiovascular,289,0.004
+IP Termination,Cardiovascular,290,0.004
+IP Termination,Cardiovascular,291,0.004
+IP Termination,Cardiovascular,292,0.004
+IP Termination,Cardiovascular,293,0.004
+IP Termination,Cardiovascular,294,0.004
+IP Termination,Cardiovascular,295,0.004
+IP Termination,Cardiovascular,296,0.004
+IP Termination,Cardiovascular,297,0.004
+IP Termination,Cardiovascular,298,0.004
+IP Termination,Cardiovascular,299,0.004
+IP Termination,Cardiovascular,300,0.004
+IP Termination,Cardiovascular,301,0.004
+IP Termination,Cardiovascular,302,0.004
+IP Termination,Cardiovascular,303,0.004
+IP Termination,Cardiovascular,304,0.004
+IP Termination,Cardiovascular,305,0.004
+IP Termination,Cardiovascular,306,0.004
+IP Termination,Cardiovascular,307,0.004
+IP Termination,Cardiovascular,308,0.004
+IP Termination,Cardiovascular,309,0.004
+IP Termination,Cardiovascular,310,0.004
+IP Termination,Cardiovascular,311,0.004
+IP Termination,Cardiovascular,312,0.004
+IP Termination,Cardiovascular,313,0.004
+IP Termination,Cardiovascular,314,0.004
+IP Termination,Cardiovascular,315,0.004
+IP Termination,Cardiovascular,316,0.004
+IP Termination,Cardiovascular,317,0.004
+IP Termination,Cardiovascular,318,0.004
+IP Termination,Cardiovascular,319,0.004
+IP Termination,Cardiovascular,320,0.004
+IP Termination,Cardiovascular,321,0.004
+IP Termination,Cardiovascular,322,0.004
+IP Termination,Cardiovascular,323,0.004
+IP Termination,Cardiovascular,324,0.004
+IP Termination,Cardiovascular,325,0.004
+IP Termination,Cardiovascular,326,0.004
+IP Termination,Cardiovascular,327,0.004
+IP Termination,Cardiovascular,328,0.004
+IP Termination,Cardiovascular,329,0.004
+IP Termination,Cardiovascular,330,0.004
+IP Termination,Cardiovascular,331,0.004
+IP Termination,Cardiovascular,332,0.004
+IP Termination,Cardiovascular,333,0.004
+IP Termination,Cardiovascular,334,0.004
+IP Termination,Cardiovascular,335,0.004
+IP Termination,Cardiovascular,336,0.004
+IP Termination,Cardiovascular,337,0.004
+IP Termination,Cardiovascular,338,0.004
+IP Termination,Cardiovascular,339,0.004
+IP Termination,Cardiovascular,340,0.004
+IP Termination,Cardiovascular,341,0.004
+IP Termination,Cardiovascular,342,0.004
+IP Termination,Cardiovascular,343,0.004
+IP Termination,Cardiovascular,344,0.004
+IP Termination,Cardiovascular,345,0.004
+IP Termination,Cardiovascular,346,0.004
+IP Termination,Cardiovascular,347,0.004
+IP Termination,Cardiovascular,348,0.004
+IP Termination,Cardiovascular,349,0.004
+IP Termination,Cardiovascular,350,0.004
+IP Termination,Cardiovascular,351,0.004
+IP Termination,Cardiovascular,352,0.004
+IP Termination,Cardiovascular,353,0.004
+IP Termination,Cardiovascular,354,0.004
+IP Termination,Cardiovascular,355,0.004
+IP Termination,Cardiovascular,356,0.004
+IP Termination,Cardiovascular,357,0.004
+IP Termination,Cardiovascular,358,0.004
+IP Termination,Cardiovascular,359,0.004
+IP Termination,Injury/Accident,0,0.22
+IP Termination,Injury/Accident,1,0.2118181818
+IP Termination,Injury/Accident,2,0.2036363636
+IP Termination,Injury/Accident,3,0.1954545455
+IP Termination,Injury/Accident,4,0.1872727273
+IP Termination,Injury/Accident,5,0.1790909091
+IP Termination,Injury/Accident,6,0.1709090909
+IP Termination,Injury/Accident,7,0.1627272727
+IP Termination,Injury/Accident,8,0.1545454545
+IP Termination,Injury/Accident,9,0.1463636364
+IP Termination,Injury/Accident,10,0.1381818182
+IP Termination,Injury/Accident,11,0.13
+IP Termination,Injury/Accident,12,0.1
+IP Termination,Injury/Accident,13,0.09636363636
+IP Termination,Injury/Accident,14,0.09272727273
+IP Termination,Injury/Accident,15,0.08909090909
+IP Termination,Injury/Accident,16,0.08545454545
+IP Termination,Injury/Accident,17,0.08181818182
+IP Termination,Injury/Accident,18,0.07818181818
+IP Termination,Injury/Accident,19,0.07454545455
+IP Termination,Injury/Accident,20,0.07090909091
+IP Termination,Injury/Accident,21,0.06727272727
+IP Termination,Injury/Accident,22,0.06363636364
+IP Termination,Injury/Accident,23,0.06
+IP Termination,Injury/Accident,24,0.019
+IP Termination,Injury/Accident,25,0.01871428571
+IP Termination,Injury/Accident,26,0.01842857143
+IP Termination,Injury/Accident,27,0.01814285714
+IP Termination,Injury/Accident,28,0.01785714286
+IP Termination,Injury/Accident,29,0.01757142857
+IP Termination,Injury/Accident,30,0.01728571429
+IP Termination,Injury/Accident,31,0.017
+IP Termination,Injury/Accident,32,0.01671428571
+IP Termination,Injury/Accident,33,0.01642857143
+IP Termination,Injury/Accident,34,0.01614285714
+IP Termination,Injury/Accident,35,0.01585714286
+IP Termination,Injury/Accident,36,0.01557142857
+IP Termination,Injury/Accident,37,0.01528571429
+IP Termination,Injury/Accident,38,0.015
+IP Termination,Injury/Accident,39,0.01471428571
+IP Termination,Injury/Accident,40,0.01442857143
+IP Termination,Injury/Accident,41,0.01414285714
+IP Termination,Injury/Accident,42,0.01385714286
+IP Termination,Injury/Accident,43,0.01357142857
+IP Termination,Injury/Accident,44,0.01328571429
+IP Termination,Injury/Accident,45,0.013
+IP Termination,Injury/Accident,46,0.01271428571
+IP Termination,Injury/Accident,47,0.01242857143
+IP Termination,Injury/Accident,48,0.01214285714
+IP Termination,Injury/Accident,49,0.01185714286
+IP Termination,Injury/Accident,50,0.01157142857
+IP Termination,Injury/Accident,51,0.01128571429
+IP Termination,Injury/Accident,52,0.011
+IP Termination,Injury/Accident,53,0.01071428571
+IP Termination,Injury/Accident,54,0.01042857143
+IP Termination,Injury/Accident,55,0.01014285714
+IP Termination,Injury/Accident,56,0.009857142857
+IP Termination,Injury/Accident,57,0.009571428571
+IP Termination,Injury/Accident,58,0.009285714286
+IP Termination,Injury/Accident,59,0.009
+IP Termination,Injury/Accident,60,0.008
+IP Termination,Injury/Accident,61,0.008
+IP Termination,Injury/Accident,62,0.008
+IP Termination,Injury/Accident,63,0.008
+IP Termination,Injury/Accident,64,0.008
+IP Termination,Injury/Accident,65,0.008
+IP Termination,Injury/Accident,66,0.008
+IP Termination,Injury/Accident,67,0.008
+IP Termination,Injury/Accident,68,0.008
+IP Termination,Injury/Accident,69,0.008
+IP Termination,Injury/Accident,70,0.008
+IP Termination,Injury/Accident,71,0.008
+IP Termination,Injury/Accident,72,0.008
+IP Termination,Injury/Accident,73,0.008
+IP Termination,Injury/Accident,74,0.008
+IP Termination,Injury/Accident,75,0.008
+IP Termination,Injury/Accident,76,0.008
+IP Termination,Injury/Accident,77,0.008
+IP Termination,Injury/Accident,78,0.008
+IP Termination,Injury/Accident,79,0.008
+IP Termination,Injury/Accident,80,0.008
+IP Termination,Injury/Accident,81,0.008
+IP Termination,Injury/Accident,82,0.008
+IP Termination,Injury/Accident,83,0.008
+IP Termination,Injury/Accident,84,0.008
+IP Termination,Injury/Accident,85,0.008
+IP Termination,Injury/Accident,86,0.008
+IP Termination,Injury/Accident,87,0.008
+IP Termination,Injury/Accident,88,0.008
+IP Termination,Injury/Accident,89,0.008
+IP Termination,Injury/Accident,90,0.008
+IP Termination,Injury/Accident,91,0.008
+IP Termination,Injury/Accident,92,0.008
+IP Termination,Injury/Accident,93,0.008
+IP Termination,Injury/Accident,94,0.008
+IP Termination,Injury/Accident,95,0.008
+IP Termination,Injury/Accident,96,0.008
+IP Termination,Injury/Accident,97,0.008
+IP Termination,Injury/Accident,98,0.008
+IP Termination,Injury/Accident,99,0.008
+IP Termination,Injury/Accident,100,0.008
+IP Termination,Injury/Accident,101,0.008
+IP Termination,Injury/Accident,102,0.008
+IP Termination,Injury/Accident,103,0.008
+IP Termination,Injury/Accident,104,0.008
+IP Termination,Injury/Accident,105,0.008
+IP Termination,Injury/Accident,106,0.008
+IP Termination,Injury/Accident,107,0.008
+IP Termination,Injury/Accident,108,0.008
+IP Termination,Injury/Accident,109,0.008
+IP Termination,Injury/Accident,110,0.008
+IP Termination,Injury/Accident,111,0.008
+IP Termination,Injury/Accident,112,0.008
+IP Termination,Injury/Accident,113,0.008
+IP Termination,Injury/Accident,114,0.008
+IP Termination,Injury/Accident,115,0.008
+IP Termination,Injury/Accident,116,0.008
+IP Termination,Injury/Accident,117,0.008
+IP Termination,Injury/Accident,118,0.008
+IP Termination,Injury/Accident,119,0.008
+IP Termination,Injury/Accident,120,0.008
+IP Termination,Injury/Accident,121,0.008
+IP Termination,Injury/Accident,122,0.008
+IP Termination,Injury/Accident,123,0.008
+IP Termination,Injury/Accident,124,0.008
+IP Termination,Injury/Accident,125,0.008
+IP Termination,Injury/Accident,126,0.008
+IP Termination,Injury/Accident,127,0.008
+IP Termination,Injury/Accident,128,0.008
+IP Termination,Injury/Accident,129,0.008
+IP Termination,Injury/Accident,130,0.008
+IP Termination,Injury/Accident,131,0.008
+IP Termination,Injury/Accident,132,0.008
+IP Termination,Injury/Accident,133,0.008
+IP Termination,Injury/Accident,134,0.008
+IP Termination,Injury/Accident,135,0.008
+IP Termination,Injury/Accident,136,0.008
+IP Termination,Injury/Accident,137,0.008
+IP Termination,Injury/Accident,138,0.008
+IP Termination,Injury/Accident,139,0.008
+IP Termination,Injury/Accident,140,0.008
+IP Termination,Injury/Accident,141,0.008
+IP Termination,Injury/Accident,142,0.008
+IP Termination,Injury/Accident,143,0.008
+IP Termination,Injury/Accident,144,0.008
+IP Termination,Injury/Accident,145,0.008
+IP Termination,Injury/Accident,146,0.008
+IP Termination,Injury/Accident,147,0.008
+IP Termination,Injury/Accident,148,0.008
+IP Termination,Injury/Accident,149,0.008
+IP Termination,Injury/Accident,150,0.008
+IP Termination,Injury/Accident,151,0.008
+IP Termination,Injury/Accident,152,0.008
+IP Termination,Injury/Accident,153,0.008
+IP Termination,Injury/Accident,154,0.008
+IP Termination,Injury/Accident,155,0.008
+IP Termination,Injury/Accident,156,0.008
+IP Termination,Injury/Accident,157,0.008
+IP Termination,Injury/Accident,158,0.008
+IP Termination,Injury/Accident,159,0.008
+IP Termination,Injury/Accident,160,0.008
+IP Termination,Injury/Accident,161,0.008
+IP Termination,Injury/Accident,162,0.008
+IP Termination,Injury/Accident,163,0.008
+IP Termination,Injury/Accident,164,0.008
+IP Termination,Injury/Accident,165,0.008
+IP Termination,Injury/Accident,166,0.008
+IP Termination,Injury/Accident,167,0.008
+IP Termination,Injury/Accident,168,0.008
+IP Termination,Injury/Accident,169,0.008
+IP Termination,Injury/Accident,170,0.008
+IP Termination,Injury/Accident,171,0.008
+IP Termination,Injury/Accident,172,0.008
+IP Termination,Injury/Accident,173,0.008
+IP Termination,Injury/Accident,174,0.008
+IP Termination,Injury/Accident,175,0.008
+IP Termination,Injury/Accident,176,0.008
+IP Termination,Injury/Accident,177,0.008
+IP Termination,Injury/Accident,178,0.008
+IP Termination,Injury/Accident,179,0.008
+IP Termination,Injury/Accident,180,0.008
+IP Termination,Injury/Accident,181,0.008
+IP Termination,Injury/Accident,182,0.008
+IP Termination,Injury/Accident,183,0.008
+IP Termination,Injury/Accident,184,0.008
+IP Termination,Injury/Accident,185,0.008
+IP Termination,Injury/Accident,186,0.008
+IP Termination,Injury/Accident,187,0.008
+IP Termination,Injury/Accident,188,0.008
+IP Termination,Injury/Accident,189,0.008
+IP Termination,Injury/Accident,190,0.008
+IP Termination,Injury/Accident,191,0.008
+IP Termination,Injury/Accident,192,0.008
+IP Termination,Injury/Accident,193,0.008
+IP Termination,Injury/Accident,194,0.008
+IP Termination,Injury/Accident,195,0.008
+IP Termination,Injury/Accident,196,0.008
+IP Termination,Injury/Accident,197,0.008
+IP Termination,Injury/Accident,198,0.008
+IP Termination,Injury/Accident,199,0.008
+IP Termination,Injury/Accident,200,0.008
+IP Termination,Injury/Accident,201,0.008
+IP Termination,Injury/Accident,202,0.008
+IP Termination,Injury/Accident,203,0.008
+IP Termination,Injury/Accident,204,0.008
+IP Termination,Injury/Accident,205,0.008
+IP Termination,Injury/Accident,206,0.008
+IP Termination,Injury/Accident,207,0.008
+IP Termination,Injury/Accident,208,0.008
+IP Termination,Injury/Accident,209,0.008
+IP Termination,Injury/Accident,210,0.008
+IP Termination,Injury/Accident,211,0.008
+IP Termination,Injury/Accident,212,0.008
+IP Termination,Injury/Accident,213,0.008
+IP Termination,Injury/Accident,214,0.008
+IP Termination,Injury/Accident,215,0.008
+IP Termination,Injury/Accident,216,0.008
+IP Termination,Injury/Accident,217,0.008
+IP Termination,Injury/Accident,218,0.008
+IP Termination,Injury/Accident,219,0.008
+IP Termination,Injury/Accident,220,0.008
+IP Termination,Injury/Accident,221,0.008
+IP Termination,Injury/Accident,222,0.008
+IP Termination,Injury/Accident,223,0.008
+IP Termination,Injury/Accident,224,0.008
+IP Termination,Injury/Accident,225,0.008
+IP Termination,Injury/Accident,226,0.008
+IP Termination,Injury/Accident,227,0.008
+IP Termination,Injury/Accident,228,0.008
+IP Termination,Injury/Accident,229,0.008
+IP Termination,Injury/Accident,230,0.008
+IP Termination,Injury/Accident,231,0.008
+IP Termination,Injury/Accident,232,0.008
+IP Termination,Injury/Accident,233,0.008
+IP Termination,Injury/Accident,234,0.008
+IP Termination,Injury/Accident,235,0.008
+IP Termination,Injury/Accident,236,0.008
+IP Termination,Injury/Accident,237,0.008
+IP Termination,Injury/Accident,238,0.008
+IP Termination,Injury/Accident,239,0.008
+IP Termination,Injury/Accident,240,0.008
+IP Termination,Injury/Accident,241,0.008
+IP Termination,Injury/Accident,242,0.008
+IP Termination,Injury/Accident,243,0.008
+IP Termination,Injury/Accident,244,0.008
+IP Termination,Injury/Accident,245,0.008
+IP Termination,Injury/Accident,246,0.008
+IP Termination,Injury/Accident,247,0.008
+IP Termination,Injury/Accident,248,0.008
+IP Termination,Injury/Accident,249,0.008
+IP Termination,Injury/Accident,250,0.008
+IP Termination,Injury/Accident,251,0.008
+IP Termination,Injury/Accident,252,0.008
+IP Termination,Injury/Accident,253,0.008
+IP Termination,Injury/Accident,254,0.008
+IP Termination,Injury/Accident,255,0.008
+IP Termination,Injury/Accident,256,0.008
+IP Termination,Injury/Accident,257,0.008
+IP Termination,Injury/Accident,258,0.008
+IP Termination,Injury/Accident,259,0.008
+IP Termination,Injury/Accident,260,0.008
+IP Termination,Injury/Accident,261,0.008
+IP Termination,Injury/Accident,262,0.008
+IP Termination,Injury/Accident,263,0.008
+IP Termination,Injury/Accident,264,0.008
+IP Termination,Injury/Accident,265,0.008
+IP Termination,Injury/Accident,266,0.008
+IP Termination,Injury/Accident,267,0.008
+IP Termination,Injury/Accident,268,0.008
+IP Termination,Injury/Accident,269,0.008
+IP Termination,Injury/Accident,270,0.008
+IP Termination,Injury/Accident,271,0.008
+IP Termination,Injury/Accident,272,0.008
+IP Termination,Injury/Accident,273,0.008
+IP Termination,Injury/Accident,274,0.008
+IP Termination,Injury/Accident,275,0.008
+IP Termination,Injury/Accident,276,0.008
+IP Termination,Injury/Accident,277,0.008
+IP Termination,Injury/Accident,278,0.008
+IP Termination,Injury/Accident,279,0.008
+IP Termination,Injury/Accident,280,0.008
+IP Termination,Injury/Accident,281,0.008
+IP Termination,Injury/Accident,282,0.008
+IP Termination,Injury/Accident,283,0.008
+IP Termination,Injury/Accident,284,0.008
+IP Termination,Injury/Accident,285,0.008
+IP Termination,Injury/Accident,286,0.008
+IP Termination,Injury/Accident,287,0.008
+IP Termination,Injury/Accident,288,0.008
+IP Termination,Injury/Accident,289,0.008
+IP Termination,Injury/Accident,290,0.008
+IP Termination,Injury/Accident,291,0.008
+IP Termination,Injury/Accident,292,0.008
+IP Termination,Injury/Accident,293,0.008
+IP Termination,Injury/Accident,294,0.008
+IP Termination,Injury/Accident,295,0.008
+IP Termination,Injury/Accident,296,0.008
+IP Termination,Injury/Accident,297,0.008
+IP Termination,Injury/Accident,298,0.008
+IP Termination,Injury/Accident,299,0.008
+IP Termination,Injury/Accident,300,0.008
+IP Termination,Injury/Accident,301,0.008
+IP Termination,Injury/Accident,302,0.008
+IP Termination,Injury/Accident,303,0.008
+IP Termination,Injury/Accident,304,0.008
+IP Termination,Injury/Accident,305,0.008
+IP Termination,Injury/Accident,306,0.008
+IP Termination,Injury/Accident,307,0.008
+IP Termination,Injury/Accident,308,0.008
+IP Termination,Injury/Accident,309,0.008
+IP Termination,Injury/Accident,310,0.008
+IP Termination,Injury/Accident,311,0.008
+IP Termination,Injury/Accident,312,0.008
+IP Termination,Injury/Accident,313,0.008
+IP Termination,Injury/Accident,314,0.008
+IP Termination,Injury/Accident,315,0.008
+IP Termination,Injury/Accident,316,0.008
+IP Termination,Injury/Accident,317,0.008
+IP Termination,Injury/Accident,318,0.008
+IP Termination,Injury/Accident,319,0.008
+IP Termination,Injury/Accident,320,0.008
+IP Termination,Injury/Accident,321,0.008
+IP Termination,Injury/Accident,322,0.008
+IP Termination,Injury/Accident,323,0.008
+IP Termination,Injury/Accident,324,0.008
+IP Termination,Injury/Accident,325,0.008
+IP Termination,Injury/Accident,326,0.008
+IP Termination,Injury/Accident,327,0.008
+IP Termination,Injury/Accident,328,0.008
+IP Termination,Injury/Accident,329,0.008
+IP Termination,Injury/Accident,330,0.008
+IP Termination,Injury/Accident,331,0.008
+IP Termination,Injury/Accident,332,0.008
+IP Termination,Injury/Accident,333,0.008
+IP Termination,Injury/Accident,334,0.008
+IP Termination,Injury/Accident,335,0.008
+IP Termination,Injury/Accident,336,0.008
+IP Termination,Injury/Accident,337,0.008
+IP Termination,Injury/Accident,338,0.008
+IP Termination,Injury/Accident,339,0.008
+IP Termination,Injury/Accident,340,0.008
+IP Termination,Injury/Accident,341,0.008
+IP Termination,Injury/Accident,342,0.008
+IP Termination,Injury/Accident,343,0.008
+IP Termination,Injury/Accident,344,0.008
+IP Termination,Injury/Accident,345,0.008
+IP Termination,Injury/Accident,346,0.008
+IP Termination,Injury/Accident,347,0.008
+IP Termination,Injury/Accident,348,0.008
+IP Termination,Injury/Accident,349,0.008
+IP Termination,Injury/Accident,350,0.008
+IP Termination,Injury/Accident,351,0.008
+IP Termination,Injury/Accident,352,0.008
+IP Termination,Injury/Accident,353,0.008
+IP Termination,Injury/Accident,354,0.008
+IP Termination,Injury/Accident,355,0.008
+IP Termination,Injury/Accident,356,0.008
+IP Termination,Injury/Accident,357,0.008
+IP Termination,Injury/Accident,358,0.008
+IP Termination,Injury/Accident,359,0.008
+IP Termination,Mental Health,0,0.14
+IP Termination,Mental Health,1,0.1345454545
+IP Termination,Mental Health,2,0.1290909091
+IP Termination,Mental Health,3,0.1236363636
+IP Termination,Mental Health,4,0.1181818182
+IP Termination,Mental Health,5,0.1127272727
+IP Termination,Mental Health,6,0.1072727273
+IP Termination,Mental Health,7,0.1018181818
+IP Termination,Mental Health,8,0.09636363636
+IP Termination,Mental Health,9,0.09090909091
+IP Termination,Mental Health,10,0.08545454545
+IP Termination,Mental Health,11,0.08
+IP Termination,Mental Health,12,0.06
+IP Termination,Mental Health,13,0.05818181818
+IP Termination,Mental Health,14,0.05636363636
+IP Termination,Mental Health,15,0.05454545455
+IP Termination,Mental Health,16,0.05272727273
+IP Termination,Mental Health,17,0.05090909091
+IP Termination,Mental Health,18,0.04909090909
+IP Termination,Mental Health,19,0.04727272727
+IP Termination,Mental Health,20,0.04545454545
+IP Termination,Mental Health,21,0.04363636364
+IP Termination,Mental Health,22,0.04181818182
+IP Termination,Mental Health,23,0.04
+IP Termination,Mental Health,24,0.013
+IP Termination,Mental Health,25,0.01282857143
+IP Termination,Mental Health,26,0.01265714286
+IP Termination,Mental Health,27,0.01248571429
+IP Termination,Mental Health,28,0.01231428571
+IP Termination,Mental Health,29,0.01214285714
+IP Termination,Mental Health,30,0.01197142857
+IP Termination,Mental Health,31,0.0118
+IP Termination,Mental Health,32,0.01162857143
+IP Termination,Mental Health,33,0.01145714286
+IP Termination,Mental Health,34,0.01128571429
+IP Termination,Mental Health,35,0.01111428571
+IP Termination,Mental Health,36,0.01094285714
+IP Termination,Mental Health,37,0.01077142857
+IP Termination,Mental Health,38,0.0106
+IP Termination,Mental Health,39,0.01042857143
+IP Termination,Mental Health,40,0.01025714286
+IP Termination,Mental Health,41,0.01008571429
+IP Termination,Mental Health,42,0.009914285714
+IP Termination,Mental Health,43,0.009742857143
+IP Termination,Mental Health,44,0.009571428571
+IP Termination,Mental Health,45,0.0094
+IP Termination,Mental Health,46,0.009228571429
+IP Termination,Mental Health,47,0.009057142857
+IP Termination,Mental Health,48,0.008885714286
+IP Termination,Mental Health,49,0.008714285714
+IP Termination,Mental Health,50,0.008542857143
+IP Termination,Mental Health,51,0.008371428571
+IP Termination,Mental Health,52,0.0082
+IP Termination,Mental Health,53,0.008028571429
+IP Termination,Mental Health,54,0.007857142857
+IP Termination,Mental Health,55,0.007685714286
+IP Termination,Mental Health,56,0.007514285714
+IP Termination,Mental Health,57,0.007342857143
+IP Termination,Mental Health,58,0.007171428571
+IP Termination,Mental Health,59,0.007
+IP Termination,Mental Health,60,0.006
+IP Termination,Mental Health,61,0.006
+IP Termination,Mental Health,62,0.006
+IP Termination,Mental Health,63,0.006
+IP Termination,Mental Health,64,0.006
+IP Termination,Mental Health,65,0.006
+IP Termination,Mental Health,66,0.006
+IP Termination,Mental Health,67,0.006
+IP Termination,Mental Health,68,0.006
+IP Termination,Mental Health,69,0.006
+IP Termination,Mental Health,70,0.006
+IP Termination,Mental Health,71,0.006
+IP Termination,Mental Health,72,0.006
+IP Termination,Mental Health,73,0.006
+IP Termination,Mental Health,74,0.006
+IP Termination,Mental Health,75,0.006
+IP Termination,Mental Health,76,0.006
+IP Termination,Mental Health,77,0.006
+IP Termination,Mental Health,78,0.006
+IP Termination,Mental Health,79,0.006
+IP Termination,Mental Health,80,0.006
+IP Termination,Mental Health,81,0.006
+IP Termination,Mental Health,82,0.006
+IP Termination,Mental Health,83,0.006
+IP Termination,Mental Health,84,0.006
+IP Termination,Mental Health,85,0.006
+IP Termination,Mental Health,86,0.006
+IP Termination,Mental Health,87,0.006
+IP Termination,Mental Health,88,0.006
+IP Termination,Mental Health,89,0.006
+IP Termination,Mental Health,90,0.006
+IP Termination,Mental Health,91,0.006
+IP Termination,Mental Health,92,0.006
+IP Termination,Mental Health,93,0.006
+IP Termination,Mental Health,94,0.006
+IP Termination,Mental Health,95,0.006
+IP Termination,Mental Health,96,0.006
+IP Termination,Mental Health,97,0.006
+IP Termination,Mental Health,98,0.006
+IP Termination,Mental Health,99,0.006
+IP Termination,Mental Health,100,0.006
+IP Termination,Mental Health,101,0.006
+IP Termination,Mental Health,102,0.006
+IP Termination,Mental Health,103,0.006
+IP Termination,Mental Health,104,0.006
+IP Termination,Mental Health,105,0.006
+IP Termination,Mental Health,106,0.006
+IP Termination,Mental Health,107,0.006
+IP Termination,Mental Health,108,0.006
+IP Termination,Mental Health,109,0.006
+IP Termination,Mental Health,110,0.006
+IP Termination,Mental Health,111,0.006
+IP Termination,Mental Health,112,0.006
+IP Termination,Mental Health,113,0.006
+IP Termination,Mental Health,114,0.006
+IP Termination,Mental Health,115,0.006
+IP Termination,Mental Health,116,0.006
+IP Termination,Mental Health,117,0.006
+IP Termination,Mental Health,118,0.006
+IP Termination,Mental Health,119,0.006
+IP Termination,Mental Health,120,0.006
+IP Termination,Mental Health,121,0.006
+IP Termination,Mental Health,122,0.006
+IP Termination,Mental Health,123,0.006
+IP Termination,Mental Health,124,0.006
+IP Termination,Mental Health,125,0.006
+IP Termination,Mental Health,126,0.006
+IP Termination,Mental Health,127,0.006
+IP Termination,Mental Health,128,0.006
+IP Termination,Mental Health,129,0.006
+IP Termination,Mental Health,130,0.006
+IP Termination,Mental Health,131,0.006
+IP Termination,Mental Health,132,0.006
+IP Termination,Mental Health,133,0.006
+IP Termination,Mental Health,134,0.006
+IP Termination,Mental Health,135,0.006
+IP Termination,Mental Health,136,0.006
+IP Termination,Mental Health,137,0.006
+IP Termination,Mental Health,138,0.006
+IP Termination,Mental Health,139,0.006
+IP Termination,Mental Health,140,0.006
+IP Termination,Mental Health,141,0.006
+IP Termination,Mental Health,142,0.006
+IP Termination,Mental Health,143,0.006
+IP Termination,Mental Health,144,0.006
+IP Termination,Mental Health,145,0.006
+IP Termination,Mental Health,146,0.006
+IP Termination,Mental Health,147,0.006
+IP Termination,Mental Health,148,0.006
+IP Termination,Mental Health,149,0.006
+IP Termination,Mental Health,150,0.006
+IP Termination,Mental Health,151,0.006
+IP Termination,Mental Health,152,0.006
+IP Termination,Mental Health,153,0.006
+IP Termination,Mental Health,154,0.006
+IP Termination,Mental Health,155,0.006
+IP Termination,Mental Health,156,0.006
+IP Termination,Mental Health,157,0.006
+IP Termination,Mental Health,158,0.006
+IP Termination,Mental Health,159,0.006
+IP Termination,Mental Health,160,0.006
+IP Termination,Mental Health,161,0.006
+IP Termination,Mental Health,162,0.006
+IP Termination,Mental Health,163,0.006
+IP Termination,Mental Health,164,0.006
+IP Termination,Mental Health,165,0.006
+IP Termination,Mental Health,166,0.006
+IP Termination,Mental Health,167,0.006
+IP Termination,Mental Health,168,0.006
+IP Termination,Mental Health,169,0.006
+IP Termination,Mental Health,170,0.006
+IP Termination,Mental Health,171,0.006
+IP Termination,Mental Health,172,0.006
+IP Termination,Mental Health,173,0.006
+IP Termination,Mental Health,174,0.006
+IP Termination,Mental Health,175,0.006
+IP Termination,Mental Health,176,0.006
+IP Termination,Mental Health,177,0.006
+IP Termination,Mental Health,178,0.006
+IP Termination,Mental Health,179,0.006
+IP Termination,Mental Health,180,0.006
+IP Termination,Mental Health,181,0.006
+IP Termination,Mental Health,182,0.006
+IP Termination,Mental Health,183,0.006
+IP Termination,Mental Health,184,0.006
+IP Termination,Mental Health,185,0.006
+IP Termination,Mental Health,186,0.006
+IP Termination,Mental Health,187,0.006
+IP Termination,Mental Health,188,0.006
+IP Termination,Mental Health,189,0.006
+IP Termination,Mental Health,190,0.006
+IP Termination,Mental Health,191,0.006
+IP Termination,Mental Health,192,0.006
+IP Termination,Mental Health,193,0.006
+IP Termination,Mental Health,194,0.006
+IP Termination,Mental Health,195,0.006
+IP Termination,Mental Health,196,0.006
+IP Termination,Mental Health,197,0.006
+IP Termination,Mental Health,198,0.006
+IP Termination,Mental Health,199,0.006
+IP Termination,Mental Health,200,0.006
+IP Termination,Mental Health,201,0.006
+IP Termination,Mental Health,202,0.006
+IP Termination,Mental Health,203,0.006
+IP Termination,Mental Health,204,0.006
+IP Termination,Mental Health,205,0.006
+IP Termination,Mental Health,206,0.006
+IP Termination,Mental Health,207,0.006
+IP Termination,Mental Health,208,0.006
+IP Termination,Mental Health,209,0.006
+IP Termination,Mental Health,210,0.006
+IP Termination,Mental Health,211,0.006
+IP Termination,Mental Health,212,0.006
+IP Termination,Mental Health,213,0.006
+IP Termination,Mental Health,214,0.006
+IP Termination,Mental Health,215,0.006
+IP Termination,Mental Health,216,0.006
+IP Termination,Mental Health,217,0.006
+IP Termination,Mental Health,218,0.006
+IP Termination,Mental Health,219,0.006
+IP Termination,Mental Health,220,0.006
+IP Termination,Mental Health,221,0.006
+IP Termination,Mental Health,222,0.006
+IP Termination,Mental Health,223,0.006
+IP Termination,Mental Health,224,0.006
+IP Termination,Mental Health,225,0.006
+IP Termination,Mental Health,226,0.006
+IP Termination,Mental Health,227,0.006
+IP Termination,Mental Health,228,0.006
+IP Termination,Mental Health,229,0.006
+IP Termination,Mental Health,230,0.006
+IP Termination,Mental Health,231,0.006
+IP Termination,Mental Health,232,0.006
+IP Termination,Mental Health,233,0.006
+IP Termination,Mental Health,234,0.006
+IP Termination,Mental Health,235,0.006
+IP Termination,Mental Health,236,0.006
+IP Termination,Mental Health,237,0.006
+IP Termination,Mental Health,238,0.006
+IP Termination,Mental Health,239,0.006
+IP Termination,Mental Health,240,0.006
+IP Termination,Mental Health,241,0.006
+IP Termination,Mental Health,242,0.006
+IP Termination,Mental Health,243,0.006
+IP Termination,Mental Health,244,0.006
+IP Termination,Mental Health,245,0.006
+IP Termination,Mental Health,246,0.006
+IP Termination,Mental Health,247,0.006
+IP Termination,Mental Health,248,0.006
+IP Termination,Mental Health,249,0.006
+IP Termination,Mental Health,250,0.006
+IP Termination,Mental Health,251,0.006
+IP Termination,Mental Health,252,0.006
+IP Termination,Mental Health,253,0.006
+IP Termination,Mental Health,254,0.006
+IP Termination,Mental Health,255,0.006
+IP Termination,Mental Health,256,0.006
+IP Termination,Mental Health,257,0.006
+IP Termination,Mental Health,258,0.006
+IP Termination,Mental Health,259,0.006
+IP Termination,Mental Health,260,0.006
+IP Termination,Mental Health,261,0.006
+IP Termination,Mental Health,262,0.006
+IP Termination,Mental Health,263,0.006
+IP Termination,Mental Health,264,0.006
+IP Termination,Mental Health,265,0.006
+IP Termination,Mental Health,266,0.006
+IP Termination,Mental Health,267,0.006
+IP Termination,Mental Health,268,0.006
+IP Termination,Mental Health,269,0.006
+IP Termination,Mental Health,270,0.006
+IP Termination,Mental Health,271,0.006
+IP Termination,Mental Health,272,0.006
+IP Termination,Mental Health,273,0.006
+IP Termination,Mental Health,274,0.006
+IP Termination,Mental Health,275,0.006
+IP Termination,Mental Health,276,0.006
+IP Termination,Mental Health,277,0.006
+IP Termination,Mental Health,278,0.006
+IP Termination,Mental Health,279,0.006
+IP Termination,Mental Health,280,0.006
+IP Termination,Mental Health,281,0.006
+IP Termination,Mental Health,282,0.006
+IP Termination,Mental Health,283,0.006
+IP Termination,Mental Health,284,0.006
+IP Termination,Mental Health,285,0.006
+IP Termination,Mental Health,286,0.006
+IP Termination,Mental Health,287,0.006
+IP Termination,Mental Health,288,0.006
+IP Termination,Mental Health,289,0.006
+IP Termination,Mental Health,290,0.006
+IP Termination,Mental Health,291,0.006
+IP Termination,Mental Health,292,0.006
+IP Termination,Mental Health,293,0.006
+IP Termination,Mental Health,294,0.006
+IP Termination,Mental Health,295,0.006
+IP Termination,Mental Health,296,0.006
+IP Termination,Mental Health,297,0.006
+IP Termination,Mental Health,298,0.006
+IP Termination,Mental Health,299,0.006
+IP Termination,Mental Health,300,0.006
+IP Termination,Mental Health,301,0.006
+IP Termination,Mental Health,302,0.006
+IP Termination,Mental Health,303,0.006
+IP Termination,Mental Health,304,0.006
+IP Termination,Mental Health,305,0.006
+IP Termination,Mental Health,306,0.006
+IP Termination,Mental Health,307,0.006
+IP Termination,Mental Health,308,0.006
+IP Termination,Mental Health,309,0.006
+IP Termination,Mental Health,310,0.006
+IP Termination,Mental Health,311,0.006
+IP Termination,Mental Health,312,0.006
+IP Termination,Mental Health,313,0.006
+IP Termination,Mental Health,314,0.006
+IP Termination,Mental Health,315,0.006
+IP Termination,Mental Health,316,0.006
+IP Termination,Mental Health,317,0.006
+IP Termination,Mental Health,318,0.006
+IP Termination,Mental Health,319,0.006
+IP Termination,Mental Health,320,0.006
+IP Termination,Mental Health,321,0.006
+IP Termination,Mental Health,322,0.006
+IP Termination,Mental Health,323,0.006
+IP Termination,Mental Health,324,0.006
+IP Termination,Mental Health,325,0.006
+IP Termination,Mental Health,326,0.006
+IP Termination,Mental Health,327,0.006
+IP Termination,Mental Health,328,0.006
+IP Termination,Mental Health,329,0.006
+IP Termination,Mental Health,330,0.006
+IP Termination,Mental Health,331,0.006
+IP Termination,Mental Health,332,0.006
+IP Termination,Mental Health,333,0.006
+IP Termination,Mental Health,334,0.006
+IP Termination,Mental Health,335,0.006
+IP Termination,Mental Health,336,0.006
+IP Termination,Mental Health,337,0.006
+IP Termination,Mental Health,338,0.006
+IP Termination,Mental Health,339,0.006
+IP Termination,Mental Health,340,0.006
+IP Termination,Mental Health,341,0.006
+IP Termination,Mental Health,342,0.006
+IP Termination,Mental Health,343,0.006
+IP Termination,Mental Health,344,0.006
+IP Termination,Mental Health,345,0.006
+IP Termination,Mental Health,346,0.006
+IP Termination,Mental Health,347,0.006
+IP Termination,Mental Health,348,0.006
+IP Termination,Mental Health,349,0.006
+IP Termination,Mental Health,350,0.006
+IP Termination,Mental Health,351,0.006
+IP Termination,Mental Health,352,0.006
+IP Termination,Mental Health,353,0.006
+IP Termination,Mental Health,354,0.006
+IP Termination,Mental Health,355,0.006
+IP Termination,Mental Health,356,0.006
+IP Termination,Mental Health,357,0.006
+IP Termination,Mental Health,358,0.006
+IP Termination,Mental Health,359,0.006
+IP Termination,Musculoskeletal,0,0.18
+IP Termination,Musculoskeletal,1,0.1736363636
+IP Termination,Musculoskeletal,2,0.1672727273
+IP Termination,Musculoskeletal,3,0.1609090909
+IP Termination,Musculoskeletal,4,0.1545454545
+IP Termination,Musculoskeletal,5,0.1481818182
+IP Termination,Musculoskeletal,6,0.1418181818
+IP Termination,Musculoskeletal,7,0.1354545455
+IP Termination,Musculoskeletal,8,0.1290909091
+IP Termination,Musculoskeletal,9,0.1227272727
+IP Termination,Musculoskeletal,10,0.1163636364
+IP Termination,Musculoskeletal,11,0.11
+IP Termination,Musculoskeletal,12,0.08
+IP Termination,Musculoskeletal,13,0.07727272727
+IP Termination,Musculoskeletal,14,0.07454545455
+IP Termination,Musculoskeletal,15,0.07181818182
+IP Termination,Musculoskeletal,16,0.06909090909
+IP Termination,Musculoskeletal,17,0.06636363636
+IP Termination,Musculoskeletal,18,0.06363636364
+IP Termination,Musculoskeletal,19,0.06090909091
+IP Termination,Musculoskeletal,20,0.05818181818
+IP Termination,Musculoskeletal,21,0.05545454545
+IP Termination,Musculoskeletal,22,0.05272727273
+IP Termination,Musculoskeletal,23,0.05
+IP Termination,Musculoskeletal,24,0.016
+IP Termination,Musculoskeletal,25,0.01577142857
+IP Termination,Musculoskeletal,26,0.01554285714
+IP Termination,Musculoskeletal,27,0.01531428571
+IP Termination,Musculoskeletal,28,0.01508571429
+IP Termination,Musculoskeletal,29,0.01485714286
+IP Termination,Musculoskeletal,30,0.01462857143
+IP Termination,Musculoskeletal,31,0.0144
+IP Termination,Musculoskeletal,32,0.01417142857
+IP Termination,Musculoskeletal,33,0.01394285714
+IP Termination,Musculoskeletal,34,0.01371428571
+IP Termination,Musculoskeletal,35,0.01348571429
+IP Termination,Musculoskeletal,36,0.01325714286
+IP Termination,Musculoskeletal,37,0.01302857143
+IP Termination,Musculoskeletal,38,0.0128
+IP Termination,Musculoskeletal,39,0.01257142857
+IP Termination,Musculoskeletal,40,0.01234285714
+IP Termination,Musculoskeletal,41,0.01211428571
+IP Termination,Musculoskeletal,42,0.01188571429
+IP Termination,Musculoskeletal,43,0.01165714286
+IP Termination,Musculoskeletal,44,0.01142857143
+IP Termination,Musculoskeletal,45,0.0112
+IP Termination,Musculoskeletal,46,0.01097142857
+IP Termination,Musculoskeletal,47,0.01074285714
+IP Termination,Musculoskeletal,48,0.01051428571
+IP Termination,Musculoskeletal,49,0.01028571429
+IP Termination,Musculoskeletal,50,0.01005714286
+IP Termination,Musculoskeletal,51,0.009828571429
+IP Termination,Musculoskeletal,52,0.0096
+IP Termination,Musculoskeletal,53,0.009371428571
+IP Termination,Musculoskeletal,54,0.009142857143
+IP Termination,Musculoskeletal,55,0.008914285714
+IP Termination,Musculoskeletal,56,0.008685714286
+IP Termination,Musculoskeletal,57,0.008457142857
+IP Termination,Musculoskeletal,58,0.008228571429
+IP Termination,Musculoskeletal,59,0.008
+IP Termination,Musculoskeletal,60,0.007
+IP Termination,Musculoskeletal,61,0.007
+IP Termination,Musculoskeletal,62,0.007
+IP Termination,Musculoskeletal,63,0.007
+IP Termination,Musculoskeletal,64,0.007
+IP Termination,Musculoskeletal,65,0.007
+IP Termination,Musculoskeletal,66,0.007
+IP Termination,Musculoskeletal,67,0.007
+IP Termination,Musculoskeletal,68,0.007
+IP Termination,Musculoskeletal,69,0.007
+IP Termination,Musculoskeletal,70,0.007
+IP Termination,Musculoskeletal,71,0.007
+IP Termination,Musculoskeletal,72,0.007
+IP Termination,Musculoskeletal,73,0.007
+IP Termination,Musculoskeletal,74,0.007
+IP Termination,Musculoskeletal,75,0.007
+IP Termination,Musculoskeletal,76,0.007
+IP Termination,Musculoskeletal,77,0.007
+IP Termination,Musculoskeletal,78,0.007
+IP Termination,Musculoskeletal,79,0.007
+IP Termination,Musculoskeletal,80,0.007
+IP Termination,Musculoskeletal,81,0.007
+IP Termination,Musculoskeletal,82,0.007
+IP Termination,Musculoskeletal,83,0.007
+IP Termination,Musculoskeletal,84,0.007
+IP Termination,Musculoskeletal,85,0.007
+IP Termination,Musculoskeletal,86,0.007
+IP Termination,Musculoskeletal,87,0.007
+IP Termination,Musculoskeletal,88,0.007
+IP Termination,Musculoskeletal,89,0.007
+IP Termination,Musculoskeletal,90,0.007
+IP Termination,Musculoskeletal,91,0.007
+IP Termination,Musculoskeletal,92,0.007
+IP Termination,Musculoskeletal,93,0.007
+IP Termination,Musculoskeletal,94,0.007
+IP Termination,Musculoskeletal,95,0.007
+IP Termination,Musculoskeletal,96,0.007
+IP Termination,Musculoskeletal,97,0.007
+IP Termination,Musculoskeletal,98,0.007
+IP Termination,Musculoskeletal,99,0.007
+IP Termination,Musculoskeletal,100,0.007
+IP Termination,Musculoskeletal,101,0.007
+IP Termination,Musculoskeletal,102,0.007
+IP Termination,Musculoskeletal,103,0.007
+IP Termination,Musculoskeletal,104,0.007
+IP Termination,Musculoskeletal,105,0.007
+IP Termination,Musculoskeletal,106,0.007
+IP Termination,Musculoskeletal,107,0.007
+IP Termination,Musculoskeletal,108,0.007
+IP Termination,Musculoskeletal,109,0.007
+IP Termination,Musculoskeletal,110,0.007
+IP Termination,Musculoskeletal,111,0.007
+IP Termination,Musculoskeletal,112,0.007
+IP Termination,Musculoskeletal,113,0.007
+IP Termination,Musculoskeletal,114,0.007
+IP Termination,Musculoskeletal,115,0.007
+IP Termination,Musculoskeletal,116,0.007
+IP Termination,Musculoskeletal,117,0.007
+IP Termination,Musculoskeletal,118,0.007
+IP Termination,Musculoskeletal,119,0.007
+IP Termination,Musculoskeletal,120,0.007
+IP Termination,Musculoskeletal,121,0.007
+IP Termination,Musculoskeletal,122,0.007
+IP Termination,Musculoskeletal,123,0.007
+IP Termination,Musculoskeletal,124,0.007
+IP Termination,Musculoskeletal,125,0.007
+IP Termination,Musculoskeletal,126,0.007
+IP Termination,Musculoskeletal,127,0.007
+IP Termination,Musculoskeletal,128,0.007
+IP Termination,Musculoskeletal,129,0.007
+IP Termination,Musculoskeletal,130,0.007
+IP Termination,Musculoskeletal,131,0.007
+IP Termination,Musculoskeletal,132,0.007
+IP Termination,Musculoskeletal,133,0.007
+IP Termination,Musculoskeletal,134,0.007
+IP Termination,Musculoskeletal,135,0.007
+IP Termination,Musculoskeletal,136,0.007
+IP Termination,Musculoskeletal,137,0.007
+IP Termination,Musculoskeletal,138,0.007
+IP Termination,Musculoskeletal,139,0.007
+IP Termination,Musculoskeletal,140,0.007
+IP Termination,Musculoskeletal,141,0.007
+IP Termination,Musculoskeletal,142,0.007
+IP Termination,Musculoskeletal,143,0.007
+IP Termination,Musculoskeletal,144,0.007
+IP Termination,Musculoskeletal,145,0.007
+IP Termination,Musculoskeletal,146,0.007
+IP Termination,Musculoskeletal,147,0.007
+IP Termination,Musculoskeletal,148,0.007
+IP Termination,Musculoskeletal,149,0.007
+IP Termination,Musculoskeletal,150,0.007
+IP Termination,Musculoskeletal,151,0.007
+IP Termination,Musculoskeletal,152,0.007
+IP Termination,Musculoskeletal,153,0.007
+IP Termination,Musculoskeletal,154,0.007
+IP Termination,Musculoskeletal,155,0.007
+IP Termination,Musculoskeletal,156,0.007
+IP Termination,Musculoskeletal,157,0.007
+IP Termination,Musculoskeletal,158,0.007
+IP Termination,Musculoskeletal,159,0.007
+IP Termination,Musculoskeletal,160,0.007
+IP Termination,Musculoskeletal,161,0.007
+IP Termination,Musculoskeletal,162,0.007
+IP Termination,Musculoskeletal,163,0.007
+IP Termination,Musculoskeletal,164,0.007
+IP Termination,Musculoskeletal,165,0.007
+IP Termination,Musculoskeletal,166,0.007
+IP Termination,Musculoskeletal,167,0.007
+IP Termination,Musculoskeletal,168,0.007
+IP Termination,Musculoskeletal,169,0.007
+IP Termination,Musculoskeletal,170,0.007
+IP Termination,Musculoskeletal,171,0.007
+IP Termination,Musculoskeletal,172,0.007
+IP Termination,Musculoskeletal,173,0.007
+IP Termination,Musculoskeletal,174,0.007
+IP Termination,Musculoskeletal,175,0.007
+IP Termination,Musculoskeletal,176,0.007
+IP Termination,Musculoskeletal,177,0.007
+IP Termination,Musculoskeletal,178,0.007
+IP Termination,Musculoskeletal,179,0.007
+IP Termination,Musculoskeletal,180,0.007
+IP Termination,Musculoskeletal,181,0.007
+IP Termination,Musculoskeletal,182,0.007
+IP Termination,Musculoskeletal,183,0.007
+IP Termination,Musculoskeletal,184,0.007
+IP Termination,Musculoskeletal,185,0.007
+IP Termination,Musculoskeletal,186,0.007
+IP Termination,Musculoskeletal,187,0.007
+IP Termination,Musculoskeletal,188,0.007
+IP Termination,Musculoskeletal,189,0.007
+IP Termination,Musculoskeletal,190,0.007
+IP Termination,Musculoskeletal,191,0.007
+IP Termination,Musculoskeletal,192,0.007
+IP Termination,Musculoskeletal,193,0.007
+IP Termination,Musculoskeletal,194,0.007
+IP Termination,Musculoskeletal,195,0.007
+IP Termination,Musculoskeletal,196,0.007
+IP Termination,Musculoskeletal,197,0.007
+IP Termination,Musculoskeletal,198,0.007
+IP Termination,Musculoskeletal,199,0.007
+IP Termination,Musculoskeletal,200,0.007
+IP Termination,Musculoskeletal,201,0.007
+IP Termination,Musculoskeletal,202,0.007
+IP Termination,Musculoskeletal,203,0.007
+IP Termination,Musculoskeletal,204,0.007
+IP Termination,Musculoskeletal,205,0.007
+IP Termination,Musculoskeletal,206,0.007
+IP Termination,Musculoskeletal,207,0.007
+IP Termination,Musculoskeletal,208,0.007
+IP Termination,Musculoskeletal,209,0.007
+IP Termination,Musculoskeletal,210,0.007
+IP Termination,Musculoskeletal,211,0.007
+IP Termination,Musculoskeletal,212,0.007
+IP Termination,Musculoskeletal,213,0.007
+IP Termination,Musculoskeletal,214,0.007
+IP Termination,Musculoskeletal,215,0.007
+IP Termination,Musculoskeletal,216,0.007
+IP Termination,Musculoskeletal,217,0.007
+IP Termination,Musculoskeletal,218,0.007
+IP Termination,Musculoskeletal,219,0.007
+IP Termination,Musculoskeletal,220,0.007
+IP Termination,Musculoskeletal,221,0.007
+IP Termination,Musculoskeletal,222,0.007
+IP Termination,Musculoskeletal,223,0.007
+IP Termination,Musculoskeletal,224,0.007
+IP Termination,Musculoskeletal,225,0.007
+IP Termination,Musculoskeletal,226,0.007
+IP Termination,Musculoskeletal,227,0.007
+IP Termination,Musculoskeletal,228,0.007
+IP Termination,Musculoskeletal,229,0.007
+IP Termination,Musculoskeletal,230,0.007
+IP Termination,Musculoskeletal,231,0.007
+IP Termination,Musculoskeletal,232,0.007
+IP Termination,Musculoskeletal,233,0.007
+IP Termination,Musculoskeletal,234,0.007
+IP Termination,Musculoskeletal,235,0.007
+IP Termination,Musculoskeletal,236,0.007
+IP Termination,Musculoskeletal,237,0.007
+IP Termination,Musculoskeletal,238,0.007
+IP Termination,Musculoskeletal,239,0.007
+IP Termination,Musculoskeletal,240,0.007
+IP Termination,Musculoskeletal,241,0.007
+IP Termination,Musculoskeletal,242,0.007
+IP Termination,Musculoskeletal,243,0.007
+IP Termination,Musculoskeletal,244,0.007
+IP Termination,Musculoskeletal,245,0.007
+IP Termination,Musculoskeletal,246,0.007
+IP Termination,Musculoskeletal,247,0.007
+IP Termination,Musculoskeletal,248,0.007
+IP Termination,Musculoskeletal,249,0.007
+IP Termination,Musculoskeletal,250,0.007
+IP Termination,Musculoskeletal,251,0.007
+IP Termination,Musculoskeletal,252,0.007
+IP Termination,Musculoskeletal,253,0.007
+IP Termination,Musculoskeletal,254,0.007
+IP Termination,Musculoskeletal,255,0.007
+IP Termination,Musculoskeletal,256,0.007
+IP Termination,Musculoskeletal,257,0.007
+IP Termination,Musculoskeletal,258,0.007
+IP Termination,Musculoskeletal,259,0.007
+IP Termination,Musculoskeletal,260,0.007
+IP Termination,Musculoskeletal,261,0.007
+IP Termination,Musculoskeletal,262,0.007
+IP Termination,Musculoskeletal,263,0.007
+IP Termination,Musculoskeletal,264,0.007
+IP Termination,Musculoskeletal,265,0.007
+IP Termination,Musculoskeletal,266,0.007
+IP Termination,Musculoskeletal,267,0.007
+IP Termination,Musculoskeletal,268,0.007
+IP Termination,Musculoskeletal,269,0.007
+IP Termination,Musculoskeletal,270,0.007
+IP Termination,Musculoskeletal,271,0.007
+IP Termination,Musculoskeletal,272,0.007
+IP Termination,Musculoskeletal,273,0.007
+IP Termination,Musculoskeletal,274,0.007
+IP Termination,Musculoskeletal,275,0.007
+IP Termination,Musculoskeletal,276,0.007
+IP Termination,Musculoskeletal,277,0.007
+IP Termination,Musculoskeletal,278,0.007
+IP Termination,Musculoskeletal,279,0.007
+IP Termination,Musculoskeletal,280,0.007
+IP Termination,Musculoskeletal,281,0.007
+IP Termination,Musculoskeletal,282,0.007
+IP Termination,Musculoskeletal,283,0.007
+IP Termination,Musculoskeletal,284,0.007
+IP Termination,Musculoskeletal,285,0.007
+IP Termination,Musculoskeletal,286,0.007
+IP Termination,Musculoskeletal,287,0.007
+IP Termination,Musculoskeletal,288,0.007
+IP Termination,Musculoskeletal,289,0.007
+IP Termination,Musculoskeletal,290,0.007
+IP Termination,Musculoskeletal,291,0.007
+IP Termination,Musculoskeletal,292,0.007
+IP Termination,Musculoskeletal,293,0.007
+IP Termination,Musculoskeletal,294,0.007
+IP Termination,Musculoskeletal,295,0.007
+IP Termination,Musculoskeletal,296,0.007
+IP Termination,Musculoskeletal,297,0.007
+IP Termination,Musculoskeletal,298,0.007
+IP Termination,Musculoskeletal,299,0.007
+IP Termination,Musculoskeletal,300,0.007
+IP Termination,Musculoskeletal,301,0.007
+IP Termination,Musculoskeletal,302,0.007
+IP Termination,Musculoskeletal,303,0.007
+IP Termination,Musculoskeletal,304,0.007
+IP Termination,Musculoskeletal,305,0.007
+IP Termination,Musculoskeletal,306,0.007
+IP Termination,Musculoskeletal,307,0.007
+IP Termination,Musculoskeletal,308,0.007
+IP Termination,Musculoskeletal,309,0.007
+IP Termination,Musculoskeletal,310,0.007
+IP Termination,Musculoskeletal,311,0.007
+IP Termination,Musculoskeletal,312,0.007
+IP Termination,Musculoskeletal,313,0.007
+IP Termination,Musculoskeletal,314,0.007
+IP Termination,Musculoskeletal,315,0.007
+IP Termination,Musculoskeletal,316,0.007
+IP Termination,Musculoskeletal,317,0.007
+IP Termination,Musculoskeletal,318,0.007
+IP Termination,Musculoskeletal,319,0.007
+IP Termination,Musculoskeletal,320,0.007
+IP Termination,Musculoskeletal,321,0.007
+IP Termination,Musculoskeletal,322,0.007
+IP Termination,Musculoskeletal,323,0.007
+IP Termination,Musculoskeletal,324,0.007
+IP Termination,Musculoskeletal,325,0.007
+IP Termination,Musculoskeletal,326,0.007
+IP Termination,Musculoskeletal,327,0.007
+IP Termination,Musculoskeletal,328,0.007
+IP Termination,Musculoskeletal,329,0.007
+IP Termination,Musculoskeletal,330,0.007
+IP Termination,Musculoskeletal,331,0.007
+IP Termination,Musculoskeletal,332,0.007
+IP Termination,Musculoskeletal,333,0.007
+IP Termination,Musculoskeletal,334,0.007
+IP Termination,Musculoskeletal,335,0.007
+IP Termination,Musculoskeletal,336,0.007
+IP Termination,Musculoskeletal,337,0.007
+IP Termination,Musculoskeletal,338,0.007
+IP Termination,Musculoskeletal,339,0.007
+IP Termination,Musculoskeletal,340,0.007
+IP Termination,Musculoskeletal,341,0.007
+IP Termination,Musculoskeletal,342,0.007
+IP Termination,Musculoskeletal,343,0.007
+IP Termination,Musculoskeletal,344,0.007
+IP Termination,Musculoskeletal,345,0.007
+IP Termination,Musculoskeletal,346,0.007
+IP Termination,Musculoskeletal,347,0.007
+IP Termination,Musculoskeletal,348,0.007
+IP Termination,Musculoskeletal,349,0.007
+IP Termination,Musculoskeletal,350,0.007
+IP Termination,Musculoskeletal,351,0.007
+IP Termination,Musculoskeletal,352,0.007
+IP Termination,Musculoskeletal,353,0.007
+IP Termination,Musculoskeletal,354,0.007
+IP Termination,Musculoskeletal,355,0.007
+IP Termination,Musculoskeletal,356,0.007
+IP Termination,Musculoskeletal,357,0.007
+IP Termination,Musculoskeletal,358,0.007
+IP Termination,Musculoskeletal,359,0.007
+IP Termination,Other,0,0.11
+IP Termination,Other,1,0.1063636364
+IP Termination,Other,2,0.1027272727
+IP Termination,Other,3,0.09909090909
+IP Termination,Other,4,0.09545454545
+IP Termination,Other,5,0.09181818182
+IP Termination,Other,6,0.08818181818
+IP Termination,Other,7,0.08454545455
+IP Termination,Other,8,0.08090909091
+IP Termination,Other,9,0.07727272727
+IP Termination,Other,10,0.07363636364
+IP Termination,Other,11,0.07
+IP Termination,Other,12,0.05
+IP Termination,Other,13,0.04863636364
+IP Termination,Other,14,0.04727272727
+IP Termination,Other,15,0.04590909091
+IP Termination,Other,16,0.04454545455
+IP Termination,Other,17,0.04318181818
+IP Termination,Other,18,0.04181818182
+IP Termination,Other,19,0.04045454545
+IP Termination,Other,20,0.03909090909
+IP Termination,Other,21,0.03772727273
+IP Termination,Other,22,0.03636363636
+IP Termination,Other,23,0.035
+IP Termination,Other,24,0.011
+IP Termination,Other,25,0.01085714286
+IP Termination,Other,26,0.01071428571
+IP Termination,Other,27,0.01057142857
+IP Termination,Other,28,0.01042857143
+IP Termination,Other,29,0.01028571429
+IP Termination,Other,30,0.01014285714
+IP Termination,Other,31,0.01
+IP Termination,Other,32,0.009857142857
+IP Termination,Other,33,0.009714285714
+IP Termination,Other,34,0.009571428571
+IP Termination,Other,35,0.009428571429
+IP Termination,Other,36,0.009285714286
+IP Termination,Other,37,0.009142857143
+IP Termination,Other,38,0.009
+IP Termination,Other,39,0.008857142857
+IP Termination,Other,40,0.008714285714
+IP Termination,Other,41,0.008571428571
+IP Termination,Other,42,0.008428571429
+IP Termination,Other,43,0.008285714286
+IP Termination,Other,44,0.008142857143
+IP Termination,Other,45,0.008
+IP Termination,Other,46,0.007857142857
+IP Termination,Other,47,0.007714285714
+IP Termination,Other,48,0.007571428571
+IP Termination,Other,49,0.007428571429
+IP Termination,Other,50,0.007285714286
+IP Termination,Other,51,0.007142857143
+IP Termination,Other,52,0.007
+IP Termination,Other,53,0.006857142857
+IP Termination,Other,54,0.006714285714
+IP Termination,Other,55,0.006571428571
+IP Termination,Other,56,0.006428571429
+IP Termination,Other,57,0.006285714286
+IP Termination,Other,58,0.006142857143
+IP Termination,Other,59,0.006
+IP Termination,Other,60,0.005
+IP Termination,Other,61,0.005
+IP Termination,Other,62,0.005
+IP Termination,Other,63,0.005
+IP Termination,Other,64,0.005
+IP Termination,Other,65,0.005
+IP Termination,Other,66,0.005
+IP Termination,Other,67,0.005
+IP Termination,Other,68,0.005
+IP Termination,Other,69,0.005
+IP Termination,Other,70,0.005
+IP Termination,Other,71,0.005
+IP Termination,Other,72,0.005
+IP Termination,Other,73,0.005
+IP Termination,Other,74,0.005
+IP Termination,Other,75,0.005
+IP Termination,Other,76,0.005
+IP Termination,Other,77,0.005
+IP Termination,Other,78,0.005
+IP Termination,Other,79,0.005
+IP Termination,Other,80,0.005
+IP Termination,Other,81,0.005
+IP Termination,Other,82,0.005
+IP Termination,Other,83,0.005
+IP Termination,Other,84,0.005
+IP Termination,Other,85,0.005
+IP Termination,Other,86,0.005
+IP Termination,Other,87,0.005
+IP Termination,Other,88,0.005
+IP Termination,Other,89,0.005
+IP Termination,Other,90,0.005
+IP Termination,Other,91,0.005
+IP Termination,Other,92,0.005
+IP Termination,Other,93,0.005
+IP Termination,Other,94,0.005
+IP Termination,Other,95,0.005
+IP Termination,Other,96,0.005
+IP Termination,Other,97,0.005
+IP Termination,Other,98,0.005
+IP Termination,Other,99,0.005
+IP Termination,Other,100,0.005
+IP Termination,Other,101,0.005
+IP Termination,Other,102,0.005
+IP Termination,Other,103,0.005
+IP Termination,Other,104,0.005
+IP Termination,Other,105,0.005
+IP Termination,Other,106,0.005
+IP Termination,Other,107,0.005
+IP Termination,Other,108,0.005
+IP Termination,Other,109,0.005
+IP Termination,Other,110,0.005
+IP Termination,Other,111,0.005
+IP Termination,Other,112,0.005
+IP Termination,Other,113,0.005
+IP Termination,Other,114,0.005
+IP Termination,Other,115,0.005
+IP Termination,Other,116,0.005
+IP Termination,Other,117,0.005
+IP Termination,Other,118,0.005
+IP Termination,Other,119,0.005
+IP Termination,Other,120,0.005
+IP Termination,Other,121,0.005
+IP Termination,Other,122,0.005
+IP Termination,Other,123,0.005
+IP Termination,Other,124,0.005
+IP Termination,Other,125,0.005
+IP Termination,Other,126,0.005
+IP Termination,Other,127,0.005
+IP Termination,Other,128,0.005
+IP Termination,Other,129,0.005
+IP Termination,Other,130,0.005
+IP Termination,Other,131,0.005
+IP Termination,Other,132,0.005
+IP Termination,Other,133,0.005
+IP Termination,Other,134,0.005
+IP Termination,Other,135,0.005
+IP Termination,Other,136,0.005
+IP Termination,Other,137,0.005
+IP Termination,Other,138,0.005
+IP Termination,Other,139,0.005
+IP Termination,Other,140,0.005
+IP Termination,Other,141,0.005
+IP Termination,Other,142,0.005
+IP Termination,Other,143,0.005
+IP Termination,Other,144,0.005
+IP Termination,Other,145,0.005
+IP Termination,Other,146,0.005
+IP Termination,Other,147,0.005
+IP Termination,Other,148,0.005
+IP Termination,Other,149,0.005
+IP Termination,Other,150,0.005
+IP Termination,Other,151,0.005
+IP Termination,Other,152,0.005
+IP Termination,Other,153,0.005
+IP Termination,Other,154,0.005
+IP Termination,Other,155,0.005
+IP Termination,Other,156,0.005
+IP Termination,Other,157,0.005
+IP Termination,Other,158,0.005
+IP Termination,Other,159,0.005
+IP Termination,Other,160,0.005
+IP Termination,Other,161,0.005
+IP Termination,Other,162,0.005
+IP Termination,Other,163,0.005
+IP Termination,Other,164,0.005
+IP Termination,Other,165,0.005
+IP Termination,Other,166,0.005
+IP Termination,Other,167,0.005
+IP Termination,Other,168,0.005
+IP Termination,Other,169,0.005
+IP Termination,Other,170,0.005
+IP Termination,Other,171,0.005
+IP Termination,Other,172,0.005
+IP Termination,Other,173,0.005
+IP Termination,Other,174,0.005
+IP Termination,Other,175,0.005
+IP Termination,Other,176,0.005
+IP Termination,Other,177,0.005
+IP Termination,Other,178,0.005
+IP Termination,Other,179,0.005
+IP Termination,Other,180,0.005
+IP Termination,Other,181,0.005
+IP Termination,Other,182,0.005
+IP Termination,Other,183,0.005
+IP Termination,Other,184,0.005
+IP Termination,Other,185,0.005
+IP Termination,Other,186,0.005
+IP Termination,Other,187,0.005
+IP Termination,Other,188,0.005
+IP Termination,Other,189,0.005
+IP Termination,Other,190,0.005
+IP Termination,Other,191,0.005
+IP Termination,Other,192,0.005
+IP Termination,Other,193,0.005
+IP Termination,Other,194,0.005
+IP Termination,Other,195,0.005
+IP Termination,Other,196,0.005
+IP Termination,Other,197,0.005
+IP Termination,Other,198,0.005
+IP Termination,Other,199,0.005
+IP Termination,Other,200,0.005
+IP Termination,Other,201,0.005
+IP Termination,Other,202,0.005
+IP Termination,Other,203,0.005
+IP Termination,Other,204,0.005
+IP Termination,Other,205,0.005
+IP Termination,Other,206,0.005
+IP Termination,Other,207,0.005
+IP Termination,Other,208,0.005
+IP Termination,Other,209,0.005
+IP Termination,Other,210,0.005
+IP Termination,Other,211,0.005
+IP Termination,Other,212,0.005
+IP Termination,Other,213,0.005
+IP Termination,Other,214,0.005
+IP Termination,Other,215,0.005
+IP Termination,Other,216,0.005
+IP Termination,Other,217,0.005
+IP Termination,Other,218,0.005
+IP Termination,Other,219,0.005
+IP Termination,Other,220,0.005
+IP Termination,Other,221,0.005
+IP Termination,Other,222,0.005
+IP Termination,Other,223,0.005
+IP Termination,Other,224,0.005
+IP Termination,Other,225,0.005
+IP Termination,Other,226,0.005
+IP Termination,Other,227,0.005
+IP Termination,Other,228,0.005
+IP Termination,Other,229,0.005
+IP Termination,Other,230,0.005
+IP Termination,Other,231,0.005
+IP Termination,Other,232,0.005
+IP Termination,Other,233,0.005
+IP Termination,Other,234,0.005
+IP Termination,Other,235,0.005
+IP Termination,Other,236,0.005
+IP Termination,Other,237,0.005
+IP Termination,Other,238,0.005
+IP Termination,Other,239,0.005
+IP Termination,Other,240,0.005
+IP Termination,Other,241,0.005
+IP Termination,Other,242,0.005
+IP Termination,Other,243,0.005
+IP Termination,Other,244,0.005
+IP Termination,Other,245,0.005
+IP Termination,Other,246,0.005
+IP Termination,Other,247,0.005
+IP Termination,Other,248,0.005
+IP Termination,Other,249,0.005
+IP Termination,Other,250,0.005
+IP Termination,Other,251,0.005
+IP Termination,Other,252,0.005
+IP Termination,Other,253,0.005
+IP Termination,Other,254,0.005
+IP Termination,Other,255,0.005
+IP Termination,Other,256,0.005
+IP Termination,Other,257,0.005
+IP Termination,Other,258,0.005
+IP Termination,Other,259,0.005
+IP Termination,Other,260,0.005
+IP Termination,Other,261,0.005
+IP Termination,Other,262,0.005
+IP Termination,Other,263,0.005
+IP Termination,Other,264,0.005
+IP Termination,Other,265,0.005
+IP Termination,Other,266,0.005
+IP Termination,Other,267,0.005
+IP Termination,Other,268,0.005
+IP Termination,Other,269,0.005
+IP Termination,Other,270,0.005
+IP Termination,Other,271,0.005
+IP Termination,Other,272,0.005
+IP Termination,Other,273,0.005
+IP Termination,Other,274,0.005
+IP Termination,Other,275,0.005
+IP Termination,Other,276,0.005
+IP Termination,Other,277,0.005
+IP Termination,Other,278,0.005
+IP Termination,Other,279,0.005
+IP Termination,Other,280,0.005
+IP Termination,Other,281,0.005
+IP Termination,Other,282,0.005
+IP Termination,Other,283,0.005
+IP Termination,Other,284,0.005
+IP Termination,Other,285,0.005
+IP Termination,Other,286,0.005
+IP Termination,Other,287,0.005
+IP Termination,Other,288,0.005
+IP Termination,Other,289,0.005
+IP Termination,Other,290,0.005
+IP Termination,Other,291,0.005
+IP Termination,Other,292,0.005
+IP Termination,Other,293,0.005
+IP Termination,Other,294,0.005
+IP Termination,Other,295,0.005
+IP Termination,Other,296,0.005
+IP Termination,Other,297,0.005
+IP Termination,Other,298,0.005
+IP Termination,Other,299,0.005
+IP Termination,Other,300,0.005
+IP Termination,Other,301,0.005
+IP Termination,Other,302,0.005
+IP Termination,Other,303,0.005
+IP Termination,Other,304,0.005
+IP Termination,Other,305,0.005
+IP Termination,Other,306,0.005
+IP Termination,Other,307,0.005
+IP Termination,Other,308,0.005
+IP Termination,Other,309,0.005
+IP Termination,Other,310,0.005
+IP Termination,Other,311,0.005
+IP Termination,Other,312,0.005
+IP Termination,Other,313,0.005
+IP Termination,Other,314,0.005
+IP Termination,Other,315,0.005
+IP Termination,Other,316,0.005
+IP Termination,Other,317,0.005
+IP Termination,Other,318,0.005
+IP Termination,Other,319,0.005
+IP Termination,Other,320,0.005
+IP Termination,Other,321,0.005
+IP Termination,Other,322,0.005
+IP Termination,Other,323,0.005
+IP Termination,Other,324,0.005
+IP Termination,Other,325,0.005
+IP Termination,Other,326,0.005
+IP Termination,Other,327,0.005
+IP Termination,Other,328,0.005
+IP Termination,Other,329,0.005
+IP Termination,Other,330,0.005
+IP Termination,Other,331,0.005
+IP Termination,Other,332,0.005
+IP Termination,Other,333,0.005
+IP Termination,Other,334,0.005
+IP Termination,Other,335,0.005
+IP Termination,Other,336,0.005
+IP Termination,Other,337,0.005
+IP Termination,Other,338,0.005
+IP Termination,Other,339,0.005
+IP Termination,Other,340,0.005
+IP Termination,Other,341,0.005
+IP Termination,Other,342,0.005
+IP Termination,Other,343,0.005
+IP Termination,Other,344,0.005
+IP Termination,Other,345,0.005
+IP Termination,Other,346,0.005
+IP Termination,Other,347,0.005
+IP Termination,Other,348,0.005
+IP Termination,Other,349,0.005
+IP Termination,Other,350,0.005
+IP Termination,Other,351,0.005
+IP Termination,Other,352,0.005
+IP Termination,Other,353,0.005
+IP Termination,Other,354,0.005
+IP Termination,Other,355,0.005
+IP Termination,Other,356,0.005
+IP Termination,Other,357,0.005
+IP Termination,Other,358,0.005
+IP Termination,Other,359,0.005
