@@ -1,0 +1,7 @@
+{ "id": "04-findings", "tab": "findings", "title": "Tab 4 — Findings", "steps": [
+ {"act": [{"do":"click","name":"^4\\s*Findings"}], "vo": "Tab four. Findings."},
+ {"act": [{"do":"wait","ms":900},{"do":"scroll","dy":420}], "vo": "Five cards, one per benefit: Death, C I, T P D, I P, and I P termination. Each shows actual, expected, and A E by year."},
+ {"act": [{"do":"scroll","dy":420}], "vo": "A E is actual claims divided by expected. One is parity. Above one, the book ran worse than the pricing assumed."},
+ {"act": [{"do":"scroll","dy":-840},{"do":"wait","ms":500}], "vo": "Every band on these charts is the counting uncertainty the engine calculated, not a decoration."},
+ {"act": [{"do":"wait","ms":400}], "vo": "Anything that does not match the assumed line stays visible here. Next: cut the same numbers any way you like."}
+]}

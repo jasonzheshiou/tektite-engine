@@ -1,0 +1,8 @@
+{ "id": "02-assumptions", "tab": "assumptions", "title": "Tab 2 — Assumptions", "steps": [
+ {"act": [{"do":"click","name":"^2\\s*Assumptions"}], "vo": "Tab two. Assumptions."},
+ {"act": [{"do":"wait","ms":800},{"do":"scroll","dy":420}], "vo": "Seven cards hold the pricing basis: how each benefit was expected to behave, at what rates, by which factors."},
+ {"act": [{"do":"clickSel","sel":".stx-card >> nth=0"},{"do":"scroll","dy":380}], "vo": "Open a card. The assumption tables are the same bytes the engine priced with, and each card says what it moved."},
+ {"act": [{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=0"},{"do":"wait","ms":450},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=1"},{"do":"wait","ms":450},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=2"},{"do":"wait","ms":450},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=3"},{"do":"wait","ms":450},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=4"},{"do":"wait","ms":450},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=5"},{"do":"wait","ms":450},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=6"},{"do":"wait","ms":600}], "vo": "Inside every card, load your own file: bring your own pricing curve and the next run re-prices against it. Seven cards, seven pickers — we cancel every one, so the pinned baseline stays."},
+ {"act": [{"do":"scroll","dy":-800},{"do":"wait","ms":500}], "vo": "Swap a pricing file here and the next run re-prices live against it. The engine keeps the definition in one auditable card."},
+ {"act": [{"do":"wait","ms":400}], "vo": "Sign-off later records that you checked these, against their hashes. Next: run the engine."}
+]}

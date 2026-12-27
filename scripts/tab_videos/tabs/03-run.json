@@ -1,0 +1,8 @@
+{ "id": "03-run", "tab": "run", "title": "Tab 3 — Run", "steps": [
+ {"act": [{"do":"click","name":"^3\\s*Run"}], "vo": "Tab three. Run. Everything you have seen so far is about to be earned."},
+ {"act": [{"do":"wait","ms":600},{"do":"click","name":"run everything"}], "vo": "Press run everything. The engine starts right here, from the exact files the Inputs tab pinned."},
+ {"act": [{"do":"wait","ms":4500},{"do":"scroll","dy":300}], "vo": "Seventeen engine steps turn the source files into exposure, claims, and yearly grids. Every figure is calculated in Python — the browser never does the math."},
+ {"act": [{"do":"wait","ms":2000},{"do":"scroll","dy":-300}], "vo": "As the sweep finishes, the bar lands full green — the browser draws only bytes the engine exported."},
+ {"act": [{"do":"expect","text":"1168/1168","timeout":240000}], "vo": "Eleven hundred sixty eight of eleven hundred sixty eight checks tie every figure to the study's published frames."},
+ {"act": [{"do":"scroll","dy":-500},{"do":"wait","ms":600}], "vo": "A finished run saves itself as an immutable record. That same record carries every later tab. Next: what the numbers actually say."}
+]}

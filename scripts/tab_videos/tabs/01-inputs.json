@@ -1,0 +1,10 @@
+{ "id": "01-inputs", "tab": "inputs", "title": "Tab 1 — Inputs", "steps": [
+ {"act": [{"do":"wait","ms":900}], "vo": "This is the A E experience study app. Ten tabs, one rule: Python does every calculation. The browser only places numbers the engine exported."},
+ {"act": [{"do":"click","name":"start at Inputs"}], "vo": "Start here: start at Inputs. Nothing saved, nothing staged — a completely new visitor."},
+ {"act": [{"do":"click","name":"^1\\s*Inputs"}], "vo": "Tab one. Inputs."},
+ {"act": [{"do":"wait","ms":700},{"do":"scroll","dy":380}], "vo": "Seven controls: the policy register, claims, exposure, and the pricing files, exactly as this run pinned them."},
+ {"act": [{"do":"scroll","dy":380}], "vo": "Each control shows the real file behind it and its hash. The engine hashes the bytes, not the filenames."},
+ {"act": [{"do":"scroll","dy":-760},{"do":"wait","ms":600}], "vo": "Swap a file and the hash changes, and the engine says so. A wrong file is refused with the exact missing columns, never half read."},
+ {"act": [{"do":"scroll","dy":420},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=0"},{"do":"wait","ms":500},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=1"},{"do":"wait","ms":500},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=2"},{"do":"wait","ms":500},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=3"},{"do":"wait","ms":500},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=4"},{"do":"wait","ms":500},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=5"},{"do":"wait","ms":500},{"do":"clickSel","sel":"button:has-text('load your own file') >> nth=6"},{"do":"wait","ms":600}], "vo": "And this button, on every one of the seven files, is how a person brings their own data: load your own file. Each click opens the browser's picker; here we choose nothing and cancel, and the pinned release stays in place."},
+ {"act": [{"do":"scroll","dy":-380},{"do":"wait","ms":500}], "vo": "Nothing runs without a byte you can point at. Next: the assumptions behind the expected."}
+]}

@@ -1,0 +1,6 @@
+{ "id": "06-output", "tab": "output", "title": "Tab 6 — Output", "steps": [
+ {"act": [{"do":"click","name":"^6\\s*Output"}], "vo": "Tab six. Output."},
+ {"act": [{"do":"wait","ms":900},{"do":"scroll","dy":420}], "vo": "The report this run published: questions, answers, and figures, each with the engine card that produced it."},
+ {"act": [{"do":"scroll","dy":420}], "vo": "Nothing here was typed in by hand. Re-open the saved record and the same blocks return, byte for byte."},
+ {"act": [{"do":"scroll","dy":-840},{"do":"wait","ms":500}], "vo": "The published report is this run: re-openable, hash-backed, reproducible. Next: put your name on it."}
+]}

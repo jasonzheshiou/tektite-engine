@@ -1,0 +1,7 @@
+{ "id": "08-calc", "tab": "calc", "title": "Tab 8 — Calculation", "steps": [
+ {"act": [{"do":"click","name":"^8\\s*Calculation"}], "vo": "Tab eight. Calculation. The whole engine, full screen."},
+ {"act": [{"do":"wait","ms":900},{"do":"scroll","dy":420}], "vo": "Fifty one engine steps, sixty four links, every one an auditable card."},
+ {"act": [{"do":"scroll","dy":300},{"do":"wait","ms":900},{"do":"scroll","dy":-300}], "vo": "Open any step and the actual Python it ran appears, with the exact values it exported."},
+ {"act": [{"do":"scroll","dy":-420},{"do":"wait","ms":500}], "vo": "This is where the sign-off on the calculation earns its name: you can read what ran."},
+ {"act": [{"do":"wait","ms":400}], "vo": "Next: what the engine found on its own."}
+]}

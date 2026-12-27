@@ -1,0 +1,8 @@
+{ "id": "10-ai", "tab": "recommend", "title": "Insights — AI", "steps": [
+ {"act": [{"do":"click","name":"^AI$"}], "vo": "And the last tab: the A I frame."},
+ {"act": [{"do":"wait","ms":700},{"do":"click","name":"run the reading"},{"do":"wait","ms":600},{"do":"click","name":"replay the recorded reading"},{"do":"wait","ms":900}], "vo": "Demo mode replays a reading this build actually recorded. No request leaves the browser."},
+ {"act": [{"do":"press","key":"Escape"},{"do":"wait","ms":400},{"do":"scroll","dy":380}], "vo": "Every claim counts how many recorded samplings made it. One of one. Two of two. Support you can see."},
+ {"act": [{"do":"scroll","dy":-380},{"do":"wait","ms":600}], "vo": "Each claim wears the engine's own title and the same chart the Inference tab drew."},
+ {"act": [{"do":"press","key":"Escape"},{"do":"wait","ms":300},{"do":"click","name":"run the reading"},{"do":"wait","ms":1400},{"do":"press","key":"Escape"}], "vo": "The gear panel holds your model endpoint, kept on this browser only."},
+ {"act": [{"do":"wait","ms":500}], "vo": "Ten tabs, one engine, every number provable. That is the app."}
+]}

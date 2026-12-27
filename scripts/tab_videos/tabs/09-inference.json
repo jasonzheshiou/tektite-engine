@@ -1,0 +1,7 @@
+{ "id": "09-inference", "tab": "inference", "title": "Insights — Inference", "steps": [
+ {"act": [{"do":"click","name":"^Inference$"}], "vo": "Insight time. The Inference tab."},
+ {"act": [{"do":"wait","ms":900},{"do":"scroll","dy":420}], "vo": "Seventy findings from the engine's own statistical screen, sorted by how strong the evidence is."},
+ {"act": [{"do":"clickSel","sel":".stx-evi >> nth=0"},{"do":"wait","ms":1100}], "vo": "Each finding names itself plainly, like I P overall spike up twenty twenty to twenty twenty two, and draws its own evidence chart."},
+ {"act": [{"do":"wait","ms":700},{"do":"click","name":"close"},{"do":"press","key":"Escape"}],"vo": "The shaded band is counting uncertainty. Dashed lines show what the detector fitted. Axes named, everything labeled."},
+ {"act": [{"do":"scroll","dy":-400},{"do":"wait","ms":500}], "vo": "Nothing here is drawn that the engine did not say. Next: the A I frame."}
+]}

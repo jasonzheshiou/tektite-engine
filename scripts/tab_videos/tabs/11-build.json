@@ -1,0 +1,31 @@
+{
+  "id": "11-build",
+  "tab": "11-build",
+  "title": "Build a clean engine with an AI agent",
+  "steps": [
+    { "act": [ { "do": "wait", "ms": 900 }, { "do": "gotoUrl", "url": "http://127.0.0.1:8734/guide/build-stage/index.html", "ms": 900 }, { "do": "next" } ],
+      "vo": "Every number this app prints is calculated by one clean Python engine. Watch one get built, card by card." },
+    { "act": [ { "do": "next" } ],
+      "vo": "The rule goes first: python is the only calculator. The browser may place, slice and draw, and never calculates. The engine lands as cards on shelves — thirteen inputs, six definitions, seventeen calculations." },
+    { "act": [ { "do": "next" } ],
+      "vo": "The engineer starts from the inputs: hash everything that lands." },
+    { "act": [ { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next", "ms": 90 }, { "do": "next" } ],
+      "vo": "Input card by input card, each stamped with its own digest. The bytes themselves are the evidence." },
+    { "act": [ { "do": "next" } ],
+      "vo": "Now every definition gets its own card, with the python that decides it." },
+    { "act": [ { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next", "ms": 2500 } ],
+      "vo": "The A E card opens on its real lines: observed claims over expected claims, and nothing else." },
+    { "act": [ { "do": "next" } ],
+      "vo": "Six definitions, six python cards. Lines of that python running in the browser: zero." },
+    { "act": [ { "do": "next" } ],
+      "vo": "Now the calculations. Nothing hidden." },
+    { "act": [ { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next" }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 }, { "do": "next", "ms": 80 } ],
+      "vo": "Seventeen calculation cards — grids, factors, screens. Every card declares what it consumes and what it exports." },
+    { "act": [ { "do": "next" }, { "do": "next" } ],
+      "vo": "Then inference, pivots, the assistant and the published output. Fifty-one cards, sixty-four links, one python-only engine." },
+    { "act": [ { "do": "next" }, { "do": "wait", "ms": 1400 }, { "do": "next" } ],
+      "vo": "Prove it. The engine re-reads its own release — 1,168 of 1,168 checks pass." },
+    { "act": [ { "do": "next" } ],
+      "vo": "Same cards, same hashes, every single build. That is the engine that proves its own numbers." }
+  ]
+}

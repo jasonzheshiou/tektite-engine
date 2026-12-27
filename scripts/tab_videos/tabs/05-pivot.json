@@ -1,0 +1,7 @@
+{ "id": "05-pivot", "tab": "graphs", "title": "Tab 5 — Pivot bench", "steps": [
+ {"act": [{"do":"click","name":"^5\\s*Pivot bench"}], "vo": "Tab five. The pivot bench."},
+ {"act": [{"do":"wait","ms":900},{"do":"scroll","dy":380}], "vo": "Actual divided by expected, by any cut you choose: benefit, year, factor level."},
+ {"act": [{"do":"clickSel","sel":".stx-pivwrap button >> nth=1"},{"do":"wait","ms":900},{"do":"clickSel","sel":".stx-pivwrap button >> nth=1"}],"vo": "Switch the cut and the table re-forms instantly."},
+ {"act": [{"do":"scroll","dy":-380},{"do":"wait","ms":500}], "vo": "Totals use ratio of sums, the way actuaries quote A E. Every figure already exists in the exported bytes; the browser only slices."},
+ {"act": [{"do":"wait","ms":400}], "vo": "Next: what this run publishes."}
+]}
