@@ -1,0 +1,20 @@
+# The study app: serves react_port/dist plus the shared report store on 127.0.0.1:8722,
+# which tailscale serve publishes to the tailnet at :8449.
+#
+#   systemctl --user link scripts/systemd/om-study-app.service   (or copy it into ~/.config/systemd/user)
+#   systemctl --user enable --now om-study-app.service
+#
+# Linger must stay on (loginctl show-user $USER -p Linger) so this starts at boot, not at login.
+[Unit]
+Description=Mortality study app (React build + shared reports)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/run/media/jason/New Volume/GitHub_Projects/Institute_Mortality_Study
+ExecStart="/run/media/jason/New Volume/GitHub_Projects/Institute_Mortality_Study/.venv/bin/python" scripts/serve_control.py
+Restart=always
+RestartSec=3
+Nice=5
+
+[Install]
+WantedBy=default.target

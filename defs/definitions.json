@@ -1,0 +1,100 @@
+{
+ "person_years": {
+  "name": "Person-years of exposure",
+  "statement": "One policy's exposure inside one calendar year and one benefit: the overlap of its in-force days with the year, counted only where the benefit is covered, scaled to /365.25.",
+  "formula": "py = MAX(0, MIN(expiry, lapse|expiry, 31-Dec) − MAX(issue, 1-Jan) + 1) ÷ 365.25, per covered benefit",
+  "where": "py_ae/steps.py · strips()",
+  "version": 1,
+  "source_fn": "strips",
+  "invariants": [
+   {
+    "id": "py_non_negative",
+    "kind": "non_negative",
+    "field": "py_values",
+    "statement": "Person-years can never be negative — an overlap clipped at zero."
+   }
+  ]
+ },
+ "age_band": {
+  "name": "Attained-age band",
+  "statement": "Age at the START of the exposure year: days from date of birth to 1 January of the cell's calendar year, floored to whole years — the same age the assumption curve is read at. A claim belongs to its policy's cell for its onset year, so it carries that cell's age. Banded 18-29 / 30-39 / 40-44 / 45-49 / 50-54 / 55-59 / 60-64 / 65-69 / 70-up.",
+  "formula": "age = days(1-Jan(cell year) − dob) ÷ 365; band(age): nine fixed bands from 18 to 70-up",
+  "where": "py_ae/steps.py · band_expr() via py_factor()",
+  "version": 1,
+  "source_fn": "py_factor",
+  "invariants": [
+   {
+    "id": "band_is_label",
+    "kind": "declared",
+    "statement": "Every exposure and claim row lands in exactly one band or is marked '?' — no row is silently dropped."
+   }
+  ]
+ },
+ "q_weighted": {
+  "name": "Realised assumption rate",
+  "statement": "The rate the whole book is actually priced at, per benefit: every policy-year cell is priced by the shipped assumption curve — age table per 1,000 read at the cell-start age, times the gender factor and the occupation multiplier — and the realised rate is expected ÷ exposure summed over those cells.",
+  "formula": "rate(benefit) = SUM(expected) ÷ SUM(PY) over every priced cell; cell rate/1,000 = interp(age table, cell age) × gender factor × occupation multiplier",
+  "where": "py_ae/steps.py · q_all()",
+  "version": 1,
+  "source_fn": "q_all",
+  "invariants": [
+   {
+    "id": "q_in_unit_interval",
+    "kind": "bounds",
+    "field": "q_values",
+    "lo": 0,
+    "hi": 0.2,
+    "statement": "A realised annual claim rate stays a small probability, never a count."
+   }
+  ]
+ },
+ "claims_in_window": {
+  "name": "Claims in the study window",
+  "statement": "Actual = claim rows whose onset year has an in-force cell for that policy and benefit — the claim attaches to its policy's (PolicyID, year) cell and rides that cell's dimensions — all outcomes counted, one claim per row, benefit taken from the file it arrived in. A claim with no cell is published as unmatched, never quietly dropped.",
+  "formula": "actual = COUNT(claims whose (PolicyID, YEAR(onset)) matches an in-force cell), per (benefit, cut, level, year)",
+  "where": "py_ae/steps.py · claims_window()",
+  "version": 1,
+  "source_fn": "claims_window",
+  "invariants": [
+   {
+    "id": "window_closed",
+    "kind": "declared",
+    "statement": "The window is 2015–2024, inclusive; a claim outside it is published as excluded, never quietly dropped."
+   }
+  ]
+ },
+ "expected_claims": {
+  "name": "Expected claims",
+  "statement": "The claim count the exposure would produce under the shipped assumption curves: each policy-year cell is priced by its own cell rate (age table × gender × occupation per 1,000) times its person-years, then summed to every published cut, level and year.",
+  "formula": "expected = SUM( cell rate ÷ 1,000 × PY ) — priced per cell, summed to (benefit, cut, level, year)",
+  "where": "py_ae/steps.py · results()",
+  "version": 1,
+  "source_fn": "results",
+  "invariants": [
+   {
+    "id": "expected_non_negative",
+    "kind": "non_negative",
+    "field": "expected_values",
+    "statement": "Expected claims are a product of non-negative exposure and a rate."
+   }
+  ]
+ },
+ "a_e_ratio": {
+  "name": "A/E ratio",
+  "statement": "Actual divided by Expected, defined only where Expected is positive: the study's answer, at every pooled (benefit, cut, level) cell.",
+  "formula": "A/E = Actual ÷ Expected  (where Expected > 0)",
+  "where": "py_ae/steps.py · pooled()",
+  "version": 1,
+  "source_fn": "pooled",
+  "invariants": [
+   {
+    "id": "ae_bounded",
+    "kind": "bounds",
+    "field": "ae_values",
+    "lo": 0,
+    "hi": 10,
+    "statement": "An A/E over 10 or under 0 would mean a study error before it means experience."
+   }
+  ]
+ }
+}

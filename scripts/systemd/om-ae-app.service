@@ -1,0 +1,22 @@
+# The A/E study app: serves react_port/dist, the shared report store and py_ae's own
+# engine routes (no companion server, no other study) on 127.0.0.1:8734.
+#
+#   systemctl --user link scripts/systemd/om-ae-app.service
+#   systemctl --user enable --now om-ae-app.service
+#
+# Linger must stay on (loginctl show-user $USER -p Linger) so this starts at boot, not at login.
+# The sibling study's om-study-app.service (:8722) and om-study-engine.service (:8731) belong to
+# Institute_Mortality_Study — this app never talks to them (2026-12-20 scoping sweep).
+[Unit]
+Description=A/E study app (React build + shared reports)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine
+ExecStart="/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/.venv/bin/python" scripts/serve_control.py
+Restart=always
+RestartSec=3
+Nice=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,22 @@
+# The engine companion: the only calculator in this study, on 127.0.0.1:8731.
+# The page never talks to this port directly when opened off the study machine — the app server
+# bridges it same-origin at /engine/ (scripts/serve_control.py), so one unit per process and no
+# CORS to explain.
+#
+#   systemctl --user link scripts/systemd/om-study-engine.service
+#   systemctl --user enable --now om-study-engine.service
+#
+# Linger must stay on (loginctl show-user $USER -p Linger) so this starts at boot, not at login.
+[Unit]
+Description=Mortality study engine (Python pipeline companion)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/run/media/jason/New Volume/GitHub_Projects/Institute_Mortality_Study
+ExecStart="/run/media/jason/New Volume/GitHub_Projects/Institute_Mortality_Study/.venv/bin/python" scripts/pipeline_serve.py
+Restart=always
+RestartSec=3
+Nice=5
+
+[Install]
+WantedBy=default.target

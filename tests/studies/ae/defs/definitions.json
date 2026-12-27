@@ -1,0 +1,24 @@
+{
+  "q_basis": {
+    "name": "the reinsurer q basis",
+    "statement": "Expected claims use the reinsurer q table as supplied, book-weighted by exposure. Q_all(benefit) = SUM(PY*q)/SUM(PY); Expected(level) = PY(level) x Q_all.",
+    "formula": "Q_all = sum(PY*q)/sum(PY)",
+    "where": "the supplied q_table.csv",
+    "version": 1,
+    "computed_by": "grid_qall",
+    "invariants": [
+      {
+        "id": "q_is_probability",
+        "kind": "bounds",
+        "field": "q_all",
+        "lo": 0,
+        "hi": 1,
+        "from": {
+          "card": "grid_qall",
+          "path": "q_all.q_all"
+        },
+        "statement": "Q_all is a probability in [0,1], book-weighted over exposure — never a count."
+      }
+    ]
+  }
+}

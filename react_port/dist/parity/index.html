@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App figures vs the printed deck</title><style>
+:root{--ink:#12283d;--soft:#5b7288;--hair:#d9e4ef;--accent:#2e6fb7;--bg:#f4f8fc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 90px}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2.1em 0 .5em;padding-top:.9em;border-top:1px solid var(--hair)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em;color:var(--soft)}
+p{margin:.6em 0}
+a{color:var(--accent)}
+code{background:#e8f0f8;padding:.1em .35em;border-radius:4px;font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--hair);border-radius:8px;
+ background:var(--card);margin:.5em 0 1em}
+ul,ol{margin:.5em 0 1em;padding-left:1.35em}
+li{margin:.35em 0}
+hr{border:0;border-top:1px solid var(--hair);margin:2.2em 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9rem}
+th,td{border:1px solid var(--hair);padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:#e9f1f9}
+tr:nth-child(even) td{background:#fafcff}
+strong{font-weight:650}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--hair);
+ padding:.6em 0;margin-bottom:1.4em;font-size:.9rem}
+nav a{margin-right:1.1em;text-decoration:none;font-weight:600}
+.kicker{color:var(--soft);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;margin:0}
+@media (max-width:660px){main{padding:18px 14px 60px}h1{font-size:1.5rem}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.8rem}
+ code{overflow-wrap:anywhere}}
+td,th{overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1em 0 .4em;align-items:start}
+.pair.thirds{grid-template-columns:1fr 1fr 1fr}
+.pair figure{margin:0}
+.pair img{margin:0}
+.pair figcaption{font-size:.8rem;color:var(--soft);margin-top:.35em;line-height:1.35}
+@media (max-width:660px){.pair,.pair.thirds{grid-template-columns:1fr}}
+pre.code{background:#0f2233;color:#dce9f5;border:1px solid #24405a;border-radius:10px;
+ padding:.85em 1em;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+ overflow-x:auto;white-space:pre;margin:1em 0}
+h4{margin:1.4em 0 .4em}
+</style></head>
+<body><main>
+<nav><a href="index.html">Deck vs app</a><a href="deck-vs-app.html">Side by side</a><a href="output-vs-pdf.html">Output frame vs the deck</a><a href="family-b.html">App's own charts</a><a href="engine-folders.html">Engine code</a>
+<a href="/#/control">⚙ Engine</a><a href="/#/story?f=4">Story</a></nav>
+<p class="kicker">Mortality study · every image is a screenshot from the running app</p>
+<h1>App figures vs the printed deck — original, app screenshot, and how it was made</h1>
+<p>Three things per figure: <strong>the deck's own picture cropped out of <code>Source/Insights_Mortality_2025.pdf</code></strong>, <strong>a screenshot taken from the running app</strong>, and <strong>where in the app it lives plus the code that drew it</strong>.</p>
+<p>Screenshots are read off the running page at 1440 px, 2× scale, captured 2026-12-12 — hosted copy: <strong><code>https://jason-z370xp-sli.taile86801.ts.net:8449/parity/index.html</code></strong>.</p>
+<h2>The order the app is asked to answer in</h2>
+<p>When the deck shows a graph, the app tries these three ways, in this order, before anyone reaches for the engine's own matplotlib drawing:</p>
+<ol>
+<li><strong>Findings</strong> (<code>#/story?f=4</code>) — is there already a figure of that quantity on one of the five cards, or on a “one layer deeper” row of that card?</li>
+<li><strong>Inference</strong> (<code>#/story?f=5</code>) — is there an evidence graph for a finding that measures it?</li>
+<li><strong>Pivot lab</strong> (<code>#/story?f=6</code>) — can the exported columns be recut into it on the bench?</li>
+</ol>
+<p>Only if all three fail does the deck's figure exist here as an engine re-draw (⚙ Engine, <code>#/control</code>).</p>
+<table><thead><tr><th>Deck figure</th><th>Produced by</th><th>Screenshot</th><th>Difference from the deck</th></tr></thead><tbody><tr><td>p8 Fig 6 — weekly actual vs predicted, all causes</td><td><strong>1 Findings</strong>, card 1</td><td><code>src-find-1-weekly-deaths-against-the-expected.png</code></td><td>same quantity; app draws the band as the release's exported limits</td></tr><tr><td>p9 Fig 7 — weekly COVID actual vs predicted</td><td><strong>1 Findings</strong>, card 2 → deeper row “own-model deviation — COVID-19”</td><td><a href="native-deep-21-1own-model-deviation-covid-19.png">deck Fig 7, the app's answer</a></td><td>app shows monthly excess against COVID-19's own prediction, not weekly counts</td></tr><tr><td>p10 — excess deaths by cause, 2025</td><td><strong>1 Findings</strong>, card 2</td><td><code>src-find-2-whole.png</code></td><td>the deck prints a table, the app draws diverging bars with the same rows</td></tr><tr><td>p11 Fig 9 — leading causes, % of total</td><td><strong>3 Pivot lab</strong> — <code>cause</code> × <code>year</code>, <code>Σ deaths</code>, display <strong>% of column</strong></td><td><code>src-pivot-fig9-shares.png</code></td><td>the deck's 4-chapter detail is finer than the cause groups the release carries</td></tr><tr><td>p12/p13 — excess by age band and gender</td><td><strong>3 Pivot lab</strong> — cube <code>age × sex · where the year's excess sits</code>, <code>Σ expected</code> + <code>Σ excess</code></td><td><code>src-pivot-bandexp-expected-excess.png</code></td><td>the app's figure is the <strong>year</strong> shared out by band; the deck draws it <strong>week by week</strong> — see the basis note below</td></tr><tr><td>p15 Fig 10 — weekly + annual SDR against the 2015–19 trend</td><td><strong>1 Findings</strong>, card 3</td><td><code>src-find-3-annual-sdr-against-the-2015-2019-t.png</code></td><td>deck adds the weekly points and a second axis</td></tr><tr><td>p16 Fig 11 — weekly SDR excluding COVID</td><td><strong>1 Findings</strong>, card 4 → deeper row “residual footprint level”</td><td><a href="native-deep-43-3residual-footprint-level.png">deck Fig 11, the app's answer</a></td><td>app draws including − excluding deaths, which is that difference</td></tr><tr><td>p17 Fig 12 — including vs excluding COVID</td><td><strong>1 Findings</strong>, card 4</td><td><code>src-find-4-deaths-including-vs-excluding-covi.png</code></td><td>app plots deaths, deck plots the rate</td></tr><tr><td>p18 Fig 13 — annual SDR by cause</td><td><strong>3 Pivot lab</strong> — <code>cause</code> × <code>year</code>, <code>Σ rate per 100k</code></td><td><code>src-pivot-fig13-rate.png</code>, <code>src-pivot-fig13-line.png</code></td><td>same series; <strong>2 Inference</strong> family F1 draws per-cause annual drift on deaths with its fitted line</td></tr><tr><td>p19 — weekly SDR, respiratory causes stacked</td><td><strong>1 Findings</strong>, card 2 → deeper rows for Influenza, Pneumonia, other respiratory</td><td><a href="native-deep-22-2own-model-deviation-pneumonia.png">Pneumonia</a>, <a href="native-deep-23-3own-model-deviation-influenza.png">Influenza</a></td><td>the weekly *rate* cut is impossible in the Pivot lab: the weekly cube carries no rate</td></tr><tr><td>p22 Fig 14 — what moved the SDR, by cause</td><td><strong>2 Inference</strong>, family F1 (per-cause annual drift, each with its evidence graph)</td><td><code>src-inf-1-cancer-annual-deaths-drift-up-718-.png</code></td><td>different basis: the deck splits the trend gap on doctor-certified deaths as a waterfall</td></tr><tr><td>p5 — “Benchmarking 2025” (the model page)</td><td><strong>none</strong> — it explains a model no release column carries</td><td>—</td><td>named as the printed page's method</td></tr></tbody></table>
+<h2>What none of the three can produce</h2>
+<ol>
+<li><strong>The deck's weekly shape for excess by age band and gender</strong> (deck p12/p13). The year's figure is now producible — the Pivot lab's cube <code>age × sex · where the year's excess sits</code> carries <strong><code>Σ deaths</code>, <code>Σ expected</code>, <code>Σ excess</code></strong> by band and gender, and its bands add to the all-cause <strong>187,431 expected / 879 excess</strong> the rest of the app prints (<code>src-pivot-bandexp-expected-excess.png</code>). What remains impossible is the <strong>week-by-week</strong> stacked area: the expected is shared out per band for the year, not per band per week, because the weekly expected the engine holds (<code>analysis.py ▸ weekly_2025</code>) is <strong>all-cause only</strong> — no release publishes a per-band weekly baseline, and the browser may not model one (<strong>D-079</strong>). *To fix it:* publish expected by age band and gender at weekly grain; the cube would then take a <code>week</code> dim and the deck's shape would be an ordinary Pivot cut.</li>
+<li><strong>Anything at weekly grain beyond a death count.</strong> The <code>data · weekly deaths</code> cube offers <code>year, week, month, quarter, half, era, cause, cause family</code> and <strong><code>Σ deaths</code> only</strong> — no actual, predicted, excess or rate. Weekly rate figures therefore come from Findings' own charts, not the bench.</li>
+<li><strong>The deck's Fig 14 waterfall on its own basis.</strong> The engine can publish it (and does, as the ⚙ Engine re-draw), but the app's own closest answer is Inference's per-cause drift, which is a different question.</li>
+<li><strong>The deck's callout numbers</strong> that belong to a vintage the shipped workbooks cannot reproduce — they are named as the printed page's claim and never re-typed (<strong>D-711</strong>).</li>
+</ol>
+<h2>What the Pivot lab is given</h2>
+<table><thead><tr><th>Cube</th><th>Dimensions</th><th>Measures</th></tr></thead><tbody><tr><td><code>data · combined · year × cause × month</code></td><td>year, month, quarter, half, era, cause, cause family</td><td><code>Σ deaths</code>, <code>Σ actual</code>, <code>Σ predicted</code>, <code>Σ excess</code>, <code>Σ rate per 100k</code></td></tr><tr><td><code>data · weekly deaths</code></td><td>year, week, month, quarter, half, era, cause, cause family</td><td><code>Σ deaths</code></td></tr><tr><td><code>data · age × sex 2025</code></td><td>sex, age, age band, week, month, half</td><td><code>Σ deaths</code></td></tr><tr><td><code>data · age × sex · where the year's excess sits</code></td><td>sex, age, age band</td><td><code>Σ deaths</code>, <code>Σ expected</code>, <code>Σ excess</code></td></tr></tbody></table>
+<p>Any field can also be moved into <strong>FILTERS</strong>, which gives it a value dropdown — so a cut can be narrowed to one cause or cause family:</p>
+<p><img alt="the bench filters zone" src="src-pivot-filter-attempt.png" loading="lazy"></p>
+<p>Display modes on a value (<strong>as is / % of grand total / % of column / % of row / running total</strong>) are what turn <code>Σ deaths</code> by cause × year into the deck's Figure 9 shares.</p>
+<hr>
+<h2>How the engine drawing exists at all</h2>
+<p>For completeness, the ⚙ Engine re-draws are still there and still traceable:</p>
+<ol>
+<li><code>py_mortality/figures.py</code> holds one function per figure (<code>fig06()</code>, <code>fig07()</code>, <code>fig09()</code>, …).</li>
+<li><code>scripts/export_react_snapshot.py</code> runs them at build time and writes each SVG, its caption note and its own source code into <code>react_port/sample/bundle.json</code> (generated, not tracked).</li>
+<li><code>react_port/build.mjs</code> gzips that bundle into <code>react_port/dist/index.html</code>; the browser never recomputes anything (<strong>D-079</strong>).</li>
+<li>On screen: <strong>⚙ Engine (<code>#/control</code>) → the deck figure card → click it</strong> for the figure, its basis note, definition chips, origin line and the exact code that drew it.</li>
+</ol>
+<table><thead><tr><th>Deck figure</th><th>Code that drew it</th><th>Computed from</th><th>Definition</th></tr></thead><tbody><tr><td>Figure 6</td><td><code>figures.py ▸ fig06</code></td><td>inputs read directly</td><td><code>excess_deaths</code>, <code>weekly_factor</code></td></tr><tr><td>Figure 7</td><td><code>figures.py ▸ fig07</code></td><td><code>load.covid_weekly()</code></td><td><code>excess_deaths</code></td></tr><tr><td>Figure 9</td><td><code>figures.py ▸ fig09</code></td><td><code>analysis.leading_causes()</code></td><td><code>sdr_weekly</code></td></tr><tr><td>Figures 10–12</td><td><code>figures.py ▸ fig10/11/12</code></td><td>inputs read directly</td><td><code>sdr_weekly</code></td></tr><tr><td>Figure 13</td><td><code>figures.py ▸ fig13</code></td><td><code>analysis.annual_sdr_frame()</code></td><td><code>sdr_weekly</code></td></tr><tr><td>Figure 14</td><td><code>figures.py ▸ fig14</code></td><td>inputs read directly</td><td><code>sdr_weekly</code>, <code>excess_deaths</code></td></tr><tr><td>p19 stack</td><td><code>figures.py ▸ resp_stack</code></td><td><code>analysis.weekly_sdr_causes()</code></td><td><code>sdr_weekly</code></td></tr><tr><td>p12/p13</td><td><code>figures.py ▸ agesex_stack</code></td><td><code>load.agesex_weekly()</code></td><td><code>agesex</code></td></tr><tr><td>p12/p13 expected (bench)</td><td>— (bench cut, no engine figure)</td><td><code>analysis.py ▸ agesex_expected()</code></td><td><code>agesexExpected</code></td></tr></tbody></table>
+<h2>Figure 9 before the label fix</h2>
+<p>The one app drawing that was broken: cause names wrapped at the first space only and collided into “OtherCerebrovascularLower heart diseaseac condition…”. <code>fig09</code> now wraps at <strong>15 characters</strong> with <code>break_long_words=False</code> on a taller canvas.</p>
+<p><img alt="deck Figure 9" src="deck-p11-fig09.png" loading="lazy"> <img alt="app Figure 9 fixed" src="app-03-leading-causes-annual-deaths-by-cause.png" loading="lazy"></p>
+<hr>
+<h2>The app's own charts (Findings and Inference)</h2>
+<p><code>react_port/src/ui/overview3.jsx</code> exports <code>v3Charts(D)</code>; the Findings cards and the Inference evidence graphs are built from those, in the house style — no frame, the value printed on the mark, a caption naming the computation, and a ⚙ link to the engine job that produced the numbers.</p>
+<p><img alt="Findings weekly strip" src="src-find-1-weekly-deaths-against-the-expected.png" loading="lazy"> <img alt="Inference evidence graph, per-cause drift" src="src-inf-1-cancer-annual-deaths-drift-up-718-.png" loading="lazy"> <img alt="Inference evidence graph, seasonality" src="src-inf-3-pne-only-38-of-its-deaths-land-in-.png" loading="lazy"></p>
+<ul>
+<li>An Inference evidence graph is drawn from the test's exported <code>plot</code> payload (<code>vals</code>, <code>years</code>, <code>fit</code>, <code>mean</code>, <code>chance</code> depending on the family) — the browser draws, it does not compute (<strong>D-079</strong>).</li>
+<li>The full row-by-row list of Findings' deeper graphs is in <a href="family-b.html">FAMILY_B_CHARTS.md</a>.</li>
+</ul>
+<h2>How to re-capture</h2>
+<ul>
+<li>Deck crops: <code>pymupdf</code>, one crop per page around the pasted chart image (or the drawing union on p10).</li>
+<li>Findings figures: <code>#/story?f=4</code> → click a card → screenshot <code>.stx-figcard</code> (cards 2 and 5 draw HTML bar rows, not an <code>&lt;svg&gt;</code>).</li>
+<li>Deeper rows: the card's <strong>one layer deeper into this card's graph</strong> popup, walking <strong>next row</strong>.</li>
+<li>Inference: <code>#/story?f=5</code> → screenshot <code>.stx-evi svg</code>, walking the side arrows.</li>
+<li>Pivot cuts: <code>#/story?f=6</code> → tick fields, switch cube, set the display select, click a view chip, then screenshot <code>.pv-table</code> or the chart <code>svg</code>.</li>
+</ul>
+<hr>
+<h1>The two pictures, figure by figure</h1>
+<p>Deck crop first, then the app's own picture from the surface that answers it.</p>
+<h2>p8 · Figure 6 — weekly actual and predicted deaths, 2025, all causes</h2>
+<p><img alt="deck Figure 6" src="deck-p08-fig06.png" loading="lazy"></p>
+<p><strong>App — Findings, card 1</strong> (<code>#/story?f=4</code>): the weekly line against the release's own expected limits.</p>
+<p><img alt="app weekly band" src="src-find-1-weekly-deaths-against-the-expected.png" loading="lazy"></p>
+<p>*How:* the chart is <code>v3Charts(D).weekly</code>, drawn from the exported weekly facts; the ⚙ link on the card opens the engine job (<code>job:fp-weekly_2025</code>). The engine's own matplotlib version is still on ⚙ Engine as “Weekly all-cause deaths 2025 — actual vs baseline” (<code>figures.py ▸ fig06</code>).</p>
+<h2>p9 · Figure 7 — weekly COVID-19 deaths, actual vs predicted</h2>
+<p><img alt="deck Figure 7" src="deck-p09-fig07.png" loading="lazy"></p>
+<p><strong>App — Findings, card 2, one layer deeper</strong> → row “own-model deviation — COVID-19”: each month's excess against COVID-19's own prediction, which is what the deck's line is measuring.</p>
+<p><img alt="app COVID deviation" src="native-deep-21-1own-model-deviation-covid-19.png" loading="lazy"></p>
+<p>*How:* the deck's callout digits belong to a vintage the shipped workbooks cannot reproduce, so nothing in the app repeats them (<strong>D-711</strong>).</p>
+<h2>p10 · Excess deaths by cause, 2025</h2>
+<p><img alt="deck excess by cause" src="deck-p10-excess-by-cause.png" loading="lazy"></p>
+<p><strong>App — Findings, card 2</strong>: the same rows the deck's table prints, drawn as diverging bars against each cause's own prediction.</p>
+<p><img alt="app excess by cause" src="src-find-2-whole.png" loading="lazy"></p>
+<p><strong>Also — Pivot lab</strong>: <code>cause</code> × <code>year</code> with <strong><code>Σ excess</code></strong>, as a table and as bars.</p>
+<p><img alt="pivot excess table" src="pv-1-excess-by-cause-table.png" loading="lazy"> <img alt="pivot excess bars" src="pv-2-excess-by-cause-chart.png" loading="lazy"></p>
+<h2>p11 · Figure 9 — leading causes of death, % of total</h2>
+<p><img alt="deck Figure 9" src="deck-p11-fig09.png" loading="lazy"></p>
+<p><strong>App — Pivot lab</strong>: rows <code>cause</code>, columns <code>year</code>, measure <strong><code>Σ deaths</code></strong>, display <strong>% of column</strong> — the 2025 column is the deck's figure, rebuilt from exported counts.</p>
+<p><img alt="pivot shares" src="src-pivot-fig9-shares.png" loading="lazy"></p>
+<p>*If you want the engine drawing instead:* ⚙ Engine → “Leading causes — annual deaths by cause” (<code>figures.py ▸ fig09</code> over <code>analysis.leading_causes()</code>, names wrapped at 15 characters so they no longer collide).</p>
+<p><img alt="app Figure 9 fixed" src="app-03-leading-causes-annual-deaths-by-cause.png" loading="lazy"></p>
+<h2>p12 and p13 · Weekly excess by age band and gender</h2>
+<p><img alt="deck age and gender male" src="deck-p12-agesex-male.png" loading="lazy"> <img alt="deck age and gender female" src="deck-p13-agesex-female.png" loading="lazy"></p>
+<p><strong>Now producible on the bench — at the year, not the week.</strong> The Pivot lab's cube <code>age × sex · where the year's excess sits</code> carries <code>Σ deaths</code>, <code>Σ expected</code> and <code>Σ excess</code> per band and gender. The expected is the engine's own expected deaths <strong>shared out</strong> by each band's share of the previous year's deaths, so the bands add back to the all-cause figures the rest of the app prints — <strong>188,309</strong> deaths against <strong>188,311</strong>, expected <strong>187,431</strong>, excess <strong>879</strong>. That is a stated definition plus arithmetic on published counts, not an assumed value the way the IBNR allowance is, which is why the basis sentence is printed on the cut itself:</p>
+<p><img alt="bench expected and excess by band and gender" src="src-pivot-bandexp-expected-excess.png" loading="lazy"></p>
+<p>On a phone the same cut scrolls sideways with the basis above it:</p>
+<p><img alt="bench band cut on a phone" src="src-pivot-bandexp-phone.png" loading="lazy"></p>
+<p>What the deck still has that the app cannot draw is the <strong>week-by-week</strong> stack: the engine's weekly expected is all-cause, so there is no per-band weekly line to plot. The older cuts, which show the deaths without any baseline, are what the bench used to offer:</p>
+<p><img alt="age x sex has one measure" src="pv-3-agesex-fieldlist.png" loading="lazy"> <img alt="app age band and gender" src="src-find-5-whole.png" loading="lazy"> <img alt="pivot age band by sex" src="pv-4-agesex-deaths-table.png" loading="lazy"></p>
+<h2>p15 · Figure 10 — annual SDR against the 2015–2019 trend</h2>
+<p><img alt="deck Figure 10" src="deck-p15-fig10.png" loading="lazy"></p>
+<p><strong>App — Findings, card 3</strong>: the doctor-certified annual SDR against the line fitted on 2015–19, with the engine's own gap figures in the caption.</p>
+<p><img alt="app annual SDR vs trend" src="src-find-3-annual-sdr-against-the-2015-2019-t.png" loading="lazy"></p>
+<h2>p16 · Figure 11 — weekly SDR excluding COVID-19</h2>
+<p><img alt="deck Figure 11" src="deck-p16-fig11.png" loading="lazy"></p>
+<p><strong>App — Findings, card 4, one layer deeper</strong> → row “residual footprint level”: weekly including minus excluding COVID-19, which is the exclusion shown as a difference.</p>
+<p><img alt="app residual footprint" src="native-deep-43-3residual-footprint-level.png" loading="lazy"></p>
+<h2>p17 · Figure 12 — including versus excluding COVID-19</h2>
+<p><img alt="deck Figure 12" src="deck-p17-fig12.png" loading="lazy"></p>
+<p><strong>App — Findings, card 4</strong>.</p>
+<p><img alt="app including vs excluding" src="src-find-4-deaths-including-vs-excluding-covi.png" loading="lazy"></p>
+<h2>p18 · Figure 13 — annual SDRs by cause, 2015–2025</h2>
+<p><img alt="deck Figure 13" src="deck-p18-fig13.png" loading="lazy"></p>
+<p><strong>App — Pivot lab</strong>: <code>cause</code> × <code>year</code>, measure <strong><code>Σ rate per 100k</code></strong> — the deck's series rebuilt from exported rates, and the same cut drawn as a line.</p>
+<p><img alt="pivot rate table" src="src-pivot-fig13-rate.png" loading="lazy"> <img alt="pivot rate line" src="src-pivot-fig13-line.png" loading="lazy"></p>
+<p><strong>Also — Inference, family F1</strong>: one test per cause, each with its own evidence graph of annual deaths and the fitted drift line.</p>
+<p><img alt="inference per-cause drift" src="src-inf-1-cancer-annual-deaths-drift-up-718-.png" loading="lazy"></p>
+<h2>p19 · Weekly SDRs, respiratory causes</h2>
+<p><img alt="deck respiratory stack" src="deck-p19-resp-stack.png" loading="lazy"></p>
+<p><strong>App — Findings, card 2, one layer deeper</strong>: the respiratory causes' own-model deviations.</p>
+<p><img alt="app pneumonia deviation" src="native-deep-22-2own-model-deviation-pneumonia.png" loading="lazy"> <img alt="app influenza deviation" src="native-deep-23-3own-model-deviation-influenza.png" loading="lazy"></p>
+<h2>p22 · Figure 14 — what moved the SDR, by cause</h2>
+<p><img alt="deck Figure 14" src="deck-p22-fig14.png" loading="lazy"></p>
+<p><strong>App — Inference, family F1</strong>: each cause's annual drift with its evidence graph; the deck's waterfall splits a different quantity, so the app states the basis rather than copying the deck's percentages.</p>
+<p><img alt="inference dementia drift" src="src-inf-2-dementia-annual-deaths-drift-up-54.png" loading="lazy"> <img alt="inference seasonality test" src="src-inf-3-pne-only-38-of-its-deaths-land-in-.png" loading="lazy"></p>
+</main></body></html>

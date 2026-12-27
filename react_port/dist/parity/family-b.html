@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The app's own charts</title><style>
+:root{--ink:#12283d;--soft:#5b7288;--hair:#d9e4ef;--accent:#2e6fb7;--bg:#f4f8fc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 90px}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2.1em 0 .5em;padding-top:.9em;border-top:1px solid var(--hair)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em;color:var(--soft)}
+p{margin:.6em 0}
+a{color:var(--accent)}
+code{background:#e8f0f8;padding:.1em .35em;border-radius:4px;font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--hair);border-radius:8px;
+ background:var(--card);margin:.5em 0 1em}
+ul,ol{margin:.5em 0 1em;padding-left:1.35em}
+li{margin:.35em 0}
+hr{border:0;border-top:1px solid var(--hair);margin:2.2em 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9rem}
+th,td{border:1px solid var(--hair);padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:#e9f1f9}
+tr:nth-child(even) td{background:#fafcff}
+strong{font-weight:650}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--hair);
+ padding:.6em 0;margin-bottom:1.4em;font-size:.9rem}
+nav a{margin-right:1.1em;text-decoration:none;font-weight:600}
+.kicker{color:var(--soft);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;margin:0}
+@media (max-width:660px){main{padding:18px 14px 60px}h1{font-size:1.5rem}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.8rem}
+ code{overflow-wrap:anywhere}}
+td,th{overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1em 0 .4em;align-items:start}
+.pair.thirds{grid-template-columns:1fr 1fr 1fr}
+.pair figure{margin:0}
+.pair img{margin:0}
+.pair figcaption{font-size:.8rem;color:var(--soft);margin-top:.35em;line-height:1.35}
+@media (max-width:660px){.pair,.pair.thirds{grid-template-columns:1fr}}
+pre.code{background:#0f2233;color:#dce9f5;border:1px solid #24405a;border-radius:10px;
+ padding:.85em 1em;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+ overflow-x:auto;white-space:pre;margin:1em 0}
+h4{margin:1.4em 0 .4em}
+</style></head>
+<body><main>
+<nav><a href="index.html">Deck vs app</a><a href="deck-vs-app.html">Side by side</a><a href="output-vs-pdf.html">Output frame vs the deck</a><a href="family-b.html">App's own charts</a><a href="engine-folders.html">Engine code</a>
+<a href="/#/control">⚙ Engine</a><a href="/#/story?f=4">Story</a></nav>
+<p class="kicker">Mortality study · every image is a screenshot from the running app</p>
+<h1>The app's own charts (Family B) — what each one is and where it comes from</h1>
+<p>Companion to <a href="index.html">APP_FIGURES_VS_PDF.md</a>. Those pages compare the deck's pictures with the engine's re-draws. This page is the app's <strong>own</strong> hand-drawn SVG charts: they are not copies of the deck, they are the charts the app's tests draw.</p>
+<p>Every screenshot here is taken from the running app at 1440 px, 2× scale, 2026-12-12.</p>
+<h2>Where they come from</h2>
+<p><code>react_port/src/ui/overview3.jsx</code> exports <code>v3Charts(D)</code>, one function per chart. Each returns an <code>&lt;svg class="ov2-chart"&gt;</code> built on a <code>640 × 300</code> viewBox from exported facts only — the browser draws, it never computes a statistic (<strong>D-079</strong>). Each chart names the job that produced its numbers through <code>CHART_JOB</code>, and the caption printed inside the chart says what the marks mean.</p>
+<table><thead><tr><th>Chart key</th><th>Caption printed in the chart</th><th>Engine job</th></tr></thead><tbody><tr><td><code>walk</code></td><td>counted detector input: cumulative excess, weekly vs prediction — red dots = the counted weeks</td><td><code>job:fp-weekly_2025</code></td></tr><tr><td><code>halves</code></td><td>counted detector input: weekly excess summed over each half of the year</td><td><code>job:fp-weekly_2025</code></td></tr><tr><td><code>weekly</code></td><td>every week's excess vs prediction — the highlighted bar is the maximum this detector found</td><td><code>job:fp-weekly_2025</code></td></tr><tr><td><code>smooth</code></td><td>9-week moving average vs the smoothed prediction band — the same test as the raw-week one</td><td><code>job:fp-weekly_2025</code></td></tr><tr><td><code>movers</code></td><td>monthly excess vs each cause's own prediction, ranked by consistency — bold row is this slide's detector hit</td><td>cause-month facts</td></tr><tr><td><code>flips</code></td><td>H2 minus H1 excess per cause — amber = the halves changed sign; bold row is the scan's max-reversal pick</td><td>cause-month facts</td></tr><tr><td><code>sdr</code></td><td>annual SDR vs 2015–19 fit extended — the 2025 endpoint is this detector's input</td><td>annual SDR facts</td></tr><tr><td><code>gaps</code></td><td>yearly % distance from the fit — amber = the years this slide's detector names</td><td>annual SDR facts</td></tr><tr><td><code>foot</code></td><td>weekly including − excluding COVID-19; the peak-to-now ratio is this row's measurement</td><td>weekly SDR facts</td></tr><tr><td><code>coron</code></td><td>coroner share by year vs its history mean (dashed) — the z-test's two inputs</td><td>cause-share facts</td></tr><tr><td><code>drift</code></td><td>each cause's 2025 share minus its 2015–19 mean — bold row is the scan's argmax</td><td>cause-share facts</td></tr><tr><td><code>who</code></td><td>cause shares, weekly fact 2015–25 (2024 absent)</td><td>age × sex facts</td></tr><tr><td><code>mix</code></td><td>cause shares, weekly fact 2015–25 (2024 absent)</td><td>cause-share facts</td></tr></tbody></table>
+<h2>On screen</h2>
+<ul>
+<li>Story → <strong>Findings</strong> (<code>#/story?f=4</code>) shows the selected question's figure, measured <strong>953 × 170 px</strong> on a desktop — a short strip under the question, where the deck gives a figure a whole slide: <img alt="Findings weekly strip" src="native-card-1-vs-baseline-mortality-0-5.png" loading="lazy"></li>
+<li><strong>one layer deeper into this card's graph</strong> raises the row popup; each row's own chart, walked with the back / next arrows.</li>
+<li>Overview (<code>#/overview2</code>) draws the weekly chart with the deck's 95% likely range as a band: <img alt="Overview weekly chart" src="native-ov-1.png" loading="lazy"> and a cumulative excess chart the deck has no twin for: <img alt="Overview cumulative excess" src="native-ov-2.png" loading="lazy"></li>
+</ul>
+<h2>Every deeper-layer row, screenshotted</h2>
+<table><thead><tr><th>Story card</th><th>Row</th><th>Screenshot</th></tr></thead><tbody><tr><td>1 · vs baseline mortality</td><td>First / second half comparison</td><td><code>native-deep-11</code></td></tr><tr><td>1</td><td>Band exceedance count</td><td><code>native-deep-12</code></td></tr><tr><td>1</td><td>Maximum single-week deviation</td><td><code>native-deep-13</code></td></tr><tr><td>1</td><td>Smoothed-line band test (9-wk MA)</td><td><code>native-deep-14</code></td></tr><tr><td>2 · excess deaths</td><td>Own-model deviation — COVID-19</td><td><code>native-deep-21</code></td></tr><tr><td>2</td><td>Own-model deviation — Pneumonia</td><td><code>native-deep-22</code></td></tr><tr><td>2</td><td>Own-model deviation — Influenza</td><td><code>native-deep-23</code></td></tr><tr><td>2</td><td>Half sign reversal — residual all-other</td><td><code>native-deep-24</code></td></tr><tr><td>3 · against the 2015–2019 trend</td><td>Distance from fitted trajectory</td><td><code>native-deep-31</code></td></tr><tr><td>3</td><td>Gap trend 2022 → 2025</td><td><code>native-deep-32</code></td></tr><tr><td>3</td><td>Most below-fit year</td><td><code>native-deep-33</code></td></tr><tr><td>4 · including vs excluding COVID</td><td>Coroner-referred share — history test</td><td><code>native-deep-41</code></td></tr><tr><td>4</td><td>Cause-share drift — max mover</td><td><code>native-deep-42</code></td></tr><tr><td>4</td><td>Residual footprint level</td><td><code>native-deep-43</code></td></tr><tr><td>5 · deaths by age band and gender</td><td>Age-band share — largest band</td><td><code>native-deep-51</code></td></tr><tr><td>5</td><td>Sex split — top age band</td><td><code>native-deep-52</code></td></tr><tr><td>5</td><td>Cumulative share — 75 and over</td><td><code>native-deep-53</code></td></tr></tbody></table>
+<p>Two at full size:</p>
+<p><img alt="Band exceedance count" src="native-deep-12-2band-exceedance-count.png" loading="lazy"> <img alt="Sex split by age band" src="native-deep-52-2sex-split-top-age-band.png" loading="lazy"></p>
+<h2>Style rules these follow, and the deck does not</h2>
+<ul>
+<li><strong>No axes and no frame</strong> — the mark carries its own label (<code>76k · 41%</code>), because axis text a reader cannot read on a phone is a wrong number (<strong>D-673</strong>, <strong>D-680</strong>).</li>
+<li><strong>Bold marks the row a detector actually picked</strong>; colour carries Ocean roles, not the deck's green/orange/navy semantics.</li>
+<li><strong>The caption names the computation</strong> instead of repeating a figure number, and the card's ⚙ link opens the engine job that produced the numbers.</li>
+<li><strong>A key is HTML outside the <code>&lt;svg&gt;</code></strong>, so a screenshot of the chart element alone has no legend. Screenshot the whole card when the key matters.</li>
+<li>One finding stands out: the smoothed-line band test row prints a <code>t</code> computed in the page rather than read from an export, unlike every other figure in the app (<strong>D-079/D-137</strong>). Flagged, not changed — the engine would have to publish that statistic.</li>
+</ul>
+</main></body></html>

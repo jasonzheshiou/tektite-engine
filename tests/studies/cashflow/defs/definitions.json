@@ -1,0 +1,9 @@
+{
+  "discount_rate": {
+    "name": "the discount rate",
+    "statement": "A future month is worth today by a constant monthly discount factor; the rate is a supplied assumption, not computed by the engine.",
+    "formula": "PV(month) = cash(month) / (1 + r)^month",
+    "where": "the study's declared assumption input",
+    "version": 1
+  }
+}

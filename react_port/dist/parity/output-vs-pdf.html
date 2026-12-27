@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The printed deck against the Output frame, graph by graph</title><style>
+:root{--ink:#12283d;--soft:#5b7288;--hair:#d9e4ef;--accent:#2e6fb7;--bg:#f4f8fc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 90px}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .6em}
+h2{font-size:1.3rem;margin:2.1em 0 .5em;padding-top:.9em;border-top:1px solid var(--hair)}
+h3{font-size:1.05rem;margin:1.4em 0 .4em;color:var(--soft)}
+p{margin:.6em 0}
+a{color:var(--accent)}
+code{background:#e8f0f8;padding:.1em .35em;border-radius:4px;font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--hair);border-radius:8px;
+ background:var(--card);margin:.5em 0 1em}
+ul,ol{margin:.5em 0 1em;padding-left:1.35em}
+li{margin:.35em 0}
+hr{border:0;border-top:1px solid var(--hair);margin:2.2em 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.9rem}
+th,td{border:1px solid var(--hair);padding:.45em .6em;text-align:left;vertical-align:top}
+th{background:#e9f1f9}
+tr:nth-child(even) td{background:#fafcff}
+strong{font-weight:650}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--hair);
+ padding:.6em 0;margin-bottom:1.4em;font-size:.9rem}
+nav a{margin-right:1.1em;text-decoration:none;font-weight:600}
+.kicker{color:var(--soft);text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;margin:0}
+@media (max-width:660px){main{padding:18px 14px 60px}h1{font-size:1.5rem}
+ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.8rem}
+ code{overflow-wrap:anywhere}}
+td,th{overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1em 0 .4em;align-items:start}
+.pair.thirds{grid-template-columns:1fr 1fr 1fr}
+.pair figure{margin:0}
+.pair img{margin:0}
+.pair figcaption{font-size:.8rem;color:var(--soft);margin-top:.35em;line-height:1.35}
+@media (max-width:660px){.pair,.pair.thirds{grid-template-columns:1fr}}
+pre.code{background:#0f2233;color:#dce9f5;border:1px solid #24405a;border-radius:10px;
+ padding:.85em 1em;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+ overflow-x:auto;white-space:pre;margin:1em 0}
+h4{margin:1.4em 0 .4em}
+</style></head>
+<body><main>
+<nav><a href="index.html">Deck vs app</a><a href="deck-vs-app.html">Side by side</a><a href="output-vs-pdf.html">Output frame vs the deck</a><a href="family-b.html">App's own charts</a><a href="engine-folders.html">Engine code</a>
+<a href="/#/control">⚙ Engine</a><a href="/#/story?f=4">Story</a></nav>
+<p class="kicker">Mortality study · every image is a screenshot from the running app</p>
+<h1>The printed deck against the Output frame, graph by graph</h1>
+<p><strong>Left is the printed page. Right is the same graph as it stands in the Output frame of the running app</strong> — <code>#/story?f=7</code>, opened in a fresh tab so nothing was assembled by hand, screenshotted at 1440 px, 2× scale, on build <code>115720b</code> (2026-12-13). The frame carries <strong>16 blocks</strong> by default, and this sheet lays out <strong>13 pairs</strong> — one of them a three-up, where python's drawing and the study's own chart answer one printed page in two different quantities — across <strong>29 images</strong>, every one taken from that frame.</p>
+<p><strong>Every right-hand image here comes from the Output frame.</strong> Nothing on this page was photographed off Findings, Inference or the Pivot lab, which is where most of the older <code>app-*.png</code> evidence in this folder was taken from. The Output frame is what a reader hands someone else, so it is what gets reconciled here. The left-hand crops are the deck pages already tracked in this folder — see <a href="deck-vs-app.html">DECK_VS_APP.md</a> for where each was cut from and what computes its numbers. Hosted copy: <strong><code>https://jason-z370xp-sli.taile86801.ts.net:8449/parity/output-vs-pdf.html</code></strong>.</p>
+<p>Two hands draw these pages. Where the app has its own standing figure for a quantity, that is the block in the report, and it uses the deck's mark kit — <strong>a dot is what was measured</strong>, a solid line the model, a dashed line a fit, a pale fill a range. Where the quantity could only be produced by a cut a reader makes in their own tab, the report's default block is <strong>python's own drawing</strong>: the engine runs the deck's real <code>figures.py</code> function and publishes the SVG, so the plate is matplotlib's house style and says so under the graph.</p>
+<h2>p8 Fig 6 — weekly deaths against what was expected</h2>
+<div class="pair"><figure><img alt="the printed page, deck p8 Fig 6" src="deck-p08-fig06.png" loading="lazy"><figcaption>the printed page, deck p8 Fig 6</figcaption></figure><figure><img alt="the Output frame, block `weekly`" src="out-weekly.png" loading="lazy"><figcaption>the Output frame, block `weekly`</figcaption></figure></div>
+<p><strong>Block <code>weekly</code> · the app's own chart.</strong> Same quantity, same weekly grid. The app's band is the release's own exported prediction limits, and the moving-average line is the study's printed method.</p>
+<h2>p9 Fig 7 — COVID-19 weeks against COVID-19's own prediction</h2>
+<div class="pair"><figure><img alt="the printed page, deck p9 Fig 7" src="deck-p09-fig07.png" loading="lazy"><figcaption>the printed page, deck p9 Fig 7</figcaption></figure><figure><img alt="the Output frame, block `fig-fig07`" src="out-fig-fig07.png" loading="lazy"><figcaption>the Output frame, block `fig-fig07`</figcaption></figure></div>
+<p><strong>Block <code>fig-fig07</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig07</code>). The app's own answer to this question is a deeper Findings row, which exists only while that card is open; the standing block is python's drawing of the deck's own figure.</p>
+<h2>p10 — excess deaths by cause</h2>
+<div class="pair"><figure><img alt="the printed page, deck p10" src="deck-p10-excess-by-cause.png" loading="lazy"><figcaption>the printed page, deck p10</figcaption></figure><figure><img alt="the Output frame, block `causes`" src="out-causes.png" loading="lazy"><figcaption>the Output frame, block `causes`</figcaption></figure></div>
+<p><strong>Block <code>causes</code> · the app's table of the same rows.</strong> The deck prints a table, so the report carries a table; <code>causebars</code> (below, no printed twin) draws those rows as diverging bars.</p>
+<h2>p11 Fig 9 — leading causes as a share of all deaths</h2>
+<div class="pair"><figure><img alt="the printed page, deck p11 Fig 9" src="deck-p11-fig09.png" loading="lazy"><figcaption>the printed page, deck p11 Fig 9</figcaption></figure><figure><img alt="the Output frame, block `fig-fig09`" src="out-fig-fig09.png" loading="lazy"><figcaption>the Output frame, block `fig-fig09`</figcaption></figure></div>
+<p><strong>Block <code>fig-fig09</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig09</code>). In the app this quantity is a Pivot-lab cut (<code>cause</code> × <code>year</code>, <code>Σ deaths</code>, displayed as % of column) — a cut lives in the tab that made it, so it cannot be another reader's default.</p>
+<h2>p12 / p13 — deaths by age band, stacked, one panel per gender</h2>
+<div class="pair"><figure><img alt="the printed page, deck p12 (males)" src="deck-p12-agesex-male.png" loading="lazy"><figcaption>the printed page, deck p12 (males)</figcaption></figure><figure><img alt="the Output frame, block `fig-agesex_male`" src="out-fig-agesex-male.png" loading="lazy"><figcaption>the Output frame, block `fig-agesex_male`</figcaption></figure></div>
+<div class="pair"><figure><img alt="the printed page, deck p13 (females)" src="deck-p13-agesex-female.png" loading="lazy"><figcaption>the printed page, deck p13 (females)</figcaption></figure><figure><img alt="the Output frame, block `fig-agesex_female`" src="out-fig-agesex-female.png" loading="lazy"><figcaption>the Output frame, block `fig-agesex_female`</figcaption></figure></div>
+<p><strong>Blocks <code>fig-agesex_male</code> and <code>fig-agesex_female</code> · drawn by python</strong> (<code>py_mortality/figures.py::agesex_stack</code>, twice). The app's own block <code>agesplit</code> prints deaths by band across the release — a different quantity from the deck's week-by-week stack per gender, so the deck's twin here is python's, not that block.</p>
+<h2>p15 Fig 10 — the weekly SDR against the 2015–19 band</h2>
+<div class="pair"><figure><img alt="the printed page, deck p15 Fig 10" src="deck-p15-fig10.png" loading="lazy"><figcaption>the printed page, deck p15 Fig 10</figcaption></figure><figure><img alt="the Output frame, block `fig-fig10`" src="out-fig-fig10.png" loading="lazy"><figcaption>the Output frame, block `fig-fig10`</figcaption></figure></div>
+<p><strong>Block <code>fig-fig10</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig10</code>). The app's <code>gaptrend</code> block prints each year's <strong>percentage distance</strong> from the fitted line, which is a different quantity from the SDR itself, so Fig 10 is paired with python's drawing and <code>gaptrend</code> is listed on its own below.</p>
+<h2>p16 Fig 11 — weekly SDR with COVID-19 taken out</h2>
+<div class="pair"><figure><img alt="the printed page, deck p16 Fig 11" src="deck-p16-fig11.png" loading="lazy"><figcaption>the printed page, deck p16 Fig 11</figcaption></figure><figure><img alt="the Output frame, block `fig-fig11`" src="out-fig-fig11.png" loading="lazy"><figcaption>the Output frame, block `fig-fig11`</figcaption></figure></div>
+<p><strong>Block <code>fig-fig11</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig11</code>). The app's own answer to the same question is the residual-footprint Findings row, which draws including − excluding and its peak-to-now ratio rather than the excluded rate itself.</p>
+<h2>p17 Fig 12 — the weekly SDR including and excluding COVID-19</h2>
+<div class="pair thirds"><figure><img alt="the printed page, deck p17 Fig 12" src="deck-p17-fig12.png" loading="lazy"><figcaption>the printed page, deck p17 Fig 12</figcaption></figure><figure><img alt="the Output frame, block `fig-fig12` — python&#x27;s drawing of this very figure" src="out-fig-fig12.png" loading="lazy"><figcaption>the Output frame, block `fig-fig12` — python&#x27;s drawing of this very figure</figcaption></figure><figure><img alt="the Output frame, block `covid` — the study&#x27;s own answer" src="out-covid.png" loading="lazy"><figcaption>the Output frame, block `covid` — the study&#x27;s own answer</figcaption></figure></div>
+<p><strong>Two blocks answer this printed page, and they answer it in different quantities.</strong> Middle: <strong><code>fig-fig12</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig12</code>) — the deck's own figure rebuilt from this release: the weekly SDR including COVID-19 runs <strong>8.59 to 12.60</strong> against the printed <strong>8.6 to 12.1</strong>. Both pages draw <strong>9-week centred averages</strong>, so the fair test is smoothed against smoothed: the widest red-from-black gap measures <strong>0.81 per 1,000</strong> on the printed page when measured in pixels, and the app computes <strong>0.84</strong> — before the weekly repair it computed <strong>0.47</strong>. The underlying weekly band behind that smoothed gap peaks at <strong>1.47 per 1,000 a week</strong>. Right: <strong><code>covid</code> · the study's own chart</strong>, which answers the same question in <strong>deaths</strong> rather than a rate, smoothed, with no axes and only its <code>gap now +75/wk</code> caption. An earlier draft of this sheet paired p17 with the right-hand image alone, which is why the two looked nothing alike: <strong>a rate chart and a deaths sparkline are not the same quantity wearing different clothes.</strong></p>
+<h2>p18 Fig 13 — annual SDR stacked by cause group</h2>
+<div class="pair"><figure><img alt="the printed page, deck p18 Fig 13" src="deck-p18-fig13.png" loading="lazy"><figcaption>the printed page, deck p18 Fig 13</figcaption></figure><figure><img alt="the Output frame, block `fig-fig13`" src="out-fig-fig13.png" loading="lazy"><figcaption>the Output frame, block `fig-fig13`</figcaption></figure></div>
+<p><strong>Block <code>fig-fig13</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig13</code>). In the app the same quantity is a Pivot-lab cut (<code>cause</code> × <code>year</code>, <code>Σ rate per 100k</code>, mean of the January rows).</p>
+<h2>p19 — weekly SDR with the respiratory causes stacked</h2>
+<div class="pair"><figure><img alt="the printed page, deck p19" src="deck-p19-resp-stack.png" loading="lazy"><figcaption>the printed page, deck p19</figcaption></figure><figure><img alt="the Output frame, block `fig-resp_stack`, on the deck&#x27;s own methodology" src="out-fig-resp-stack.png" loading="lazy"><figcaption>the Output frame, block `fig-resp_stack`, on the deck&#x27;s own methodology</figcaption></figure></div>
+<p><strong>Block <code>fig-resp_stack</code> · drawn by python</strong> (<code>py_mortality/figures.py::resp_stack</code>) — <strong>drawn the way the workbook draws it now</strong>, after two methodology errors were found by reading <code>Source/SDR_data_prep_2026_LM2.xlsx</code> instead of guessing from its numbers.</p>
+<table><thead><tr><th>year</th><th>printed page</th><th>the app before this round</th><th>the app now</th></tr></thead><tbody><tr><td>2015</td><td>~1.20</td><td>1.06</td><td><strong>1.22</strong></td></tr><tr><td>2017</td><td>1.54</td><td>1.12</td><td><strong>1.53</strong></td></tr><tr><td>2019</td><td>~1.10</td><td>0.88</td><td><strong>1.11</strong></td></tr><tr><td>2022</td><td>~1.69</td><td>2.08</td><td><strong>1.73</strong></td></tr><tr><td>2023</td><td>~1.27</td><td>1.22</td><td><strong>1.19</strong></td></tr><tr><td>2024</td><td>~1.29</td><td>1.20</td><td><strong>1.31</strong></td></tr></tbody></table>
+<ol>
+<li><strong>The engine was reading the wrong block of the sheet.</strong> <code>Weekly SDRs</code> keeps the weekly rates in columns <code>C..P</code>, filled <strong>574 of 574 weeks</strong>, then repeats the same headings from <code>S</code> onward for a **seasonality calculator** that fills 53 of 574 weeks and sums to 52. Keying columns by heading let the calculator overwrite flu and pneumonia. The published line "weights for 53 of 574 weeks" described that calculator and is retired — <code>fluPneWeeks</code> now reads <strong>574 of 574</strong> — and a repeated heading inside the data block is now a fatal error rather than a silent overwrite.</li>
+<li><strong>The engine drew raw weeks; the deck smooths.</strong> Every weekly chart here is a 9-week centre average, and <code>resp_stack</code> was the only one that did not follow, which is why 2022 read <strong>2.08</strong> — Excel's own raw figure — against a printed <strong>~1.69</strong>. Each band is now smoothed to a 9-week centre average before it is stacked, which is arithmetically the same as smoothing the stack's total.</li>
+</ol>
+<p><strong>What remains is reading error, not method:</strong> the printed figures above were measured off the deck crop, about ±0.05, and every year now agrees within that band except <strong>2023, at 1.19 against a printed ~1.27</strong>.</p>
+<h2>p22 Fig 14 — what moved the 2025 SDR, by cause</h2>
+<div class="pair"><figure><img alt="the printed page, deck p22 Fig 14" src="deck-p22-fig14.png" loading="lazy"><figcaption>the printed page, deck p22 Fig 14</figcaption></figure><figure><img alt="the Output frame, block `fig-fig14`" src="out-fig-fig14.png" loading="lazy"><figcaption>the Output frame, block `fig-fig14`</figcaption></figure></div>
+<p><strong>Block <code>fig-fig14</code> · drawn by python</strong> (<code>py_mortality/figures.py::fig14</code>). The app's own treatment of the same question is Inference family F1: per-cause annual drift, each with its own evidence graph, on a different basis from the deck's waterfall.</p>
+<h2>p5 — Benchmarking 2025: the one printed graph this study never draws</h2>
+<p><img alt="the printed page, deck p5" src="deck-p05-benchmarking.png" loading="lazy"></p>
+<p><strong>No equivalent, and not an omission.</strong> That page explains how the printed report's expected deaths were modelled — a weighted mix of two years with a year of improvement applied, blended separately for non-respiratory, COVID and non-COVID respiratory causes. No release column carries that method, so the app publishes the 2015–19 baseline these figures compare against and the late-reporting factors, and says what each one did. <code>DECK_GAP</code> holds the sentence, and it is the same sentence in the Output frame's own lead and in the gate.</p>
+<h2>In the report with no printed twin</h2>
+<p>Three blocks are the study's own questions rather than the deck's, so they pair with nothing above.</p>
+<div class="pair"><figure><img alt="the Output frame, block `causebars`" src="out-causebars.png" loading="lazy"><figcaption>the Output frame, block `causebars`</figcaption></figure><figure><img alt="the Output frame, block `gaptrend`" src="out-gaptrend.png" loading="lazy"><figcaption>the Output frame, block `gaptrend`</figcaption></figure></div>
+<p><img alt="the Output frame, block <code>agesplit</code>" src="out-agesplit.png" loading="lazy"></p>
+<p><code>causebars</code> draws the p10 rows as diverging bars, <code>gaptrend</code> prints each year's percentage distance from the fitted line, and <code>agesplit</code> answers who carried the year across the age bands.</p>
+<h2>How this page is made</h2>
+<p>Left-hand crops are already in this folder. Right-hand images were taken by a fresh browser tab on the served build, one element screenshot per report block — the block's own plate, heading and all — after scrolling it into view, so what is pictured is what the frame actually painted. The pairing itself is not hand-maintained: the rows in <code>DECK_REPORT</code> (<code>react_port/src/ui/story.jsx</code>) decide which block answers which printed page, and <code>scripts/behaviour_check.py</code> fails the build when the printed inventory, those rows and the drawings python published disagree.</p>
+</main></body></html>

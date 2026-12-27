@@ -1,0 +1,20 @@
+{
+  "name": "mortality-react-port",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "esbuild": "^0.28.2",
+    "pako": "^3.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2"
+  }
+}
