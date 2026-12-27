@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# The commit lock (owner, 2026-12-17): the app must follow the Engine — physically, not
+# by discipline. Any commit that touches study bytes, engine cards, exporter scripts or
+# app source re-runs the full law suite BEFORE git records a single object.
+# Bypassing it (--no-verify) is the owner's decision to make, never an agent's.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+staged=$(git diff --cached --name-only)
+[ -z "$staged" ] && exit 0
+
+if echo "$staged" | grep -qE '^(engine/|py_mortality/|scripts/|react_port/src/|react_port/build\.mjs|react_port/template\.html|Source_inbox/calcs\.json|Source/|\.githooks/|\.github/workflows/|requirements\.txt)'; then
+  PY=.venv/bin/python
+  [ -x "$PY" ] || PY=python3
+  echo "engine laws: re-running the full gate suite for this commit…"
+  if ! "$PY" scripts/study_gates.py; then
+    echo
+    echo "COMMIT BLOCKED — the engine's laws failed (FAIL lines above)."
+    echo "The rules and the fix-it loop live in docs/engine-laws.md."
+    echo "A definition belongs to its card; the browser never calculates; absence is published."
+    exit 1
+  fi
+fi
+exit 0

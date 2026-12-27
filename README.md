@@ -5,6 +5,9 @@
 **Open the app: <https://jasonzheshiou.com/tektite-engine>**
 (hosted on Cloudflare Pages as a single self-contained file — no server, no install)
 
+A fresh clone runs the same engine end to end: **1168/1168 verification checks pass**, and the two shipped records re-hash to their own stamps.
+
+
 **Play this game to build this Tektite Engine yourself: [Card Forge](https://jasonzheshiou.com/card-forge/)**
 — a two-minute pixel puzzle escape whose five rooms teach the engine's five laws: Python is the only calculator, the frames run in one order, no number is stamped unproved, four seals open the publish gate, and the record freezes under its own hash.
 
