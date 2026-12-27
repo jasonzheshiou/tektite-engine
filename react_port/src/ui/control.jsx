@@ -121,7 +121,7 @@ function LibrariesCard({ items, onOpen }) {
 // The row is editable in the live engine (owner 2026-12-17, plan D): purpose and used_by are
 // the study's own words and land on the card file; a VERSION can only be RECORDED from what
 // this machine actually runs — nobody types a version.
-const LIB_STAGES = ["inputs", "calculations", "inference", "pivots", "outputs"];
+const LIB_STAGES = ["inputs", "definitions", "calculations", "inference", "pivots", "outputs"];
 function LibraryRow({ item, editable }) {
   const drift = item.installed && item.version && item.installed !== item.version;
   const [edit, setEdit] = useState(false);
@@ -156,6 +156,10 @@ function LibraryRow({ item, editable }) {
             <button className="stx-ghostbtn sm" disabled={busy}
                     title="record the version this machine actually runs — nothing else can set a version"
                     onClick={() => post({ record_version: true })}>record installed version</button>)}
+          {/* (owner 2026-12-28, C-016) the band may also REMOVE a declaration — refused by the
+              server while any engine file still imports it, which names the files back. */}
+          <button className="stx-ghostbtn sm" disabled={busy} title="remove this library's card — refused while engine code still imports it"
+                  onClick={() => { if (window.confirm(`Remove the ${item.name} card? The engine refuses if any of its own files still import ${item.name}.`)) post({ remove: true }); }}>remove</button>
         </span>}
       </div>
       {edit ? (
@@ -180,6 +184,56 @@ function LibraryRow({ item, editable }) {
       {msg && <p className="stx-help">{msg}</p>}
     </div>
   );
+}
+
+// (owner 2026-12-28, C-016): the Libraries band declares what the study stands on, so the
+// band itself is where a library joins or leaves. The server keeps the physics — a library
+// must be installed in the engine's own environment to be declared (the version is read
+// from the machine, never typed), and removal is refused while engine code imports it.
+function LibAddForm() {
+  const [open, setOpen] = useState(false);
+  const [lib, setLib] = useState("");
+  const [purpose, setPurpose] = useState("");
+  const [usedBy, setUsedBy] = useState([]);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  const toggle = (s) => setUsedBy((u) => (u.includes(s) ? u.filter((x) => x !== s) : [...u, s]));
+  const submit = () => {
+    const id = lib.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").slice(0, 30);
+    if (!id || !purpose.trim() || !usedBy.length) { setMsg("name, purpose and at least one stage are needed"); return; }
+    setBusy(true); setMsg("declaring…");
+    fetch("/api/libraries", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, library: lib.trim(), purpose: purpose.trim(), used_by: usedBy, add: true }) })
+      .then(async (r) => { const j = await r.json(); if (!r.ok) throw new Error(j.error || "refused"); return j; })
+      .then(() => {
+        setMsg("declared — the engine is re-exporting with the new card; this page reloads when it lands");
+        const poll = setInterval(() => {
+          fetch("/api/job").then((r) => r.json())
+            .then((j) => { if (j.state !== "running") { clearInterval(poll); location.reload(); } })
+            .catch(() => {});
+        }, 3000);
+      })
+      .catch((e) => { setBusy(false); setMsg(String((e && e.message) || e)); });
+  };
+  if (!open) {
+    return <div className="cp-libadd"><button className="stx-btn sm" onClick={() => setOpen(true)}>＋ add a library</button>
+      <span className="cp-help" style={{ marginLeft: 10 }}>the engine will only declare a library it can actually run — install it in the engine's environment first</span></div>;
+  }
+  return (
+    <div className="cp-libadd cp-libedit">
+      <div><input className="cp-libpurpose" style={{ width: 260 }} value={lib} maxLength={40} placeholder="library name, as installed (e.g. xlsxwriter)"
+                  onChange={(e) => { setLib(e.target.value); setMsg(""); }} /></div>
+      <textarea className="cp-libpurpose" rows={2} maxLength={300} value={purpose} placeholder="what this library is for in this study"
+                onChange={(e) => setPurpose(e.target.value)} />
+      <div className="cp-libused">used by {LIB_STAGES.map((s) => (
+        <label key={s} className="cp-libstage"><input type="checkbox" checked={usedBy.includes(s)} onChange={() => toggle(s)} /> {s}</label>))}
+      </div>
+      <div>
+        <button className="stx-btn sm" disabled={busy} onClick={submit}>declare it</button>{" "}
+        <button className="stx-ghostbtn sm" onClick={() => { setOpen(false); setMsg(""); }}>cancel</button>
+      </div>
+      {msg && <p className="stx-help">{msg}</p>}
+    </div>);
 }
 
 function NoteEditor({ note, onSave }) {
@@ -932,7 +986,7 @@ function findCard(c, id) {
     || (c.inputs || []).find((x) => x.id === id) || (c.defs || []).find((x) => x.id === id) || null;
 }
 
-function frameOf(c, card) {
+function frameOf(c, card, depth = 0) {
   if (!card) return null;
   const grids = c.grids || {};
   const g = card.gridKey && grids[card.gridKey];
@@ -949,10 +1003,23 @@ function frameOf(c, card) {
     return { kind: "figure", figure: card.preview.figure, cols: [], rows: [], total: "1",
       shown: null, where: "drawn by this card at this build", keys: null };
   }
+  if (card.figure) {
+    return { kind: "figure", figure: card.figure, cols: [], rows: [], total: "1",
+      shown: null, where: "drawn by this card at this build", keys: null };
+  }
   if (pv && (pv.rows || []).length) {
     const whole = /([\d,]+) rows/.exec((card.preview || {}).title || "");
     return { kind: "peek", cols: pv.cols || [], rows: pv.rows, total: whole ? whole[1] : `${pv.rows.length}`,
       shown: `${pv.rows.length}`, where: "a peek this build publishes", keys: null };
+  }
+  // a thin output pointer (e.g. "A/E by benefit") holds no bytes itself — the bytes sit on the
+  // card that computed it. Follow its own up-list one hop at a time; still only engine bytes.
+  if (depth < 3) {
+    for (const id of (card.up1 && card.up1.length ? card.up1 : card.up || [])) {
+      const anc = findCard(c, id);
+      const f = anc && anc.id !== card.id ? frameOf(c, anc, depth + 1) : null;
+      if (f) return { ...f, via: card.name };
+    }
   }
   return null;
 }
@@ -1581,7 +1648,8 @@ export function ControlPage({ bundle, hash, setHash, frozen }) {
     if (item.view) {
       if (frozen || RETIRED_DECK_VIEWS.has(item.view) || DEAD_VIEWS.has(item.view))
         setStaticOut(item);   // a modal reads from any view; the old inline note hid behind the map
-      else setHash(item.view === "pivot" ? `control/pivot/${item.dataset || "weekly"}` : item.view);
+      else if (item.view === "pivot") setHash(`control/pivot/${item.dataset || "weekly"}`);
+      else setHash(`control/frame/${item.id}`);   // same rule as openOutput (owner 2026-12-28): open what the card exported, in place
       return;
     }
     openFromGraph(item);      // a definition, input or step opens its own card
@@ -1599,7 +1667,12 @@ export function ControlPage({ bundle, hash, setHash, frozen }) {
     // Output cards naming a view this build no longer has must never route the reader to a 404 —
     // say the fact in place instead (D-057).
     if (RETIRED_DECK_VIEWS.has(item.view) || DEAD_VIEWS.has(item.view)) { setStaticOut(item); return; }
-    setHash(item.view);
+    // (owner 2026-12-28, C-006: “there are still cards I cannot open such as the A/E by benefit
+    // in output”): an output card that used to jump out to a story frame now opens the table
+    // the engine exported FOR THAT CARD, in place — the frame page shows the real rows, and
+    // the story frame it feeds is named on that page. Nothing on the shelf leaves the reader
+    // somewhere they did not click.
+    setHash(`control/frame/${item.id}`);
   };
 
   return (
@@ -1769,6 +1842,7 @@ export function ControlPage({ bundle, hash, setHash, frozen }) {
           <div className="cp-liblist">
             {(modal.item.libraries || []).map((l) => <LibraryRow key={l.id} item={l} editable={apiUp && !frozen} />)}
           </div>
+          {apiUp && !frozen && <LibAddForm />}
         </Modal>
       )}
 

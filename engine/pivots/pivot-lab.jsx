@@ -16,7 +16,7 @@
 // be re-cut along the fields its export carries — the field list says exactly that.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { gridY, axisBase, xLabels, spread } from "../../react_port/src/ui/chartkit.jsx";
-import { valEq } from "../../react_port/src/ui/common.jsx";
+import { valEq, engineJump } from "../../react_port/src/ui/common.jsx";
 
 // A field's key is what the cube calls it; this is what a reader calls it. Keys stay untouched -
 // the link, the saved view and the drag zones all speak the key; only the printed word changes.

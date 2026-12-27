@@ -1,7 +1,8 @@
-// App.jsx — the shell: sidebar (title, snapshot box, workbook provenance, "Go to"
-// nav) plus the main slide area, with the same section shown as a front tab strip.
-// Structure and controls follow the Experience Investigation react_port; the copy
-// follows the Streamlit app (app.py), because this is the same study in another skin.
+// App.jsx — the shell: the main slide area with a front tab strip.
+// The sidebar is GONE (owner 2026-12-28: "we do not need the side bar anymore") — every
+// route it carried still lives in the tab strip, the story's own tool row and its frames.
+// Structure follows the Experience Investigation react_port; the copy follows the
+// Streamlit app (app.py), because this is the same study in another skin.
 import React, { useEffect, useState } from "react";
 import { SLIDES } from "./slides.jsx";
 import { AskDock } from "./ask.jsx";
@@ -27,7 +28,6 @@ function useHash() {
   return [hash, set];
 }
 
-const isMobile = () => window.matchMedia("(max-width: 760px)").matches;
 
 export function App({ bundle }) {
   const [data, setData] = useState(bundle);
@@ -128,23 +128,17 @@ export function App({ bundle }) {
     return () => { live = false; clearInterval(t); };
   }, []);
 
-  // Controls hide: desktop collapses the rail, phone keeps it as an off-canvas
-  // drawer that closes itself on navigation. Choice persists across visits.
-  const [side, setSide] = useState(() => {
-    try { return localStorage.getItem("om.side") || (isMobile() ? "hidden" : "open"); }
-    catch { return isMobile() ? "hidden" : "open"; }
-  });
-  useEffect(() => { try { localStorage.setItem("om.side", side); } catch { /* private mode */ } }, [side]);
-  const goto = (id) => { setHash(id); if (isMobile()) setSide("hidden"); };
+  // The sidebar and its hide/drawer state are removed (owner 2026-12-28); the tab
+  // strip below is the whole navigation, so route changes need no drawer to close.
+  const goto = (id) => { setHash(id); };
 
-  const m = data.meta || {};
   // The story and the report are the two full-bleed doors: on either of them the rail and the tab
   // strip step out of the way entirely (owner: the app is the door, the workspace is underneath).
   // Developer mode inside the story brings the workspace back; any other tab returns
   // to today's shell untouched.
   const story = slideId === "story" || report || wheel || guide;
   return (
-    <div className={"om-shell" + (side === "open" ? " side-open" : "") + (story ? " om-story" : "")}>
+    <div className={"om-shell" + (story ? " om-story" : "")}>
       {changed && <button className="om-newbuild" onClick={() => location.reload()}>
         ↻ the engine changed — click for the new links</button>}
       {unknown && <div className="om-404" role="status">
@@ -152,70 +146,10 @@ export function App({ bundle }) {
         <span> — the wheel is shown instead. Its three doors open the published report, a fresh run, and (soon) the guide; <code>⌗ dev</code> inside the study’s frames opens the Engine, where the study’s technical surfaces live.</span>
         <button onClick={() => { location.hash = "/"; }}>go to the wheel</button>
       </div>}
-      {side === "hidden" && <button className="om-fab" aria-label="show controls" onClick={() => setSide("open")}>☰</button>}
-      {side === "open" && isMobile() && <div className="om-scrim" onClick={() => setSide("hidden")} />}
-      <aside className="om-side">
-        <button className="om-hidebtn" onClick={() => setSide("hidden")} title="close this menu"><span className="om-hidebtn-p">✕ close</span><span className="om-hidebtn-d">◧ hide</span></button>
-        <h1 className="title">{(m.study || {}).name || "the study"}<br /><span className="em">the engine</span></h1>
-        <div className="om-box ok">
-          <span className={runView ? "bt run" : "bt"}>{runView ? "Viewing recorded run" : "Python snapshot loaded"}</span>
-          <div className="om-help" style={{ marginTop: ".3rem" }}>
-            Every figure on every page is exported by the study&rsquo;s Python engine and never
-            recalculated here · generated <span className="mono">{m.generated}</span>
-          </div>
-        </div>
-
-
-        <hr className="hair" />
-        <div className="om-field">
-          <label>Go to</label>
-          <nav className="om-nav">
-            <button className={slideId === "wheel" ? "on" : ""} onClick={() => goto("wheel")}>
-              <span className="dot" /> 🚪 Front
-            </button>
-            {VIEWS.map((s) => (
-              <button key={s.id} className={s.id === slideId ? "on" : ""}
-                      onClick={() => goto(s.id)}>
-                <span className="dot" /> {s.label}
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        <hr className="hair" />
-        <details className="om-exp">
-          <summary>Source data files</summary>
-          <div className="exp-body">
-            {(m.workbooks || []).map((w) => (
-              <div key={w.name} style={{ marginBottom: ".45rem" }}>
-                <b className="mono">{w.file}</b>
-                <div className="om-help">{w.mbytes} MB · sha256 {w.sha256}</div>
-              </div>
-            ))}
-            <div className="om-help">
-              <b>Deck</b>: <span className="mono">{m.deck}</span><br />
-              <b>Python</b>: {m.python}
-            </div>
-          </div>
-        </details>
-        {/* the trust story stays true and steps out of the way (owner 2026-12-15: minimal words) —
-            the whole claim is one click away, never deleted. */}
-        <details className="om-help om-trust" style={{ marginTop: ".8rem" }}>
-          <summary>why nothing is calculated here</summary>
-          The headline figures come from the same Python engine that generates the study&rsquo;s
-          own dashboard, and a standing contract check keeps the two honest.
-          Nothing is calculated here: the Overview&rsquo;s detectors and the 2015&ndash;19 line behind
-          &ldquo;back to normal?&rdquo; both arrive exported from the engine, and a build gate proves
-          the exported figures equal the arithmetic they replaced. The one recut this page still
-          performs is re-folding a published table to answer a question you asked it &mdash; and it
-          says so where it appears.
-        </details>
-      </aside>
-
       <main className="om-main">
         <div className={"om-seg" + (story ? " om-seg-quiet" : "")} role="tablist" style={{ marginBottom: "1.4rem" }}>
           {/* one tab back to the front doors from anywhere (owner 2026-12-15) */}
-          <button role="tab" aria-selected={wheel} className={wheel ? "on" : ""} onClick={() => goto("wheel")}>🚪 Front</button>
+          <button role="tab" aria-selected={wheel} className={wheel ? "on" : ""} onClick={() => goto("wheel")}>🏠 Home</button>
           {VIEWS.map((s) => (
             <button key={s.id} role="tab" aria-selected={s.id === slideId}
                     className={s.id === slideId ? "on" : ""} onClick={() => goto(s.id)}>

@@ -141,9 +141,7 @@ function TourDrawer({ n, name, dur, why, file, poster, track, onWatched }) {
     <details ref={el} className="stx-tour-step"
       onToggle={(e) => {
         if (!e.currentTarget.open) return;
-        if (n > 0) onWatched(n);
-        const v = e.currentTarget.querySelector("video");
-        if (v) v.play().catch(() => {});   // autoplay can be refused; the controls are right there
+        if (n > 0) onWatched(n);   // owner 2026-12-28: NO autoplay — the drawer opens paused; the reader presses play
       }}>
       <summary>
         <span className="stx-tour-n">{n === 0 ? "▶" : n}</span>
@@ -173,20 +171,21 @@ export function GuideDoor({ bundle }) {
       </div>
       <div className="stx-card">
         <div className="stx-tour-rail">
-          {FILMS.map(([n]) => <span key={n} className={`stx-tour-dot${seen.has(n) ? " hit" : ""}`} />)}
           {TOUR.map(([n]) => <span key={n} className={`stx-tour-dot${seen.has(n) ? " hit" : ""}`} />)}
+          {FILMS.map(([n]) => <span key={n} className={`stx-tour-dot${seen.has(n) ? " hit" : ""}`} />)}
         </div>
-        <TourDrawer n={0} name="the film — Tektite Engine" dur="2:05" why="the story, start to finish"
+        <TourDrawer n={0} name="Introduction to the Tektite Engine — Update anywhere. Prove every number" dur="2:05" why="the story, start to finish"
           file="engine-promotion-full" poster="/guide/posters-full2.jpg" track="/guide/engine-promotion-full-en.vtt"
           onWatched={watched} />
-        {FILMS.map(([n, stem, name, dur, why]) => (
-          <TourDrawer key={stem} n={n} name={name} dur={dur} why={why}
-            file={`tabs/${stem}`} poster={`/guide/tabs/posters/${stem}.jpg`} track={`/guide/tabs/${stem}-en.vtt`}
-            onWatched={watched} />
-        ))}
         {TOUR.map(([n, k, file, dur, why]) => (
           <TourDrawer key={k} n={n} name={fname(k, k)} dur={dur} why={why}
             file={`tabs/${file}`} poster={`/guide/tabs/posters/${file}.jpg`} track={`/guide/tabs/${file}-en.vtt`}
+            onWatched={watched} />
+        ))}
+        {/* owner 2026-12-28: the two build/use films close the list — numbers ascend 01…12 */}
+        {FILMS.map(([n, stem, name, dur, why]) => (
+          <TourDrawer key={stem} n={n} name={name} dur={dur} why={why}
+            file={`tabs/${stem}`} poster={`/guide/tabs/posters/${stem}.jpg`} track={`/guide/tabs/${stem}-en.vtt`}
             onWatched={watched} />
         ))}
         <p className="stx-help">Prefer it in writing? <a className="stx-ghostbtn"

@@ -39,8 +39,8 @@ CARD = {
     'signoff_sections': [
         {"key": "inputs", "name": "Inputs", "asks": "the files that went in — their bytes, hashes and counts — vouched for as the right inputs for this study"},
         {"key": "assumptions", "name": "Assumptions", "asks": "the assumption curves and definitions the figures were priced with — vouched for as the ones this study should stand on"},
-        {"key": "run", "name": "Run", "asks": "what ran, which checks passed, and that the figures being read came from it"},
         {"key": "calculation", "name": "Calculation", "asks": "the calculation itself — each definition approved as the study's own implementation"},
+        {"key": "output", "name": "Output", "asks": "everything this output carries — each block traces to the frame that drew it and the bytes it was made from — vouched for as the report a reader should receive"},
     ],
 }
 

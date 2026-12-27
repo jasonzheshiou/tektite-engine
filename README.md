@@ -5,6 +5,9 @@
 **Open the app: <https://jasonzheshiou.com/tektite-engine>**
 (hosted on Cloudflare Pages as a single self-contained file — no server, no install)
 
+**Play this game to build this Tektite Engine yourself: [Card Forge](https://jasonzheshiou.com/card-forge/)**
+— a two-minute pixel puzzle escape whose five rooms teach the engine's five laws: Python is the only calculator, the frames run in one order, no number is stamped unproved, four seals open the publish gate, and the record freezes under its own hash.
+
 The hosted page is a full walkthrough of an A/E experience study: **how this works**
 plays twelve narrated room tours plus the full film, right in the browser. The
 **read the report** and **run fresh numbers** doors read live engine records, so they

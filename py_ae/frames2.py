@@ -138,7 +138,7 @@ def recovery_frames() -> dict[str, pl.DataFrame]:
     months = recovery_months()
     dims = [d for d in (*POLICY_DIMS, DIAGNOSIS) if d in months.columns]
 
-    by = months.group_by("ExperienceYear").agg(
+    by = months.group_by("ExperienceYear", maintain_order=True).agg(
         pl.col("ClaimCount").sum(), pl.col("ExpectedClaims").sum(), pl.len().alias("Cells"))
     by = by.sort("ExperienceYear")
     by_year = _scored(by.with_columns((pl.col("Cells") / 12.0).alias("PersonYears")).to_dicts(), ())
@@ -150,11 +150,11 @@ def recovery_frames() -> dict[str, pl.DataFrame]:
 
     factor_parts, fy_parts = [], []
     for d in dims:
-        g = months.group_by(d).agg(pl.col("ClaimCount").sum(), pl.col("ExpectedClaims").sum(),
+        g = months.group_by(d, maintain_order=True).agg(pl.col("ClaimCount").sum(), pl.col("ExpectedClaims").sum(),
                                    pl.len().alias("Cells")).sort(d)
         rows = g.with_columns((pl.col("Cells") / 12.0).alias("PersonYears")).to_dicts()
         factor_parts.append(_scored(rows, (d,)))
-        g2 = months.group_by(d, "ExperienceYear").agg(pl.col("ClaimCount").sum(),
+        g2 = months.group_by(d, "ExperienceYear", maintain_order=True).agg(pl.col("ClaimCount").sum(),
                                                       pl.col("ExpectedClaims").sum(),
                                                       pl.len().alias("Cells")).sort([d, "ExperienceYear"])
         rows2 = g2.with_columns((pl.col("Cells") / 12.0).alias("PersonYears")).to_dicts()

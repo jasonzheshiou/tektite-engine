@@ -105,7 +105,10 @@ def _report_put(rec):
     return idx, None
 
 
-SIGNOFF_SECTIONS = ("inputs", "assumptions", "run", "calculation")
+SIGNOFF_SECTIONS = ("inputs", "assumptions", "calculation", "output")
+# owner 2026-12-28: the Run approval was retired — what ran is proved by the checks the
+# record already carries, not by a fifth signature. Records stamped under the old four
+# keep their bytes untouched; a new stamp can only name these four.
 
 
 def _report_stamp(rid, signoff):
@@ -151,10 +154,18 @@ def _report_stamp(rid, signoff):
                     return None, f"the {k} sign-off needs a name and a time"
                 clean[k] = {"by": str(v["by"]).strip()[:80], "at": str(v["at"])[:60],
                             "note": str(v.get("note") or "")[:2000]}
-            if not clean:
-                run.pop("signoff", None)     # the last approval withdrawn — publish is gated again
+            # a retired section's stamp (the Run approval, retired 2026-12-28) stays on the
+            # record as history when the client still carries it — rewriting the live
+            # sections must never erase who signed under the study's earlier division
+            _hist = (raw or {}).get("run")
+            if "run" not in clean and isinstance(_hist, dict) and str(_hist.get("by") or "").strip():
+                clean["run"] = {"by": str(_hist["by"]).strip()[:80], "at": str(_hist["at"])[:60],
+                                "note": str(_hist.get("note") or "")[:2000]}
+            cur = {k: clean[k] for k in SIGNOFF_SECTIONS if k in clean}
+            if not cur:
+                run.pop("signoff", None)     # every live approval withdrawn — publish is gated again
             else:
-                mirror = clean.get("run") or clean.get(next(iter(clean)))
+                mirror = cur.get(next(iter(cur)))
                 r["run"] = {**run, "signoff": {
                     "sections": clean,
                     "by": mirror["by"], "at": mirror["at"],
@@ -200,17 +211,19 @@ def _report_publish(rid):
 def _report_drop(rid):
     if not _SAFE_ID.fullmatch(str(rid or "")):
         return None, "that report id is not usable"
-    # Removal is a reader-facing action now, so the two refusals live in the store itself:
-    # the shipped baseline is the build's own record, and a reader must never be able to
-    # delete what Door A currently opens (D-884: one shared truth) (owner 2026-12-17).
-    if str(rid) == "baseline":
-        return None, "the shipped baseline is this build's own record — it cannot be removed"
+    # Removal is a reader-facing action now (owner 2026-12-28: EVERY record can be
+    # removed — the shipped baseline included, superseding the 2026-12-17 refusals).
+    # Removing the published run does not refuse: the store unpublishes itself and the
+    # app honestly reads "nothing has been published yet" until a run is published again.
     try:
         published = json.loads(LATEST.read_text()).get("id")
     except Exception:
         published = None
     if published is not None and str(published) == str(rid):
-        return None, "that record is the published one — publish another run before removing it"
+        try:
+            LATEST.unlink()
+        except FileNotFoundError:
+            pass
     idx = [r for r in _report_index() if r.get("id") != rid]
     try:
         (REPORTS / f"{rid}.json").unlink()
@@ -807,6 +820,61 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({"error": "library id must be lowercase word chars"}, 400)
         from py_mortality import enginefolder
         path = enginefolder.lib_path(ROOT, rid)
+        if data.get("add"):
+            # (owner 2026-12-28, C-016): the Libraries card may ADD a library — but the only
+            # honest version is the one this machine actually runs, so the library must be
+            # installed here first; nothing is declared on faith. The card becomes a real
+            # engine file and the gates re-run on the rebuild that follows.
+            lib = str(data.get("library") or rid)
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,40}", lib):
+                return self._json({"error": "that is not a usable library name"}, 400)
+            if path.exists():
+                return self._json({"error": "a library card by that name already exists"}, 409)
+            purpose = str(data.get("purpose") or "").strip()
+            if not (1 <= len(purpose) <= 300):
+                return self._json({"error": "a library's purpose is 1-300 characters"}, 400)
+            stages = data.get("used_by")
+            if not isinstance(stages, list) or not stages:
+                return self._json({"error": "used_by must name at least one stage of the engine"}, 400)
+            bad = [str(s) for s in stages if str(s) not in enginefolder.lib_stages()]
+            if bad:
+                return self._json({"error": f"used_by names stages the engine does not have: {', '.join(bad)}"}, 400)
+            from importlib import metadata
+            try:
+                inst = metadata.version(lib)
+            except Exception:
+                inst = None
+            if not inst:
+                return self._json({"error": f"{lib!r} is not installed in the engine's own environment — "
+                                            "install it there first; the engine will not declare what it cannot run"}, 400)
+            card = {"id": rid, "name": lib, "stage": "libraries", "library": lib,
+                    "version": inst, "purpose": purpose,
+                    "used_by": [str(s) for s in stages]}
+            try:
+                enginefolder.lib_create(ROOT, rid, card)
+            except Exception as exc:
+                return self._json({"error": f"the card was not written: {exc}"}, 500)
+            _start_rebuild(f"library added: {lib}")
+            return self._json({"ok": True, "card": card})
+        if data.get("remove"):
+            # …and REMOVE one — refused while engine code still imports it, naming the files.
+            if not path.is_file():
+                return self._json({"error": "no library card by that name in the engine"}, 404)
+            try:
+                card = enginefolder.lib_record(path) or {}
+            except Exception as exc:
+                return self._json({"error": f"the card cannot be read: {exc}"}, 500)
+            lib = str(card.get("library") or rid)
+            if lib == "stdlib":
+                return self._json({"error": "the study's own Python is not a removable declaration"}, 400)
+            hits = enginefolder.lib_importers(ROOT, lib)
+            if hits:
+                more = "…" if len(hits) > 6 else ""
+                return self._json({"error": f"{lib} is still imported by: {', '.join(hits[:6])}{more}"
+                                            " — remove those uses first"}, 409)
+            path.unlink()
+            _start_rebuild(f"library removed: {lib}")
+            return self._json({"ok": True, "removed": rid})
         if not path.is_file():
             return self._json({"error": "no library card by that name in the engine"}, 404)
         try:

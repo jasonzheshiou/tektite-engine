@@ -21,6 +21,26 @@ from . import steps
 C = {"Death": "#1f6feb", "CI": "#f97316", "TPD": "#16a34a", "IP": "#9333ea"}
 GRID = dict(color="#d8dee6", lw=0.7)
 
+# The exported SVG must be a function of the DATA alone. Matplotlib stamps <dc:date>
+# with the draw time and gives every clipPath/marker a uuid-derived id, so two exports
+# of identical bytes carried different figure strings (2026-12-28 reproducibility audit
+# — the same law the numbers obey: same inputs, byte-identical outputs). The date is
+# dropped (the export already stamps when it ran); the ids are renamed in order of first
+# appearance, which is fixed by the drawing order.
+_IDS = re.compile(r"\b(image|[pm])[0-9a-f]{8,12}\b")
+
+
+def _canon_ids(svg: str) -> str:
+    seen: dict[str, str] = {}
+
+    def sub(m):
+        key = m.group(0)
+        if key not in seen:
+            seen[key] = m.group(1) + str(len(seen) + 1)
+        return seen[key]
+
+    return _IDS.sub(sub, svg)
+
 
 def _ae_or_nan(df):
     """one A/E cell that may be a zero-exposure completion row (null) — null draws as a gap, never a zero."""
@@ -34,6 +54,8 @@ def _svg(fig, name: str) -> dict:
     plt.close(fig)
     svg = buf.getvalue()
     svg = re.sub(r"<\?xml[^>]*\?>|<!DOCTYPE[^>]*>", "", svg)
+    svg = re.sub(r"<dc:date>[^<]*</dc:date>", "", svg)
+    svg = _canon_ids(svg)
     return {"name": name, "svg": svg.replace("<svg ", '<svg style="max-width:100%;height:auto" ', 1)}
 
 

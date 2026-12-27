@@ -316,7 +316,7 @@ def _factor_rows(line: str) -> list[dict]:
                 for r in rf.iter_rows(named=True) if float(r["ExpectedClaims"]) > 0]
     p = (steps.results().filter(pl.col("benefit") == line)
          .filter(pl.col("cut").is_in(list(DIM_LABELS)))
-         .group_by(["cut", "level"]).agg(pl.col("py").sum(), pl.col("actual").sum(), pl.col("expected").sum()))
+         .group_by(["cut", "level"], maintain_order=True).agg(pl.col("py").sum(), pl.col("actual").sum(), pl.col("expected").sum()))
     return [{"dimension": DIM_LABELS[r["cut"]], "level": r["level"],
              "claims": float(r["actual"]), "expected": float(r["expected"]), "py": float(r["py"])}
             for r in p.iter_rows(named=True) if float(r["expected"]) > 0]

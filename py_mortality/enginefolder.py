@@ -22,6 +22,7 @@ import hashlib
 import json
 import ast
 import sys
+import datetime
 import traceback
 from pathlib import Path
 
@@ -97,6 +98,91 @@ def lib_write(path: Path, card: dict, changes: dict) -> dict:
 def lib_stages() -> list:
     """The stages a library may name in used_by — derived from the engine's own stage list."""
     return [s for s in STAGES if s != "libraries"]
+
+
+_LIB_TEMPLATE = '''"""{rid} — declared from the engine Libraries band on {day}."""
+CARD = {{
+{lines}
+}}
+
+USES = []
+
+
+def measure(ctx):
+    from importlib import metadata
+    try:
+        installed = metadata.version(CARD["library"])
+    except Exception:
+        installed = "not installed here"
+    return {{
+        "name": CARD["name"], "library": CARD["library"], "version": CARD["version"],
+        "installed": installed, "purpose": CARD["purpose"], "used_by": CARD["used_by"],
+        "badge": "ok" if installed == CARD["version"] else "warn",
+        "stats": [{{"k": "version", "v": installed}}],
+    }}
+'''
+
+
+def lib_create(root, rid: str, card: dict) -> Path:
+    """Write a NEW libraries card, shaped exactly like the ones the study ships.
+
+    The Libraries band is the one place libraries are declared (library_check), so a library
+    added from the engine page must become a real card file here — the same bytes a human
+    would hand-write — not a browser-side note. The caller validates the words; this writes
+    the literal, re-reads it back, and refuses a file that does not parse the same. The card's
+    ORDER slot is computed here, because ordering the band is arithmetic and arithmetic stays
+    in the kernel, never in the HTTP layer (calculation_containment).
+    (owner 2026-12-28: “the libraries card should be able to add new libraries and remove”.)"""
+    path = lib_path(root, rid)
+    if path.exists():
+        raise ValueError("a library card by that name already exists")
+    if "order" not in card:
+        highest = 0
+        for p in (Path(root) / "engine" / "libraries").glob("*.py"):
+            try:
+                c = lib_record(p) or {}
+                highest = max(highest, int(c.get("order") or 0))
+            except Exception:
+                pass
+        card = {**card, "order": highest + 1}
+    lines = "".join(f"    {k!r}: {v!r},\n" for k, v in card.items())
+    src = _LIB_TEMPLATE.format(rid=rid, day=datetime.date.today().isoformat(), lines=lines)
+    ast.parse(src)                       # never write a card that cannot be read back
+    check = ast.literal_eval(next(n.value for n in ast.parse(src).body
+                                  if isinstance(n, ast.Assign)
+                                  and getattr(n.targets[0], "id", "") == "CARD"))
+    if check != card:
+        raise ValueError("the new card does not read back the same")
+    tmp = path.with_suffix(".py.tmp")
+    tmp.write_text(src, encoding="utf-8")
+    tmp.replace(path)
+    return path
+
+
+def lib_importers(root, lib: str) -> list:
+    """Engine files that import this library by name — the honest guard for removing a card.
+
+    A library whose card is removed while engine code still imports it would make the next
+    build fail library_check with a confusing error; refusing here names the files instead."""
+    hits = []
+    for d in ("engine", "py_mortality", "scripts"):
+        for p in (Path(root) / d).rglob("*.py"):
+            if "libraries" in p.parts:
+                continue
+            try:
+                tree = ast.parse(p.read_text(encoding="utf-8"))
+            except (SyntaxError, UnicodeDecodeError):
+                continue
+            for node in ast.walk(tree):
+                mods = []
+                if isinstance(node, ast.Import):
+                    mods = [a.name.split(".")[0] for a in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    mods = [node.module.split(".")[0]]
+                if lib in mods:
+                    hits.append(str(p.relative_to(root)))
+                    break
+    return sorted(set(hits))
 
 
 def card_mirror_write(root, cid: str, name: str, plain: str, uses: list) -> Path:

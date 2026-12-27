@@ -132,12 +132,30 @@ def for_test(test: str, line: str, years, observed, expected, alpha: float = ALP
     yrs = np.asarray(years, dtype=float)
     o = np.asarray(observed, dtype=float)
     e = np.asarray(expected, dtype=float)
+    # Same law, one layer up: the year vectors themselves arrive as float sums whose last
+    # ulp moves with upstream row order, and the null is built path-by-path FROM e — a
+    # wiggling e re-rolls every path regardless of seed (found 2026-12-28: level|TPD p
+    # 0.646177 → 0.642679 between back-to-back exports). 6 dp is finer than anything the
+    # screen reads and coarser than any ulp wobble: the null becomes a function of the
+    # study alone, so two exports of identical bytes print identical p's.
+    o = np.round(o, 6)
+    e = np.round(e, 6)
     keep = np.isfinite(o) & np.isfinite(e) & (e > 0)
     yrs, o, e = yrs[keep], o[keep], e[keep]
     n = int(len(yrs))
+    phi = round(float(phi), 6)
     level = 1.0 if pinned else max(float(o.sum() / e.sum()), 1e-9) if e.sum() > 0 else 1e-9
     sigma_sq = dispersion_variance(phi, o)
     sigma = math.sqrt(sigma_sq) if sigma_sq > 0 else 0.0
+    # The null stream must be a function of the STUDY, not of a machine pass over it.
+    # level and σ arrive from float sums whose last ulp moves when upstream row order
+    # moves; int(level·1000) then truncates to a DIFFERENT seed and the 2,000-path null
+    # re-rolls — printed p's wobble by a count and the same bytes prove a different
+    # number on the next export (found 2026-12-28: 11 factor_outlier p's between two
+    # back-to-back exports). Canonicalising to 6 dp is far finer than anything the
+    # screen reads and far coarser than any ulp wobble, so the stream is repeatable.
+    level = round(level, 6)
+    sigma = round(sigma, 6)
     observed_stat = float(stat(o, e, phi))
     if n < MIN_YEARS:
         return Floors(line=line, test=test, statistic=label, observed=observed_stat,

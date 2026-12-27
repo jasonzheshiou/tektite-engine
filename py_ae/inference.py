@@ -89,7 +89,7 @@ def line_rows(res, b):
     """A/E year by year with the counting interval of each year — the rows every
     insight chart on the page draws (the engine computes, the page only paints)."""
     q = (res.filter((pl.col("benefit") == b) & (pl.col("cut") == "CalendarYear"))
-         .group_by("year").agg(pl.col("actual").sum().alias("a"),
+         .group_by("year", maintain_order=True).agg(pl.col("actual").sum().alias("a"),
                                pl.col("expected").sum().alias("e"))
          .sort("year"))
     out = []
@@ -110,7 +110,7 @@ def yearly_ae(res, b, cut, lv):
     if lv is not None:
         q = q.filter(pl.col("level").cast(pl.Utf8) == str(lv))
     if lv is None:
-        q = q.group_by("year").agg(pl.col("actual").sum().alias("a"),
+        q = q.group_by("year", maintain_order=True).agg(pl.col("actual").sum().alias("a"),
                                    pl.col("expected").sum().alias("e"))
         vals = [(r["a"] / r["e"]) if r["e"] else None for r in q.sort("year").to_dicts()]
     else:

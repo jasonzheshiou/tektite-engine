@@ -309,31 +309,6 @@ const StagedKey = () => STAGED_KEY;
 function FrameInputs({ d, bundle, set, src, setSrc, runApi, runView }) {
   const [staged, setStaged] = useState(() => readSess(STAGED_KEY, {}));
   const held = heldBytes();   // a record is only true while this tab still holds the file
-  const [runs, setRuns] = useState(() => readRuns());
-  const [saveName, setSaveName] = useState("");
-  const [saved, setSaved] = useState(null);
-  const [confirmRm, setConfirmRm] = useState(null);
-  // Recording a view is how a reader keeps two releases side by side: the snapshot is written by the
-  // same function the Pipeline tab uses, and it lives in this browser only.
-  const [saving, setSaving] = useState(false);
-  const saveView = async () => {
-    setSaving(true);
-    const vs = runView && runView.stamp;
-    // A stamp on screen is the reduced form (at/passed/total/files); the recorder reads the raw engine
-    // fields, so the copy has to hand them back or it saves a row reading "undefined/undefined checks".
-    const src = runView ? (vs ? { runAt: vs.at, period: vs.period, checksPassed: vs.passed, checksTotal: vs.total, staged: vs.staged, files: new Array(vs.files || 0) } : null) : readSess(RUN_KEY, null);
-    // D-877: if this tab holds a recorded sign-off, it travels on the saved run's stamp —
-    // a second browser reading the record sees the approval, not this tab's memory.
-    if (src) { const so = (readSess(SIGNOFF_KEY, {}) || {}).__study; if (so) src.signoff = { by: so.by || "unnamed", at: so.at, definitions: so.definitions || [] }; }
-    const made = await saveRunSnapshot(bundle, saveName, src);
-    if (!made.ok) { setSaved({ ok: false, t: made.t || "that report could not be saved" }); setSaving(false); return; }
-    if (made.reports) setRuns(made.reports); else setRuns(readRuns());
-    setSaveName("");
-    setSaved({ ok: true, t: made.reports
-      ? `saved «${made.run.name}» — ${made.run.kb} KB gzipped, on the study machine. Every browser that opens this app — phone, laptop, another browser — now sees the same list. Open it any time; it cannot change.`
-      : `saved «${made.run.name}» — ${made.run.kb} KB gzipped, stored in this browser only, because the shared store on this machine could not be reached.` });
-    setSaving(false);
-  };
   const [busy, setBusy] = useState({});
   const [verdict, setVerdict] = useState({});
   const fileRef = useRef({});
@@ -361,18 +336,7 @@ function FrameInputs({ d, bundle, set, src, setSrc, runApi, runView }) {
     setBusy((b) => ({ ...b, [id]: null }));
   };
   const drop = (id) => { forgetBytes(id); persist((st) => { const n = { ...st }; delete n[id]; return n; }); setVerdict((v) => ({ ...v, [id]: null })); };
-  const openRun = (r) => {
-    openReportBundle(r)
-      .then((b) => { runApi.setRunView({ id: r.id, name: r.name, stamp: r.run || null, savedAt: r.saved_at || null, bundle: b }); setSrc({ kind: "run", label: r.name }); set({ f: 2 }); })
-      .catch(() => setVerdict((v) => ({ ...v, _run: { ok: false, t: "that record could not be opened from the shared store" } })));
-  };
-  useEffect(() => {
-    const t = setTimeout(() => {
-      sharedReportList(bundle).then((list) => { if (list) setRuns(list); else if (seedBaselineRun(bundle)) setRuns(readRuns()); });
-    }, 700);
-    return () => clearTimeout(t);
-  }, [bundle]);
-  const baseline = runs.find((r) => r.id === "baseline");
+
   // assumption-side files (the curves) live on the Assumptions frame; the card marks which
   // rows are assumptions — this frame lists the evidence that goes into the engine (owner 2026-12-19)
   const rows = (((d.abs || {}).files) || []).filter((f) => f.home !== "assumption");
@@ -422,41 +386,6 @@ function FrameInputs({ d, bundle, set, src, setSrc, runApi, runView }) {
         {swapped > 0 && <p className="stx-note">The engine reads all {rows.length} tables as <b>one</b> book. If a file you supply has years that disagree with this build, the run refuses to mix them and names the years that disagree — older data staged here cannot produce this build&rsquo;s answer.</p>}
       </div>
 
-      <div className="stx-card stx-saved">
-        <div className="stx-cardhead"><h3>{sharedOn() ? "Saved reports on this machine" : "Saved reports in this browser"}</h3><span className="stx-chip quiet">{runs.length} recorded</span></div>
-        <p className="stx-help stx-savedlead">
-          <b>{runs.length} recorded</b> · {sharedOn() ? "on the study machine, shared by every browser that opens this app" : "kept in this browser only"}
-        </p>
-        <details className="stx-savedlist">
-          <summary>{baseline ? `baseline ready · ${baseline.name}` : "no baseline in this store"} — open one or save this view</summary>
-          <div className="stx-savedbody">
-            <p className="stx-help">{richText(frameWords(bundle, "inputs").hint, { passed: d.cmeta.checks_passed, total: d.cmeta.checks_total })}</p>
-            {baseline && <div className="stx-srow">
-              <span className="stx-sname">{baseline.name}</span>
-              <span className="stx-smeta">{baseline.kb} KB · {baseline.saved_at}</span>
-              <button className="stx-btn sm" onClick={() => openRun(baseline)}>open the baseline</button>
-            </div>}
-            {runs.filter((r) => r.id !== "baseline").map((r) => (
-              <div key={r.id} className="stx-srow">
-                <span className="stx-sname">{r.name}</span>
-                <span className="stx-smeta">{r.kb} KB · {r.saved_at}{r.run ? ` · ran ${prettyPeriod(r.run.period)} · ` : " · "}{runStateWord(r)} · {r.run && r.run.signoff ? `✓ signed off · ${r.run.signoff.by}` : "○ not signed off yet"}</span>
-                <button className="stx-ghostbtn" onClick={() => openRun(r)}>open</button>
-                {confirmRm === r.id
-                  ? <span className="stx-srm">remove? its figures and sign-off go with it{" "}
-                      <button className="stx-btn sm" onClick={async () => { const res = await deleteReport(r); setConfirmRm(null); if (res.ok) setRuns(res.reports); setSaved(res.ok ? { ok: true, t: `«${r.name}» removed from the store.` } : { ok: false, t: res.error }); }}>remove it</button>{" "}
-                      <button className="stx-ghostbtn sm" onClick={() => setConfirmRm(null)}>keep</button></span>
-                  : <button className="stx-ghostbtn sm" onClick={() => setConfirmRm(r.id)} title="remove this record from the store">remove</button>}
-              </div>))}
-            <div className="stx-srow save">
-              <input className="stx-input" aria-label="name for this report" value={saveName} placeholder="name this view (optional)"
-                onChange={(e) => { setSaveName(e.target.value); setSaved(null); }} />
-              <button className={"stx-btn sm" + (saving ? " busy" : "")} onClick={saveView} disabled={saving || !!(saved && saved.ok)}>{saving ? "saving…" : "save this view as a report"}</button>
-            </div>
-            {saved && <p className={"stx-verdict " + (saved.ok ? "ok" : "err")}>{saved.t}</p>}
-          </div>
-        </details>
-{verdict._run && <p className="stx-verdict err">{verdict._run.t}</p>}
-      </div>
     </div>
   );
 }
@@ -476,8 +405,10 @@ function assumptionCsv(i) {
 
 const SIGNOFF_KEY = "om.story.signoff";
 // ── frame 7 · Sign off — one approval per section ─────────────────────────────────
-// The study divides approval into four: Inputs, Assumptions, Run, Calculation (owner
-// 2026-12-27), and the study's own card publishes that split (askGuide.signoffSections).
+// The study divides approval into four: Inputs, Assumptions, Calculation, Output (owner
+// 2026-12-28, superseding the earlier Run approval — what ran is proved by the record’s own
+// checks, not a signature), and the study's own card publishes that split
+// (askGuide.signoffSections).
 // Each approval travels on the record itself (D-877 unchanged): open ANY saved record from
 // any browser, sign a section, change it, or withdraw it — edits save themselves after a
 // beat, withdrawal is instant, and with the last approval gone the record honestly reads
@@ -486,8 +417,8 @@ const SIGNOFF_KEY = "om.story.signoff";
 const DEFAULT_SECS = [
   { key: "inputs", name: "Inputs", asks: "the files that went in — hashed and counted — are the right inputs for this study" },
   { key: "assumptions", name: "Assumptions", asks: "the curves and definitions the figures were priced with are the ones this study should stand on" },
-  { key: "run", name: "Run", asks: "what ran, which checks passed, and that the figures being read came from it" },
   { key: "calculation", name: "Calculation", asks: "the calculation itself — each definition approved as the study's own implementation" },
+  { key: "output", name: "Output", asks: "everything this output carries — each block traces to the frame that drew it — is the report a reader should receive" },
 ];
 function signoffSections(bundle) {
   const g = ((bundle || {}).control || {}).askGuide || {};
@@ -584,6 +515,9 @@ function SignoffSections({ secs, sections, setSections, recId, stampable, whyNot
         onSign={(k, v) => stamp({ ...sections, [k]: v }, k)}
         onEdit={(k, v) => stamp({ ...sections, [k]: { ...sections[k], ...v } }, k)}
         onRemove={(k) => { const n = { ...sections }; delete n[k]; stamp(n, k); }} />))}
+    {Object.keys(sections).filter((k) => !secs.some((s) => s.key === k)).map((k) => (
+      <p key={k} className="stx-help">the retired <b>{k}</b> approval on this record — {sections[k].by || "unnamed"}
+        {sections[k].at ? ` · ${whenRead(sections[k].at)}` : ""} · kept on the record as history; the study retired that section on 2026-12-28.</p>))}
     {flash === "all" && <p className="stx-verdict load">the last approval was withdrawn — this record now reads unsigned, and publish is gated again.</p>}
     {err && <p className="stx-verdict err">the store refused: {err}</p>}
   </>);
@@ -591,10 +525,34 @@ function SignoffSections({ secs, sections, setSections, recId, stampable, whyNot
 // each sign-off section can be tracked to the calculation behind it: the Engine node where
 // that section's story is actually computed (owner 2026-12-27: "expand and click it to track
 // to the static calculation") — inputs land on the windowing calculation that reads them,
-// assumptions on the Layer-B curves, run on the verification card, calculation on the A/E ratio
-const SIGN_JUMPS = { inputs: "fp-claims_window", assumptions: "assumptions", run: "verification", calculation: "a_e_ratio" };
-function FrameSignoff({ d, bundle, runView, liveBundle, setHash }) {
-  if (runView) return <RecordedSignoff bundle={bundle} liveBundle={liveBundle} runView={runView} setHash={setHash} />;
+// assumptions on the Layer-B curves, calculation on the A/E ratio. The Output section earns
+// no single Engine jump: its evidence is its block list, and every block jumps for itself.
+const SIGN_JUMPS = { inputs: "fp-claims_window", assumptions: "assumptions", calculation: "a_e_ratio" };
+// The Output section's evidence (owner 2026-12-28): every block the output carries, each
+// named the way the Output frame names it, each jumping to the frame that made it. Frame
+// targets are looked up by KEY — the study's own card orders the frames, so the numbers move.
+function OutList({ report = [], pivots = [], d = {}, bundle, set, setHash }) {
+  if (!report.length) return <p className="stx-help">this output carries no blocks yet — add graphs from Findings, the Pivot bench, Inference or the AI reading, and they will all be listed here.</p>;
+  const fkey = (k) => { const i = (framesOf(bundle) || []).findIndex((f) => f.key === k); return i >= 0 ? i + 1 : 1; };
+  const figs = ((bundle || {}).control || {}).outputs || [];
+  const nm = (id) => (isPivot(id) ? ((cutFrom(id.slice(2), pivots) || {}).name || "a pivot cut")
+    : isDeckFig(id) ? ((figs.find((o) => o && o.id === id) || {}).name || "an engine figure")
+      : isGraph(id) ? graphName(id)
+        : isFinding(id) ? ((((d || {}).tests) || []).find((x) => FKEY(x.id) === id) || {}).words || "a finding" : "a block");
+  const w = (id) => (isDeckFig(id) ? "the Engine" : isGraph(id) ? (id.indexOf("g:ai") === 0 ? "the AI reading" : "Findings") : isFinding(id) ? "Inference" : isPivot(id) ? "Pivot bench" : "this app");
+  const open = (id) => { if (!set) return;
+    if (isDeckFig(id)) engineJump(id, setHash);
+    else if (isGraph(id)) { if (id.indexOf("g:ai") === 0) set({ f: fkey("recommend"), k: "recommend" }); else set({ f: fkey("findings"), k: "findings", ae: id.split(":")[2] }); }
+    else if (isFinding(id)) set({ f: fkey("inference"), k: "inference" });
+    else if (isPivot(id)) set({ f: fkey("graphs"), k: "graphs" }); };
+  return (<div className="stx-sorows">{report.map((tok) => (
+    <div key={tok} className="stx-row on"><div className="stx-rowmain"><h3>{nm(tok)}</h3>
+      <p className="stx-help">made in {w(tok)} — every figure on it is bytes the engine exported</p></div>
+      <div className="stx-rowact">{set && <button className="stx-ghostbtn" onClick={() => open(tok)}>↗ open where it was made</button>}</div></div>))}
+    <p className="stx-help">these are the blocks this output carries right now. Signing Output says: this is the report a reader should receive.</p></div>);
+}
+function FrameSignoff({ d, bundle, runView, liveBundle, setHash, report = [], pivots = [], set }) {
+  if (runView) return <RecordedSignoff bundle={bundle} liveBundle={liveBundle} runView={runView} setHash={setHash} report={report} pivots={pivots} d={d} set={set} />;
   const c = (bundle && bundle.control) || {};
   const secs = signoffSections(bundle);
   const so = c.signoff || null;
@@ -629,6 +587,14 @@ function FrameSignoff({ d, bundle, runView, liveBundle, setHash }) {
   const stateColor = (s) => (s === "pass" ? "var(--st-up)" : s === "fail" ? "var(--st-down)" : s === "declared" ? "var(--st-accent)" : "var(--st-muted)");
   const stateWord = (s) => (s === "pass" ? "pass" : s === "fail" ? "FAIL" : s === "declared" ? "declared" : "no data");
   const extras = {
+    inputs: (() => { const fs = ((d && d.inputs) || []).filter((i) => i.kind !== "assumption");
+      return fs.length ? (
+        <div className="stx-sorows">{fs.map((i) => (
+          <div key={i.id} className="stx-row"><div className="stx-rowmain"><h3>{i.name}</h3><p>{i.plain}</p></div>
+            <div className="stx-rowact"><span className="stx-linktag">{typeof i.badge === "string" && i.badge ? i.badge : "hashed & counted"}</span></div></div>))}
+          <p className="stx-help">the Inputs tab carries each file&rsquo;s hashes, counts and checks — reading that full list is what this approval vouches for.</p></div>)
+        : <p className="stx-help">this build publishes no input catalog.</p>; })(),
+    output: <OutList report={report} pivots={pivots} d={d} bundle={bundle} set={set} setHash={setHash} />,
     assumptions: asum.length ? (
       <div className="stx-sorows">{asum.map((i) => (
         <div key={i.id} className="stx-row"><div className="stx-rowmain"><h3>{i.name}</h3><p>{i.plain}</p></div>
@@ -638,7 +604,7 @@ function FrameSignoff({ d, bundle, runView, liveBundle, setHash }) {
       <div className="stx-so-stats">
         <div className="stx-so-stat"><span className="stx-so-k">engine verified vs the source workbook</span><b className="stx-so-v" style={{ color: ver.checks_passed === ver.checks_total ? "var(--st-up)" : "var(--st-down)" }}>{ver.checks_passed}/{ver.checks_total}</b><span className="stx-so-d">a property of THIS build’s baseline — python proved the shipped figures against the workbook</span></div>
         {liveRun && typeof liveRun.checksPassed === "number" && (
-          <div className="stx-so-stat"><span className="stx-so-k">your last run</span><b className="stx-so-v" style={{ color: liveRun.checksPassed >= liveRun.checksTotal ? "var(--st-up)" : "var(--st-down)" }}>{liveRun.checksPassed}/{liveRun.checksTotal}</b><span className="stx-so-d">the checks THIS tab’s own run passed — the Run approval is gated by these</span></div>)}
+          <div className="stx-so-stat"><span className="stx-so-k">your last run</span><b className="stx-so-v" style={{ color: liveRun.checksPassed >= liveRun.checksTotal ? "var(--st-up)" : "var(--st-down)" }}>{liveRun.checksPassed}/{liveRun.checksTotal}</b><span className="stx-so-d">the checks THIS tab’s own run passed — publishing is gated by these</span></div>)}
         <div className="stx-so-stat"><span className="stx-so-k">definition invariants</span><b className="stx-so-v" style={{ color: inv.failed ? "var(--st-down)" : "var(--st-up)" }}>{inv.passed} pass · {inv.declared} declared{inv.failed ? ` · ${inv.failed} FAIL` : ""}</b><span className="stx-so-d">relationships a wrong number must break</span></div>
         <div className="stx-so-stat"><span className="stx-so-k">same definition, physically</span><b className="stx-so-v" style={{ color: conf.state === "pass" ? "var(--st-up)" : conf.state ? "var(--st-down)" : "var(--st-muted)" }}>{conf.state === "pass" ? "enforced" : conf.state ? "BROKEN" : "no data"}</b><span className="stx-so-d">every use is the definition’s own implementation</span></div>
         {(conf.issues || []).map((x, i) => <p key={i} className="stx-verdict err">{x}</p>)}
@@ -674,8 +640,8 @@ function FrameSignoff({ d, bundle, runView, liveBundle, setHash }) {
   // store refuse an unstamped or failed run — a refusal that exists where nobody can click past it.
   const checksGreen = ver.checks_total > 0 && ver.checks_passed === ver.checks_total && !(inv.failed);
   const runGreen = !liveRun || typeof liveRun.checksPassed !== "number" || liveRun.checksPassed >= (liveRun.checksTotal || 0);
-  const runSigned = !!(sections.run && sections.run.by);
-  const publishReason = (!allApproved || !runSigned) ? "approve every definition and sign the Run section first"
+  const secsSigned = secs.every((s) => sections[s.key] && sections[s.key].by);
+  const publishReason = (!allApproved || !secsSigned) ? "sign off all four sections — Inputs, Assumptions, Calculation, Output — and approve every definition first"
     : !checksGreen ? "this study’s checks are not all green"
     : !runGreen ? "your last run failed checks — fix the study and run again before publishing" : null;
   const [pubMsg, setPubMsg] = useState(null);
@@ -689,6 +655,10 @@ function FrameSignoff({ d, bundle, runView, liveBundle, setHash }) {
       <h2 className="stx-h">{title}</h2>
       <p className="stx-help">Four approvals — one for each section of this study. Every approval travels on the record itself: any browser that opens the record reads the same ✓, and from any open record a person may change or withdraw one. Edits save themselves; nothing here lives in this browser’s memory. Each section rests closed — expand it to read its evidence, track it to the calculation in the Engine, and sign it.</p>
       <SignoffSections secs={secs} sections={sections} setSections={setSections} recId={rec ? recId : null} stampable={stampable} whyNot={whyNot} extras={extras} jumps={SIGN_JUMPS} setHash={setHash} />
+      <div className="stx-card">
+        <div className="stx-cardhead"><h3>what the study proved about itself</h3><span className="stx-chip quiet">engine-side evidence — nobody signs a proof</span></div>
+        {extras.run}
+      </div>
       <div className="stx-card stx-so-final">
         <div className="stx-so-signrow">
           <button className="stx-btn" disabled={!!publishReason} onClick={publish}>publish ▸ the published report opens on this run</button>
@@ -1123,8 +1093,9 @@ export const runStateWord = (r) => {
 // person signed it off, opened from the front door, the empty frames, or anywhere else that offers
 // "open a saved run". The list is read fresh from the shared store each time it opens. Since
 // 2026-12-17 it shows EVERY record — shipped baseline included, complete or incomplete — and each
-// removable record carries a two-step remove; the store's refusals (published run, baseline) are
-// shown in the store's own words.
+// record carries a two-step remove (owner 2026-12-28: EVERY record removes, the shipped baseline
+// included — superseding the old store refusals; removing the published run unpublishes the store,
+// and the app then honestly reads "nothing has been published yet").
 export function RunPicker({ bundle, heading, onOpen, onClose }) {
   const [runs, setRuns] = useState(null);
   const [confirmId, setConfirmId] = useState(null);
@@ -1162,13 +1133,13 @@ export function RunPicker({ bundle, heading, onOpen, onClose }) {
               <p className={"om-pick-so" + (so ? " ok" : "")}>{so ? `✓ signed off · ${so.by} · ${whenRead(so.at)}` : "○ not signed off yet"}</p>
               <p className="stx-help">saved {r.saved_at} · {r.kb} KB</p>
               {confirmId === r.id && (
-                <p className="stx-help om-pick-confirm">remove «{r.name}»? its figures, its inputs and its sign-off go with it — the store will refuse if it is the published run.
+                <p className="stx-help om-pick-confirm">remove «{r.name}»? its figures, its inputs and its sign-off go with it — if it is the published run, the store goes unpublished with it.
                   {" "}<button className="stx-btn sm" onClick={() => remove(r)} disabled={busy === r.id}>{busy === r.id ? "removing…" : "remove it"}</button>{" "}
                   <button className="stx-ghostbtn" onClick={() => setConfirmId(null)}>keep</button>
                 </p>)}
             </div>
             <span className="om-pick-acts">
-              {r.id !== "baseline" && confirmId !== r.id && <button className="stx-ghostbtn sm" onClick={() => setConfirmId(r.id)} title="remove this record from the store">remove</button>}
+              {confirmId !== r.id && <button className="stx-ghostbtn sm" onClick={() => setConfirmId(r.id)} title="remove this record from the store">remove</button>}
               <button className="stx-btn sm" onClick={() => onOpen(r)}>open →</button>
             </span></div>
           );
@@ -1429,7 +1400,7 @@ function RecordedRun({ bundle, runView }) {
           <span className={"stx-chip " + (shown.total && shown.passed < shown.total ? "bad" : "ok")}>{shown.total ? `${shown.passed}/${shown.total} engine checks` : "recorded run"}</span>
         </div>
         <p className="stx-help">This is the recorded run <b>{rv.name || "saved run"}</b>{vs.at ? <> · ran {whenRead(vs.at)}</> : null} — exactly what the engine reported when it ran, frozen inside the record. Nothing here is re-run or recomputed by the browser.{disagree ? <> When it ran, the engine reported <b>{vs.passed}/{vs.total}</b> core checks; this record’s export carries the full <b>{own.total}</b>-check verification suite, shown below.</> : null}{rv.savedAt ? <> · saved {rv.savedAt}</> : null}</p>
-        {h && <p className="stx-verdict">Actual <b>{Number(h.actual).toLocaleString()}</b> deaths against <b>{Number(h.expected).toLocaleString()}</b> expected — excess <b>{Number(h.excess).toLocaleString()}</b>{typeof h.pct === "number" ? <> ({h.pct > 0 ? "+" : ""}{h.pct}%)</> : null}{metrics ? <> · {(metrics.items || []).map((i) => `${i.label} ${i.value}${i.delta ? ` — ${i.delta}` : ""}`).join(" · ")}</> : null}.</p>}
+        {h && typeof h.claims === "number" && typeof h.expected === "number" && <p className="stx-verdict"><b>{Number(h.claims).toLocaleString()}</b> claims against <b>{Number(h.expected).toLocaleString()}</b> expected — A/E <b>{h.ae}</b> over <b>{h.window}</b>{metrics ? <> · {(metrics.items || []).map((i) => `${i.label} ${i.value}${i.delta ? ` — ${i.delta}` : ""}`).join(" · ")}</> : null}.</p>}
         {notes.map((t, i) => <p className="stx-help" key={i}>{t}</p>)}
         {table && (
           <div style={{ overflowX: "auto" }}>
@@ -1454,7 +1425,7 @@ function RecordedRun({ bundle, runView }) {
   );
 }
 
-function RecordedSignoff({ bundle, runView, liveBundle, setHash }) {
+function RecordedSignoff({ bundle, runView, liveBundle, setHash, report = [], pivots = [], d = {}, set }) {
   const rv = runView || {};
   const stamp = rv.stamp || {};
   // section names follow the live card when it has words (same display rule the frame-8
@@ -1474,8 +1445,7 @@ function RecordedSignoff({ bundle, runView, liveBundle, setHash }) {
     : `this run failed ${failed} of ${stamp.total} checks — a run with failed checks cannot be signed off.`;
   const defs = (((bundle || {}).control || {}).signoff || {}).definitions || [];
   const list = so && Array.isArray(so.definitions) && so.definitions.length ? so.definitions : null;
-  const extras = {
-    run: (
+  const runInfo = (
       <div>
         {stamp.period || typeof stamp.passed === "number"
           ? <p className="stx-help">the engine ran on <b>{prettyPeriod(stamp.period)}</b> — <b>{stamp.passed}/{stamp.total} engine checks</b>{typeof stamp.passed === "number" && stamp.total > stamp.passed ? <> · <b>{stamp.total - stamp.passed} failed</b></> : null}{stamp.staged ? ", checking your own files" : ", on the pinned release"}{typeof stamp.files === "number" ? ` · ${stamp.files} file${stamp.files === 1 ? "" : "s"}` : ""}.</p>
@@ -1485,7 +1455,22 @@ function RecordedSignoff({ bundle, runView, liveBundle, setHash }) {
           ? <p className="stx-note">figures that assumption moved against the pinned release: {used.moved.map((m) => `${m.k} ${fmtFig(m.pinned)} → ${fmtFig(m.staged)}`).join("; ")}.</p>
           : null}
         {!used && <p className="stx-verdict load">this record predates input-trails — it certifies its check tally, not its exact files or curve.</p>}
-      </div>),
+      </div>);
+  const extras = {
+    inputs: (() => { const fs = (((d || {}).inputs) || []).filter((i) => i.kind !== "assumption");
+      return fs.length ? (
+        <div className="stx-sorows">{fs.map((i) => (
+          <div key={i.id} className="stx-row"><div className="stx-rowmain"><h3>{i.name}</h3><p>{i.plain}</p></div>
+            <div className="stx-rowact"><span className="stx-linktag">{typeof i.badge === "string" && i.badge ? i.badge : "hashed & counted"}</span></div></div>))}
+          <p className="stx-help">the Inputs tab shows this record&rsquo;s hashes, counts and checks — reading that full list is what this approval vouches for.</p></div>)
+        : <p className="stx-help">this record carries no input catalog.</p>; })(),
+    assumptions: (() => { const fs = (((d || {}).inputs) || []).filter((i) => i.kind === "assumption");
+      return fs.length ? (
+        <div className="stx-sorows">{fs.map((i) => (
+          <div key={i.id} className="stx-row"><div className="stx-rowmain"><h3>{i.name}</h3><p>{i.plain}</p></div>
+            <div className="stx-rowact"><span className="stx-linktag">declared · reviewed in Assumptions</span></div></div>))}</div>)
+        : <p className="stx-help">no replaceable assumptions are declared for this study.</p>; })(),
+    output: <OutList report={report} pivots={pivots} d={d} bundle={bundle} set={set} setHash={setHash} />,
     calculation: list ? (
       <details className="stx-savedlist">
         <summary>what was approved at stamping time — {list.length} definition{list.length === 1 ? "" : "s"}</summary>
@@ -1512,6 +1497,10 @@ function RecordedSignoff({ bundle, runView, liveBundle, setHash }) {
       <h2 className="stx-h">{frameTitle(bundle, "signoff", "Sign off")}</h2>
       <p className="stx-help">This record’s own approvals, read from the record itself — never from this browser’s memory. Any of the four may be signed, changed or withdrawn from here; the change is written back onto the record, beside the checks it vouches for.</p>
       <SignoffSections secs={secs} sections={sections} setSections={setSections} recId={rv.id} stampable={stampable} whyNot={whyNot} extras={extras} jumps={SIGN_JUMPS} setHash={setHash} />
+      <div className="stx-card">
+        <div className="stx-cardhead"><h3>what this record ran</h3><span className="stx-chip quiet">read from its own stamp — nobody signs a proof</span></div>
+        {runInfo}
+      </div>
       <p className="stx-help stx-footnote">A sign-off counts only when it travels on the run record — what this frame shows and stamps is that record’s own stamp, so every browser reading it sees the same approval.</p>
     </div>);
 }
@@ -1637,13 +1626,17 @@ function FrameInference({ d, set, q, report, setReport }) {
         <div className="stx-inferrow">
           <button className="stx-sidebtn left" onClick={() => go(-1)} disabled={idx <= 0} aria-label="previous finding">‹</button>
           <div className="stx-card stx-onefind">
+            {/* ONE voice per claim (owner 2026-12-28, C-004, in the sibling study’s format):
+                the claim says itself ONCE — subject, figure, verdict, period — and every
+                number rides the chips. The old card printed the same claim twice, once in
+                plain words and once in statistics words; that second voice is gone. */}
             <div className="stx-cardhead">
               <h3>{open.title || open.words}</h3>
-              <span className={"stx-chip " + (open.p < alpha ? "ok" : "")}>{open.stat} · {fmtP(open.p)} · {word(open)}</span>
+              <span className={"stx-chip " + (open.p < alpha ? "ok" : "")}>{word(open)}</span>
             </div>
             {evidence(open)}
-            {open.title && <p className="stx-meas">{open.words}</p>}
-            <p className="stx-insight"><b>what it rests on</b> — {open.insight || open.assume || open.famTitle}</p>
+            <p className="stx-meas">{[open.stat, fmtP(open.p), open.lv, open.cut && open.cut !== "Overall" ? open.cut : null].filter(Boolean).join(" · ")}</p>
+            {(open.insight || open.assume) && <p className="stx-insight"><b>how to read it</b> — {open.insight || open.assume || open.famTitle}</p>}
             {ciLine(open)}
             {provenance(open.job, !!q.dev, runAt)}
             <div className="stx-pager">
@@ -1668,10 +1661,10 @@ function FrameInference({ d, set, q, report, setReport }) {
         <div className="stx-zoom" role="dialog" aria-modal="true" aria-label={zoomT.words} onClick={() => setZoom(null)}>
           <div className="stx-zoomcard" onClick={(e) => e.stopPropagation()}>
             <div className="stx-cardhead"><h3>{zoomT.title || zoomT.words}</h3>
-              <span className={"stx-chip " + (zoomT.p < alpha ? "ok" : "")}>{zoomT.stat} · {fmtP(zoomT.p)}</span></div>
+              <span className={"stx-chip " + (zoomT.p < alpha ? "ok" : "")}>{word(zoomT)}</span></div>
             {evidence(zoomT, true)}
-            {zoomT.title && <p className="stx-meas">{zoomT.words}</p>}
-            <p className="stx-insight"><b>what it rests on</b> — {zoomT.insight || zoomT.assume || zoomT.famTitle}</p>
+            <p className="stx-meas">{[zoomT.stat, fmtP(zoomT.p), zoomT.lv, zoomT.cut && zoomT.cut !== "Overall" ? zoomT.cut : null].filter(Boolean).join(" · ")}</p>
+            {(zoomT.insight || zoomT.assume) && <p className="stx-insight"><b>how to read it</b> — {zoomT.insight || zoomT.assume || zoomT.famTitle}</p>}
             {ciLine(zoomT)}
             <div className="stx-actions">
               <button className={"stx-btn sm" + (inn(zoomT) ? " ghost" : "")} onClick={() => toggle(zoomT)}>{inn(zoomT) ? "in the report ✓" : "add to report"}</button>
@@ -1920,26 +1913,19 @@ function FrameAI({ bundle, blocks, d, report = [], setReport }) {
   const cT = cur ? testFor(cur) : null;
   return (<>
     <h2 className="stx-h">{frameTitle(bundle, "recommend")}</h2>
+    {/* C-005 (owner 2026-12-28): the insight leads. Run and configuration rest hidden behind
+        one click — the popup holds the generate button, the sampling count and every endpoint
+        setting; the page shows only what the samplings have agreed on. */}
+    <div className="stx-actions stx-aibar">
+      <span className={mode === "off" ? "stx-chip quiet" : "stx-chip ok"}>{mode === "demo" ? "demo — recorded reading" : mode === "live" ? "endpoint ready" : "model switched off"}</span>
+      <span className="stx-help">{M} sampling{M === 1 ? "" : "s"} recorded · {claims.length} claim{claims.length === 1 ? "" : "s"} behind them{state.meta && state.meta.at ? <> · last {new Date(state.meta.at).toLocaleString()}</> : null}</span>
+      <button className="stx-ghostbtn" onClick={() => setCfgOpen(true)}>▶ run the reading · ⚙ settings</button>
+    </div>
+    {mode === "off" && <div className="stx-verdict err">🔌 the model is switched off (switch it on under ▶ run the reading · ⚙ settings). The Statistical screen still gives you every number behind these recommendations.</div>}
+    {mode === "demo" && <p className="stx-help"><i>Demo mode replays the reading this build recorded — no request is sent, the sampling lands on the ledger marked replayed. Switch demo off under ▶ run the reading · ⚙ settings to call a live model.</i></p>}
+    {stale && <p className="stx-verdict err">the study&rsquo;s facts moved since the last generation — what is below is the old reading; press again to match this build.</p>}
+    {err && <p className="stx-verdict err">{err}</p>}
     {blocks && blocks.length && !oks.length ? <div className="stx-frameblocks"><Screen data={{ blocks }} /></div> : null}
-    {kit && (<div className="stx-card">
-      <div className="stx-cardhead"><h3>the reading</h3>
-        <span className={mode === "off" ? "stx-chip quiet" : "stx-chip ok"}>{mode === "demo" ? "demo — recorded reading" : mode === "live" ? "endpoint ready" : "model switched off"}</span></div>
-      <p className="stx-help">{kit.analyst}: up to {kit.maxItems} entries read from the screen&rsquo;s findings — every figure it may quote was printed by the engine ({kit.nFacts} fact lines, {kit.nFindings} findings). The key and the endpoint live in this browser and are never stored by the study.</p>
-      <div className="stx-actions">
-        <button className="stx-btn" disabled={mode === "off" || !!busy} onClick={run}>
-          {busy ? `generating… ${busy.i}/${busy.n}` : mode === "demo" ? "▷ replay the recorded reading" : "generate the reading"}</button>
-        {mode === "live" && (<label className="stx-help">samplings
-          <select value={n} onChange={(e) => setN(parseInt(e.target.value, 10))} style={{ marginLeft: "6px" }}>
-            {[1, 2, 3, 5].map((x) => <option key={x} value={x}>{x}</option>)}</select></label>)}
-        <button className="stx-ghostbtn" onClick={() => setCfgOpen(true)}>⚙ model endpoint</button>
-        <span className="stx-help">{M} sampling{M === 1 ? "" : "s"} recorded · {claims.length} claim{claims.length === 1 ? "" : "s"} behind them{state.meta && state.meta.at ? <> · last {new Date(state.meta.at).toLocaleString()}</> : null}</span>
-      </div>
-      {mode === "off" && <div className="stx-verdict err">🔌 the model is switched off (switch it on under ⚙ model endpoint). The Statistical screen still gives you every number behind these recommendations.</div>}
-      {mode === "demo" && <p className="stx-help"><i>Demo mode replays the reading this build recorded — no request is sent, the sampling lands on the ledger marked replayed. Switch demo off under ⚙ model endpoint to call a live model.</i></p>}
-      {cfg.demo && !demoReady && mode === "off" && <p className="stx-verdict err">this build ships no recorded reading to replay — name an endpoint and switch demo on.</p>}
-      {stale && <p className="stx-verdict err">the study&rsquo;s facts moved since the last generation — what is below is the old reading; press again to match this build.</p>}
-      {err && <p className="stx-verdict err">{err}</p>}
-    </div>)}
     {!!M && (<div className="stx-card">
       <div className="stx-cardhead"><h3>what the samplings agree on</h3>
         <span className="stx-chip quiet">{M} of {runs.length} samplings answered</span></div>
@@ -1958,7 +1944,6 @@ function FrameAI({ bundle, blocks, d, report = [], setReport }) {
                 <i className="bar"><i style={{ width: cur.share + "%" }} /></i>
                 <b>{cur.n} / {M} · {cur.share}%</b></span></div>
             <p><span className="stx-chip">Insight · priority {cur.priority} · {cur.confidence} confidence</span>{cur.demo ? <> <span className="stx-chip quiet">replayed — no request was sent</span></> : null}</p>
-            {cT && cT.title ? <p className="stx-meas">{cur.headline}</p> : null}
             {cur.subject && <p className="stx-insight"><b>about</b> — {cur.subject}</p>}
             {cur.rationale && <p className="stx-help">{cur.rationale}</p>}
             {(cur.actions || []).length ? <ul className="stx-help">{(cur.actions || []).map((a, i) => <li key={i}>{a}</li>)}</ul> : null}
@@ -2014,8 +1999,17 @@ function FrameAI({ bundle, blocks, d, report = [], setReport }) {
           <pre className="stx-help" style={{ whiteSpace: "pre-wrap" }}>{r.rawText || ""}</pre>
         </details>))}</div>
     </details>)}
-    {cfgOpen && <FloatPanel storeKey="ai" title="Model endpoint (OpenAI-compatible)" initialWidth={760} initialHeightFrac={0.8} className="stx-aicfgpanel" onClose={() => setCfgOpen(false)}>
+    {cfgOpen && <FloatPanel storeKey="ai" title="Run the reading · model endpoint (OpenAI-compatible)" initialWidth={760} initialHeightFrac={0.8} className="stx-aicfgpanel" onClose={() => setCfgOpen(false)}>
       <div className="stx-aicfg">
+        {kit && (<div className="stx-actions">
+          <button className="stx-btn" disabled={mode === "off" || !!busy} onClick={run}>
+            {busy ? `generating… ${busy.i}/${busy.n}` : mode === "demo" ? "▷ replay the recorded reading" : "generate the reading"}</button>
+          {mode === "live" && (<label className="stx-help">samplings
+            <select value={n} onChange={(e) => setN(parseInt(e.target.value, 10))} style={{ marginLeft: "6px" }}>
+              {[1, 2, 3, 5].map((x) => <option key={x} value={x}>{x}</option>)}</select></label>)}
+        </div>)}
+        {kit && <p className="stx-help">{kit.analyst}: up to {kit.maxItems} entries read from the screen&rsquo;s findings — every figure it may quote was printed by the engine ({kit.nFacts} fact lines, {kit.nFindings} findings). The key and the endpoint live in this browser and are never stored by the study.</p>}
+        {cfg.demo && !demoReady && mode === "off" && <p className="stx-verdict err">this build ships no recorded reading to replay — name an endpoint and switch demo on.</p>}
         <div className="stx-aicfg2">
           <label>base url
             <input className="stx-input" placeholder="http://192.168.1.59:8080/v1" value={cfg.url} onChange={(e) => saveCfg({ ...cfg, url: e.target.value })} /></label>
@@ -2083,16 +2077,26 @@ function FramePivot({ bundle, set, setHash, report, setReport, pivots, setPivots
   };
   const inReport = report.filter(isPivot).map((k) => ({ tok: k.slice(2), e: cutFrom(k.slice(2), pivots) })).filter((x) => x.e);
   const chosen = inReport.map((x) => x.e);
-  // clicking a cut that is already in the report takes it out — otherwise three eager
-  // clicks leave three identical blocks on the output, which reads as three findings.
-  const dupeTok = inReport.filter((x) => JSON.stringify(x.e.spec) === JSON.stringify(spec)).map((x) => x.tok);
-  const add = () => {
+  // A cut joins the report as TWO independently addable blocks (owner 2026-12-28): its TABLE
+  // (the same spec pinned to the table view) and its GRAPH (the spec with the chart shape the
+  // bench is showing — bars, lines, heat…). Each is one encoded spec, so each toggles in and
+  // out on its own, an older report's single block still renders, and Output re-mounts every
+  // block as the same live bench — never a picture of one.
+  const viewTok = (kind) => {
+    if (!spec) return { s: null, dupe: [], tok: "" };
+    const s = kind === "table" ? { ...spec, chart: "table" } : spec;
+    const dupe = inReport.filter((x) => JSON.stringify(x.e.spec) === JSON.stringify(s)).map((x) => x.tok);
+    return { s, dupe, tok: cutId({ n: name.trim() || cutName(s), s }) };
+  };
+  const canGraph = !!(spec && spec.chart && spec.chart !== "table");
+  const toggleView = (kind) => {
     if (!spec) return;
-    if (dupeTok.length) { setReport(report.filter((x) => !dupeTok.includes(x.slice(2)))); return; }
-    const id = cutId({ n: name.trim() || cutName(spec), s: spec });
-    if (id) setReport(report.concat(PKEY(id)));
+    const { s, dupe, tok } = viewTok(kind);
+    if (dupe.length) { setReport(report.filter((x) => !dupe.includes(x.slice(2)))); return; }
+    if (tok) setReport(report.concat(PKEY(tok)));
     setName("");
   };
+  const tT = viewTok("table"); const gT = viewTok("graph");
   const drop = (tok) => {
     const r = report.filter((x) => x !== PKEY(tok)); setReport(r);
     const keep = r.filter(isPivot).map((k) => k.slice(2));
@@ -2112,8 +2116,12 @@ function FramePivot({ bundle, set, setHash, report, setReport, pivots, setPivots
         <div className="stx-cardhead"><h3>this cut</h3><span className="stx-chip quiet">{cutName(spec)}</span></div>
         <div className="stx-cutrow">
           <input className="stx-cutname" placeholder={cutName(spec)} value={name} onChange={(e) => setName(e.target.value)} aria-label="name this cut" />
-          <button className={"stx-btn sm" + (dupeTok.length ? " ghost" : "")}
-            disabled={!spec} onClick={add}>{dupeTok.length ? "in the report ✓ — click to take it out" : "add this cut to the report"}</button>
+          <button className={"stx-btn sm" + (tT.dupe.length ? " ghost" : "")}
+            disabled={!spec} onClick={() => toggleView("table")}>{tT.dupe.length ? "the table is in the report ✓ — click to take it out" : "put the TABLE in the report"}</button>
+          <button className={"stx-btn sm" + (gT.dupe.length ? " ghost" : "")}
+            disabled={!canGraph} onClick={() => toggleView("graph")}
+            title={canGraph ? "the graph shape this bench is showing joins as its own block" : "pick a graph shape (bars, lines, heat…) on the bench first — this cut is showing its table"}
+            >{gT.dupe.length ? "the graph is in the report ✓ — click to take it out" : canGraph ? "put the GRAPH in the report" : "the GRAPH joins after you pick a graph shape"}</button>
           <button className="stx-ghostbtn" disabled={!spec} onClick={copyCut}
                   title="a link that opens this exact cut">{copied ? "link copied ✓" : "⧉ copy link to this cut"}</button>
         </div>
@@ -2350,7 +2358,6 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
         if (!cl) return <div key={id} className="stx-out"><h3>AI claim</h3><p className="stx-fault">this browser holds no recorded reading with that claim — open the AI frame and add it again.</p>{note}</div>;
         const t = claimTestFor(cl);
         return <div key={id} className="stx-out"><h3>{(t && t.title) || cl.headline}</h3>
-          {t && t.title ? <p className="stx-meas">{cl.headline}</p> : null}
           {cl.subject ? <p className="stx-insight"><b>about</b> — {cl.subject}</p> : null}
           {cl.rationale ? <p className="stx-help">{cl.rationale}</p> : null}
           {(cl.citations || []).length ? <p className="stx-help">cites: {cl.citations.join(" · ")}</p> : null}
@@ -2372,10 +2379,14 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
       <ol className="stx-findlist">{keep.slice(0, 12).map((t) => <li key={t.id}><b>{t.stat}</b> {t.words} <small>{fmtP(t.p)}</small></li>)}</ol>{note}</div>;
     return null;
   };
-  const fromFrame = (id) => (isFinding(id) ? 5 : isPivot(id) ? 6 : 4);
-  const where = (id) => (isDeckFig(id) ? "the Engine" : isGraph(id) ? (id.indexOf("g:ai") === 0 ? "the AI reading" : "Findings") : ({ 4: "Findings", 5: "Inference", 6: "Pivot lab" })[fromFrame(id)]);
+  const fkey = (k) => { const i = (framesOf(bundle) || []).findIndex((f) => f.key === k); return i >= 0 ? i + 1 : 1; };
+  // Where a block was made is a frame KEY, never a fixed number — the study’s own card
+  // orders the frames and the numbers move when it changes (owner 2026-12-28: every graph
+  // must jump to where it was produced, from Output and from Sign-off alike).
+  const fromFrame = (id) => (isFinding(id) ? fkey("inference") : isPivot(id) ? fkey("graphs") : fkey("findings"));
+  const where = (id) => (isDeckFig(id) ? "the Engine" : isGraph(id) ? (id.indexOf("g:ai") === 0 ? "the AI reading" : "Findings") : isFinding(id) ? "Inference" : isPivot(id) ? "Pivot bench" : "Findings");
   const openWhere = (id) => (isDeckFig(id) ? engineJump(id, setHash)
-    : isGraph(id) ? (id.indexOf("g:ai") === 0 ? set({ f: FRAMES.findIndex((f) => f.key === "recommend") + 1, k: "recommend" }) : set({ f: 4, ae: id.split(":")[1] }))
+    : isGraph(id) ? (id.indexOf("g:ai") === 0 ? set({ f: fkey("recommend"), k: "recommend" }) : set({ f: fkey("findings"), k: "findings", ae: id.split(":")[2] }))
     : set({ f: fromFrame(id) }));
   // The name a block carries, read from the same bytes block() renders — the full-screen title
   // cannot invent one (D-031). A deck figure is named by its output card, falling back to what the
@@ -2575,7 +2586,7 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
     recommend: () => (<FrameAI bundle={bundle} blocks={viewOf.blocks} d={d} report={report} setReport={setReport} />),
     graphs: () => (<FramePivot d={d} bundle={bundle} setHash={setHash} report={report} setReport={setReport} set={set} pivots={pivots} setPivots={setPivots} />),
     output: () => (<FrameOutput d={d} report={report} notes={notes} setNote={setNote} set={set} setReport={setReport} alpha={alpha} dev={dev} pivots={pivots} bundle={bundle} setHash={setHash} runView={runView} defReport={defReport} />),
-    signoff: () => (<FrameSignoff d={d} bundle={bundle} runView={runView} liveBundle={liveBundle} setHash={setHash} />),
+    signoff: () => (<FrameSignoff d={d} bundle={bundle} runView={runView} liveBundle={liveBundle} setHash={setHash} report={report} pivots={pivots} set={set} />),
     calc: () => (<FrameCalc fwKey="calc" bundle={bundle} liveBundle={liveBundle} setHash={setHash} />),
     // this study's card keys the registry frame "engine" (mortality-era pages used "calc");
     // same view, now bound to the key the study actually uses — the D-796 rule (owner 2026-12-19)
@@ -2641,8 +2652,10 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
           <button className={"stx-toolbtn" + (q.terms === "1" ? " on" : "")} onClick={() => set({ terms: q.terms === "1" ? "0" : "1" })} title="the words this study uses">terms</button>
           <button className="stx-toolbtn" onClick={() => window.dispatchEvent(new CustomEvent("om:ask"))} title="ask about a figure">AI Assistant</button>
           <button className="stx-toolbtn" onClick={() => { if (setRunView) setRunView(null); location.hash = "/control"; }} title="the live engine — no run changes it">⚙ Engine</button>
-          {/* #2 a quick way back to Front (owner 2026-12-17): it also ends record-view, so Front is always the live build */}
-          <button className="stx-toolbtn" onClick={() => { if (setRunView) setRunView(null); location.hash = "/"; }} title="back to the Front doors">🚪 Front</button>
+          {/* #2 a quick way back to the front page (owner 2026-12-17; renamed and enlarged
+              2026-12-28: "Front" was small and cryptic — the universal name for this control
+              is Home, and it now reads at a size a person finds without hunting) */}
+          <button className="stx-toolbtn stx-home" onClick={() => { if (setRunView) setRunView(null); location.hash = "/"; }} title="back to the front page — start a new process or open a saved report">🏠 Home</button>
           {/* the glossary opens centred, and goes where the reader drags it, resizes from its
               corner and scrolls its own body — the bottom sheet could do none of that
               (owner screenshot 2026-12-27) */}

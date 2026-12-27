@@ -205,7 +205,7 @@ def exposure() -> pl.DataFrame:
 @functools.cache
 def grid() -> pl.DataFrame:
     """exposure grid: person-years and expected by benefit x age x gender x year."""
-    return (exposure().group_by(["benefit", "age", "gender", "year"])
+    return (exposure().group_by(["benefit", "age", "gender", "year"], maintain_order=True)
             .agg(pl.col("py").sum(), pl.col("expected").sum())
             .sort(["benefit", "gender", "age", "year"]))
 
@@ -214,7 +214,7 @@ def grid() -> pl.DataFrame:
 def q_all() -> pl.DataFrame:
     """book-weighted realised Q per benefit: SUM(expected) / SUM(PY) — the realised
     assumption rate the whole book is priced at (a read-out, never an upward average)."""
-    return (exposure().group_by("benefit")
+    return (exposure().group_by("benefit", maintain_order=True)
             .agg((pl.col("expected").sum() / pl.col("py").sum()).alias("q_all")))
 
 
@@ -225,14 +225,14 @@ def py_factor() -> pl.DataFrame:
     gb = s.with_columns(band_expr("age").alias("band"))
     agg = [pl.col("py").sum(), pl.col("expected").sum()]
     py_frames = [
-        gb.group_by(["benefit", "gender", "year"]).agg(agg)
+        gb.group_by(["benefit", "gender", "year"], maintain_order=True).agg(agg)
           .rename({"gender": "level"}).with_columns(pl.lit("Gender").alias("cut")),
-        gb.group_by(["benefit", "band", "year"]).agg(agg)
+        gb.group_by(["benefit", "band", "year"], maintain_order=True).agg(agg)
           .rename({"band": "level"}).with_columns(pl.lit("AgeBand").alias("cut")),
-        gb.group_by(["benefit", "gender", "band", "year"]).agg(agg)
+        gb.group_by(["benefit", "gender", "band", "year"], maintain_order=True).agg(agg)
           .with_columns((pl.col("gender") + pl.lit("|") + pl.col("band")).alias("level"))
           .with_columns(pl.lit("GenderBand").alias("cut")),
-        gb.group_by(["benefit", "year"]).agg(agg)
+        gb.group_by(["benefit", "year"], maintain_order=True).agg(agg)
           .with_columns(pl.col("year").cast(pl.Utf8).alias("level"))
           .with_columns(pl.lit("CalendarYear").alias("cut")),
     ]
@@ -240,7 +240,7 @@ def py_factor() -> pl.DataFrame:
         src = s if col != "OccClass" else s  # occ was renamed; FACTOR_DIMS values stay source names
         col_use = "occ" if col == "occupation_class" else col
         py_frames.append(
-            src.group_by(["benefit", col_use, "year"]).agg(agg)
+            src.group_by(["benefit", col_use, "year"], maintain_order=True).agg(agg)
               .rename({col_use: "level"}).with_columns(pl.lit(cut).alias("cut"))
         )
     cols6 = ["benefit", "cut", "level", "year", "py", "expected"]
@@ -254,7 +254,10 @@ def claims_window() -> pl.DataFrame:
     force that year — the dashboard's cell match; anything else is unmatched, reported."""
     cl = claims().with_columns(pl.col("onset").dt.year().alias("year"))
     cells = exposure().select("policy_id", "benefit", "year").unique()
-    return cl.join(cells, on=["policy_id", "benefit", "year"], how="inner")
+    # polars returns join rows in whatever order the parallel build produced — the full
+    # column sort makes the frame a function of the bytes, not of thread timing
+    # (2026-12-28: claims previews shuffled rows between two exports of identical inputs).
+    return cl.join(cells, on=["policy_id", "benefit", "year"], how="inner").sort(cl.columns)
 
 
 @functools.cache
@@ -282,19 +285,19 @@ def claims_factor() -> pl.DataFrame:
           .join(cell_age, on=["policy_id", "benefit", "year"], how="left")
           .with_columns(band_expr("age").alias("band")))
     act_frames = [
-        cl.group_by(["benefit", "year", "gender"]).agg(pl.len().alias("actual"))
+        cl.group_by(["benefit", "year", "gender"], maintain_order=True).agg(pl.len().alias("actual"))
           .rename({"gender": "level"}).with_columns(pl.lit("Gender").alias("cut")),
-        cl.group_by(["benefit", "year", "band"]).agg(pl.len().alias("actual"))
+        cl.group_by(["benefit", "year", "band"], maintain_order=True).agg(pl.len().alias("actual"))
           .rename({"band": "level"}).with_columns(pl.lit("AgeBand").alias("cut")),
-        cl.group_by(["benefit", "year"]).agg(pl.len().alias("actual"))
+        cl.group_by(["benefit", "year"], maintain_order=True).agg(pl.len().alias("actual"))
           .with_columns(pl.col("year").cast(pl.Utf8).alias("level"), pl.lit("CalendarYear").alias("cut")),
     ]
     clgb = cl.with_columns((pl.col("gender") + pl.lit("|") + pl.col("band")).alias("level"))
-    act_frames.append(clgb.group_by(["benefit", "year", "level"]).agg(pl.len().alias("actual"))
+    act_frames.append(clgb.group_by(["benefit", "year", "level"], maintain_order=True).agg(pl.len().alias("actual"))
                       .with_columns(pl.lit("GenderBand").alias("cut")))
     for cut, col in FACTOR_DIMS.items():
         act_frames.append(
-            cl.group_by(["benefit", "year", col]).agg(pl.len().alias("actual"))
+            cl.group_by(["benefit", "year", col], maintain_order=True).agg(pl.len().alias("actual"))
               .rename({col: "level"}).with_columns(pl.lit(cut).alias("cut"))
         )
     cols4 = ["benefit", "cut", "level", "year", "actual"]
@@ -315,7 +318,7 @@ def results() -> pl.DataFrame:
 def pooled() -> pl.DataFrame:
     """the pooled answer grid — one row per (benefit, cut, level), the answer unit."""
     res = results()
-    return (res.group_by(["benefit", "cut", "level"])
+    return (res.group_by(["benefit", "cut", "level"], maintain_order=True)
             .agg(pl.col("py").sum(), pl.col("actual").sum(), pl.col("expected").sum())
             .with_columns(pl.when(pl.col("expected") > 0)
                           .then(pl.col("actual") / pl.col("expected")).alias("ae"))
@@ -418,7 +421,7 @@ def calibrate_to_target() -> bool:
 def by_year() -> pl.DataFrame:
     # one partition only — summing every cut would count the book once per cut
     res = results().filter(pl.col("cut") == "CalendarYear")
-    return (res.group_by(["benefit", "year"])
+    return (res.group_by(["benefit", "year"], maintain_order=True)
             .agg(pl.col("py").sum(), pl.col("actual").sum(), pl.col("expected").sum())
             .with_columns(pl.when(pl.col("expected") > 0)
                           .then(pl.col("actual") / pl.col("expected")).alias("ae"))
@@ -429,11 +432,11 @@ def by_year() -> pl.DataFrame:
 def spine() -> pl.DataFrame:
     """the χ² spine: every (benefit, age, gender, occupation, year) cell with its PY,
     expected and actual — the finest grain the dashboard tests the book at."""
-    cells = (exposure().group_by(["benefit", "age", "gender", "occ", "year"])
+    cells = (exposure().group_by(["benefit", "age", "gender", "occ", "year"], maintain_order=True)
              .agg(pl.col("py").sum(), pl.col("expected").sum()))
     cell_key = exposure().select("policy_id", "benefit", "year", "age", "gender", "occ").unique()
     acts = (claims_window().join(cell_key, on=["policy_id", "benefit", "year"], how="inner")
-            .group_by(["benefit", "age", "gender", "occ", "year"])
+            .group_by(["benefit", "age", "gender", "occ", "year"], maintain_order=True)
             .agg(pl.len().alias("actual")))
     return (cells.join(acts, on=["benefit", "age", "gender", "occ", "year"], how="left")
             .with_columns(pl.col("actual").fill_null(0))

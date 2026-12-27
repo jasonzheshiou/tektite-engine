@@ -337,7 +337,7 @@ function FlowCanvas({ c, moved, onOpenCard, onOpenFull, onNewCard, onConnectCard
         onMoveEnd={(_v, zoom) => setLod(zoom.zoom < 0.62)} edgesFocusable={false}
         edgesReconnectable={false}
         snapToGrid snapGrid={[16, 16]} nodeDragThreshold={3} deleteKeyCode={null}
-        preventScrolling={false} panOnDrag selectionKeyCode="Shift" multiSelectionKeyCode="Shift"
+        preventScrolling panOnDrag selectionKeyCode="Shift" multiSelectionKeyCode="Shift"
         className={`ec-flow${focus ? " has-focus" : ""}${lod ? " lod" : ""}`}
       >
         <Background variant={BackgroundVariant.Dots} gap={26} size={1.5} color="#c6d7e5" />
