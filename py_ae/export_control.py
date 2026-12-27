@@ -406,7 +406,7 @@ def build_control(engine_dir: Path, store_path: Path) -> dict:
         "inference": inference_band, "pivots": pivots_band,
         "facts": facts, "grids": grids,
         "signoff": {"definitions": defs,
-                    "conformance": {"state": "ok", "issues": []},
+                    "conformance": {"state": "pass", "issues": []},
                     "invariants": inv,
                     "verification": {"checks_passed": n_ok, "checks_total": n_checks},
                     "values": {"actual": head["claims"], "expected": head["expected"],
