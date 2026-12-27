@@ -88,8 +88,12 @@ def build_control(engine_dir: Path, store_path: Path) -> dict:
     cards = rep["cards"]
     store = json.loads(store_path.read_text(encoding="utf-8"))
 
-    for law in (ef.contract_conflicts(cards), ef.undeclared_uses(cards),
-                ef.definition_conflicts(cards, store), ef.definition_conformance(cards, store)):
+    # the same-definition law must actually be PROVEN here, not asserted: its real result is
+    # what the sign-off frame prints — "pass" only because the checks ran clean (owner, 2026-12-27:
+    # a chip reading BROKEN when nothing is broken is as wrong as the reverse)
+    _conf = list(ef.definition_conflicts(cards, store))
+    _conf.extend(ef.definition_conformance(cards, store))
+    for law in (ef.contract_conflicts(cards), ef.undeclared_uses(cards), _conf):
         if law:
             _refuse(*law)
 
@@ -472,7 +476,7 @@ def build_bundle(control: dict, engine_dir: Path, store_path: Path) -> dict:
     study = ef.study_words(cards) or {}
     head = control["meta"]["headline"]
     overview = {"blocks": [
-        {"k": "h2", "text": "A/E experience study — the answer"},
+        {"k": "h2", "text": f"{study.get('name') or 'this study'} — the answer"},
         {"k": "caption", "text": f"Actual versus expected claims, {head['window']}, four benefits. "
                                  "Every number here is one the engine computed and tied to the dashboard’s published frames."},
         {"k": "metrics", "items": [
@@ -499,7 +503,7 @@ def build_bundle(control: dict, engine_dir: Path, store_path: Path) -> dict:
     ]}
     return {
         "control": control,
-        "meta": {"title": study.get("name") or "A/E experience study", "study": {
+        "meta": {"title": study.get("name") or "this study", "study": {
             "name": study.get("name"), "tabTitle": study.get("tabTitle"),
             "engineHeading": study.get("engineHeading"), "identity": study.get("identity"),
             "reportStem": study.get("reportStem")},

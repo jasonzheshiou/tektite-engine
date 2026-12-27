@@ -82,6 +82,31 @@ export const DECK_REPORT = [];
 export const DECK_NOT_DRAWN = [];
 const THE_FIVE = [];
 export const DEFAULT_REPORT = [];
+// g: tokens — every graph the app draws can join the report (owner 2026-12-27): the Findings
+// card charts, their one-layer-deeper bars, and AI claims sit beside pivot cuts and the
+// engine's own figures; each can be added in place and taken out again. The drawing mounts
+// the same python-exported numbers the frame drew — the report remounts them, it draws nothing.
+// The five card charts are what a fresh report starts with; the rest are opt-in.
+const isGraph = (id) => String(id).slice(0, 2) === "g:";
+const AEG = (b) => "g:aeyear:" + b;
+const AFG = (b, cut) => "g:aefactor:" + b + ":" + cut;
+const AIG = (headline) => "g:ai:" + encodeURIComponent(String(headline));
+const aeGridTab = (g) => ((g || {}).rows || []).map((r) => { const cols = ((g || {}).cols) || []; const o = {}; cols.forEach((k, i) => { o[k] = r[i]; }); return o; });
+function aeLinesFrom(c) {
+  const z = (((c || {}).facts || {}).z || {}).families || [];
+  const screen = ((z.find((f) => f.key === "screen")) || {}).tests || [];
+  const overall = ((z.find((f) => f.key === "Overall")) || {}).tests || [];
+  const lines = [];
+  overall.forEach((t) => { if (t.b && t.b !== "All" && lines.indexOf(t.b) < 0) lines.push(t.b); });
+  screen.forEach((t) => { if (t.b && t.b !== "All" && lines.indexOf(t.b) < 0) lines.push(t.b); });
+  return lines;
+}
+const defaultReportFor = (c) => { const l = aeLinesFrom(c); return l.length ? l.map(AEG) : DEFAULT_REPORT.slice(); };
+const graphName = (id) => { const p = String(id).slice(2).split(":");
+  if (p[0] === "aeyear") return "A/E by year — " + p[1];
+  if (p[0] === "aefactor") return "A/E by " + p[2] + " — " + p[1] + " (one layer deeper)";
+  if (p[0] === "ai") { try { return "AI claim — " + decodeURIComponent(p.slice(1).join(":")); } catch { return "AI claim"; } }
+  return "a graph"; };
 let deckStamp = null;
 const BLOCKS = [];
 const publishedBlockName = (id) => (BLOCKS.find((b) => b.id === id) || {}).name || String(id);
@@ -481,7 +506,10 @@ const legacyToSections = (so) => {
   if (so.by) return { run: { by: so.by, at: so.at, note: "whole-record approval — recorded before approvals were split per section" } };
   return {};
 };
-function SignoffCard({ sec, val, extra, stampable, whyNot, busy, savedFlash, onSign, onEdit, onRemove }) {
+function SignoffCard({ sec, val, extra, jump, stampable, whyNot, busy, savedFlash, onSign, onEdit, onRemove, setHash }) {
+  // simplified 2026-12-27 (owner): sections rest collapsed — one row each, expand to review,
+  // sign, or track the section to the calculation that backs it in the Engine
+  const [open, setOpen] = useState(false);
   const [by, setBy] = useState((val && val.by && val.by !== "unnamed" ? val.by : "") || "");
   const [note, setNote] = useState((val && val.note) || "");
   useEffect(() => {
@@ -497,36 +525,43 @@ function SignoffCard({ sec, val, extra, stampable, whyNot, busy, savedFlash, onS
     timer.current = setTimeout(() => onEdit(sec.key, { by: String(nby).trim() || "unnamed", at: val.at, note: nnote }), 800);
   };
   return (
-    <div className={"stx-card" + (val ? " on" : "")}>
-      <div className="stx-cardhead">
-        <h3>{sec.name}</h3>
-        <span className={"stx-chip " + (val ? "ok" : "quiet")}>{val ? "✓ signed off" : "○ not signed yet"}</span>
-      </div>
-      {sec.asks ? <p className="stx-help">Signing this section says: {sec.asks}.</p> : null}
+    <div className={"stx-card stx-soc" + (val ? " on" : "") + (open ? " open" : "")}>
+      <button type="button" className="stx-soc-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="stx-soc-chev" aria-hidden="true">{open ? "▾" : "▸"}</span>
+        <span className="stx-soc-name">{sec.name}</span>
+        {!open && <span className="stx-soc-asks">{sec.asks}</span>}
+        <span className={"stx-chip " + (val ? "ok" : "quiet")}>{val ? "✓ signed" : "○ not signed"}</span>
+      </button>
       {val && <p className="stx-verdict ok"><b>{val.by}</b> signed off {sec.name.toLowerCase()}{savedFlash ? " · saved ✓" : ""} · {whenRead(val.at)}</p>}
-      {val && val.note && !stampable && <p className="stx-note">“{val.note}”</p>}
-      {extra}
-      {!stampable && <p className="stx-verdict load">{whyNot || "there is nothing here for a person to sign off yet."}</p>}
-      {stampable && (
-        <div className="stx-sosign">
-          <label>your name for the record
-            <input className="stx-input" value={by} maxLength={80} placeholder="unnamed"
-              onChange={(e) => { setBy(e.target.value); touch(e.target.value, note); }} /></label>
-          <label>why you are signing — a note on the record (optional)
-            <textarea className="stx-input" rows={2} value={note} maxLength={400} placeholder="what you checked"
-              onChange={(e) => { setNote(e.target.value); touch(by, e.target.value); }} /></label>
-          {val
-            ? <div className="stx-actions">
-                <span className="stx-help">{busy ? "saving your edit…" : savedFlash ? "saved ✓" : "edits save themselves."}</span>
-                <button className="stx-ghostbtn" disabled={busy} onClick={() => onRemove(sec.key)}>withdraw this sign-off</button>
-              </div>
-            : <div className="stx-actions">
-                <button className="stx-btn" disabled={busy} onClick={() => { clearTimeout(timer.current); onSign(sec.key, { by: by.trim() || "unnamed", at: new Date().toISOString(), note }); }}>✍️ sign off {sec.name}</button>
-              </div>}
-        </div>)}
+      {open && (<>
+        {sec.asks ? <p className="stx-help">Signing this section says: {sec.asks}.</p> : null}
+        {val && val.note && !stampable && <p className="stx-note">“{val.note}”</p>}
+        {extra}
+        {jump && <p className="stx-engrow"><button className="stx-englink"
+          onClick={() => engineJump(jump, setHash)}
+          title="open this section’s place in the Engine">⚙ track this to the calculation in the Engine</button></p>}
+        {!stampable && <p className="stx-verdict load">{whyNot || "there is nothing here for a person to sign off yet."}</p>}
+        {stampable && (
+          <div className="stx-sosign">
+            <label>your name for the record
+              <input className="stx-input" value={by} maxLength={80} placeholder="unnamed"
+                onChange={(e) => { setBy(e.target.value); touch(e.target.value, note); }} /></label>
+            <label>why you are signing — a note on the record (optional)
+              <textarea className="stx-input" rows={2} value={note} maxLength={400} placeholder="what you checked"
+                onChange={(e) => { setNote(e.target.value); touch(by, e.target.value); }} /></label>
+            {val
+              ? <div className="stx-actions">
+                  <span className="stx-help">{busy ? "saving your edit…" : savedFlash ? "saved ✓" : "edits save themselves."}</span>
+                  <button className="stx-ghostbtn" disabled={busy} onClick={() => onRemove(sec.key)}>withdraw this sign-off</button>
+                </div>
+              : <div className="stx-actions">
+                  <button className="stx-btn" disabled={busy} onClick={() => { clearTimeout(timer.current); onSign(sec.key, { by: by.trim() || "unnamed", at: new Date().toISOString(), note }); }}>✍️ sign off {sec.name}</button>
+                </div>}
+          </div>)}
+      </>)}
     </div>);
 }
-function SignoffSections({ secs, sections, setSections, recId, stampable, whyNot, extras = {} }) {
+function SignoffSections({ secs, sections, setSections, recId, stampable, whyNot, extras = {}, jumps = {}, setHash }) {
   const [busy, setBusy] = useState(null);
   const [flash, setFlash] = useState(null);
   const [err, setErr] = useState(null);
@@ -544,6 +579,7 @@ function SignoffSections({ secs, sections, setSections, recId, stampable, whyNot
   return (<>
     {secs.map((sec) => (
       <SignoffCard key={sec.key} sec={sec} val={sections[sec.key] || null} extra={extras[sec.key] || null}
+        jump={jumps[sec.key]} setHash={setHash}
         stampable={stampable} whyNot={whyNot} busy={busy === sec.key} savedFlash={flash === sec.key}
         onSign={(k, v) => stamp({ ...sections, [k]: v }, k)}
         onEdit={(k, v) => stamp({ ...sections, [k]: { ...sections[k], ...v } }, k)}
@@ -552,8 +588,13 @@ function SignoffSections({ secs, sections, setSections, recId, stampable, whyNot
     {err && <p className="stx-verdict err">the store refused: {err}</p>}
   </>);
 }
-function FrameSignoff({ d, bundle, runView, liveBundle }) {
-  if (runView) return <RecordedSignoff bundle={bundle} liveBundle={liveBundle} runView={runView} />;
+// each sign-off section can be tracked to the calculation behind it: the Engine node where
+// that section's story is actually computed (owner 2026-12-27: "expand and click it to track
+// to the static calculation") — inputs land on the windowing calculation that reads them,
+// assumptions on the Layer-B curves, run on the verification card, calculation on the A/E ratio
+const SIGN_JUMPS = { inputs: "fp-claims_window", assumptions: "assumptions", run: "verification", calculation: "a_e_ratio" };
+function FrameSignoff({ d, bundle, runView, liveBundle, setHash }) {
+  if (runView) return <RecordedSignoff bundle={bundle} liveBundle={liveBundle} runView={runView} setHash={setHash} />;
   const c = (bundle && bundle.control) || {};
   const secs = signoffSections(bundle);
   const so = c.signoff || null;
@@ -599,7 +640,7 @@ function FrameSignoff({ d, bundle, runView, liveBundle }) {
         {liveRun && typeof liveRun.checksPassed === "number" && (
           <div className="stx-so-stat"><span className="stx-so-k">your last run</span><b className="stx-so-v" style={{ color: liveRun.checksPassed >= liveRun.checksTotal ? "var(--st-up)" : "var(--st-down)" }}>{liveRun.checksPassed}/{liveRun.checksTotal}</b><span className="stx-so-d">the checks THIS tab’s own run passed — the Run approval is gated by these</span></div>)}
         <div className="stx-so-stat"><span className="stx-so-k">definition invariants</span><b className="stx-so-v" style={{ color: inv.failed ? "var(--st-down)" : "var(--st-up)" }}>{inv.passed} pass · {inv.declared} declared{inv.failed ? ` · ${inv.failed} FAIL` : ""}</b><span className="stx-so-d">relationships a wrong number must break</span></div>
-        <div className="stx-so-stat"><span className="stx-so-k">same definition, physically</span><b className="stx-so-v" style={{ color: conf.state === "pass" ? "var(--st-up)" : "var(--st-down)" }}>{conf.state === "pass" ? "enforced" : "BROKEN"}</b><span className="stx-so-d">every use is the definition’s own implementation</span></div>
+        <div className="stx-so-stat"><span className="stx-so-k">same definition, physically</span><b className="stx-so-v" style={{ color: conf.state === "pass" ? "var(--st-up)" : conf.state ? "var(--st-down)" : "var(--st-muted)" }}>{conf.state === "pass" ? "enforced" : conf.state ? "BROKEN" : "no data"}</b><span className="stx-so-d">every use is the definition’s own implementation</span></div>
         {(conf.issues || []).map((x, i) => <p key={i} className="stx-verdict err">{x}</p>)}
       </div>),
     calculation: defs.length ? (
@@ -621,6 +662,7 @@ function FrameSignoff({ d, bundle, runView, liveBundle }) {
             </div>
             <div className="stx-rowact">
               {ap ? <span className="stx-linktag">approved ✓ v{x.version}</span> : <span className="stx-linktag no">not approved</span>}
+              <button className="stx-ghostbtn" onClick={() => engineJump(x.id, setHash)}>⚙ see it calculated</button>
               <button className="stx-ghostbtn" onClick={() => toggleDef(x.id, x.version)}>{ap ? "withdraw" : "approve this definition"}</button>
             </div>
           </div>);
@@ -645,8 +687,8 @@ function FrameSignoff({ d, bundle, runView, liveBundle }) {
   return (
     <div className="stx-frame stx-frame-plain">
       <h2 className="stx-h">{title}</h2>
-      <p className="stx-help">Four approvals — one for each section of this study. Every approval travels on the record itself: any browser that opens the record reads the same ✓, and from any open record a person may change or withdraw one. Edits save themselves; nothing here lives in this browser’s memory.</p>
-      <SignoffSections secs={secs} sections={sections} setSections={setSections} recId={rec ? recId : null} stampable={stampable} whyNot={whyNot} extras={extras} />
+      <p className="stx-help">Four approvals — one for each section of this study. Every approval travels on the record itself: any browser that opens the record reads the same ✓, and from any open record a person may change or withdraw one. Edits save themselves; nothing here lives in this browser’s memory. Each section rests closed — expand it to read its evidence, track it to the calculation in the Engine, and sign it.</p>
+      <SignoffSections secs={secs} sections={sections} setSections={setSections} recId={rec ? recId : null} stampable={stampable} whyNot={whyNot} extras={extras} jumps={SIGN_JUMPS} setHash={setHash} />
       <div className="stx-card stx-so-final">
         <div className="stx-so-signrow">
           <button className="stx-btn" disabled={!!publishReason} onClick={publish}>publish ▸ the published report opens on this run</button>
@@ -916,6 +958,23 @@ function FrameRun({ d, set, dev, bundle, report, notes, replaced, linked }) {
   return (
     <div className="stx-frame stx-frame-plain">
       <h2 className="stx-h">{frameTitle(bundle, "run")}</h2>
+      {/* one button, one bar (owner 2026-12-27): the frame's job is to run everything and to make
+          it unmistakable whether THIS tab has run. The bar sweeps while the engine works and
+          lands full green with the check tally when it answers — nothing is faked: the engine
+          answers once, so the bar shows work-then-done, not invented step counts. */}
+      <div className={"stx-card stx-runbar" + (busy ? " busy" : (eng && !err) ? " done" : "")}>
+        <div className="stx-runbar-row">
+          <button className="stx-btn" disabled={busy} onClick={go}>{busy ? "running the engine…" : replaced ? (eng ? `run everything again — on your ${replaced} file${replaced > 1 ? "s" : ""}` : `run everything on your ${replaced} file${replaced > 1 ? "s" : ""}`) : eng ? "run everything again" : "▶  run everything"}</button>
+          <span className="stx-runbar-note">{busy ? (handed.length ? "the engine is checking your files, start to finish…" : "the engine is re-reading the release, start to finish…")
+            : err ? "the engine did not answer — nothing was checked"
+            : eng ? <>✓ this tab has run · {engPassed}/{checks.length} checks passed{engPassed === checks.length ? "" : ` · ${checks.length - engPassed} FAILED`} · checked {ago(eng.runAt)} · saved as its own record{swapped ? " on your replaced files" : ""}</>
+            : "not run yet — one press runs every input, assumption, calculation and output check, start to finish"}</span>
+        </div>
+        <div className="stx-runbar-track" role="progressbar" aria-valuenow={eng && !busy && !err ? 100 : 0} aria-valuemin={0} aria-valuemax={100}>
+          <span className="stx-runbar-fill" />
+        </div>
+        {d.hint ? <p className="stx-help">{d.hint}</p> : null}
+      </div>
       {swapped ? <p className="stx-verdict ok"><b>{swapped} file{swapped > 1 ? "s" : ""} replaced:</b>{handed.length ? ` held in this tab — pressing run hands the engine those bytes and it re-runs every check on them.` : " hashed in an earlier visit — this tab no longer holds their bytes, so load the file again before running."}{stranded.length ? ` ${stranded.length} of them were picked before this reload and cannot be re-read from disk.` : ""}</p> : null}
       <div className="stx-card stx-inputs">
         <div className="stx-cardhead">
@@ -992,12 +1051,6 @@ function FrameRun({ d, set, dev, bundle, report, notes, replaced, linked }) {
         {err && <p className="stx-verdict err">{/fetch|network|could not connect/i.test(err)
           ? <>the engine did not answer ({err}) — start it with <code>scripts/pipeline_serve.py</code>. Nothing was checked.</>
           : <>nothing was checked — the engine would not take these files ({err}). Fix what it names and run again.</>}</p>}
-        <div className="stx-rowfoot">
-          {/* The frame says "4 files replaced: held in this tab" a line above; a button still reading
-              "run this build" made readers think pressing it threw their files away. Say what runs. */}
-          <button className="stx-btn sm" disabled={busy} onClick={go}>{busy ? "running the engine…" : replaced ? (eng ? `run your ${replaced} file${replaced > 1 ? "s" : ""} again` : `run your ${replaced} file${replaced > 1 ? "s" : ""}`) : eng ? "run again" : "run this build"}</button>
-          {d.hint ? <span className="stx-help">{d.hint}</span> : null}
-        </div>
       </div>
       {/* the engine's own step record — what the retired Pipeline tab's timeline showed, now in the
           run frame (owner 2026-12-15: the tabs go, every ability stays in the story). The steps are
@@ -1401,7 +1454,7 @@ function RecordedRun({ bundle, runView }) {
   );
 }
 
-function RecordedSignoff({ bundle, runView, liveBundle }) {
+function RecordedSignoff({ bundle, runView, liveBundle, setHash }) {
   const rv = runView || {};
   const stamp = rv.stamp || {};
   // section names follow the live card when it has words (same display rule the frame-8
@@ -1458,7 +1511,7 @@ function RecordedSignoff({ bundle, runView, liveBundle }) {
     <div className="stx-frame stx-frame-plain">
       <h2 className="stx-h">{frameTitle(bundle, "signoff", "Sign off")}</h2>
       <p className="stx-help">This record’s own approvals, read from the record itself — never from this browser’s memory. Any of the four may be signed, changed or withdrawn from here; the change is written back onto the record, beside the checks it vouches for.</p>
-      <SignoffSections secs={secs} sections={sections} setSections={setSections} recId={rv.id} stampable={stampable} whyNot={whyNot} extras={extras} />
+      <SignoffSections secs={secs} sections={sections} setSections={setSections} recId={rv.id} stampable={stampable} whyNot={whyNot} extras={extras} jumps={SIGN_JUMPS} setHash={setHash} />
       <p className="stx-help stx-footnote">A sign-off counts only when it travels on the run record — what this frame shows and stamps is that record’s own stamp, so every browser reading it sees the same approval.</p>
     </div>);
 }
@@ -1506,9 +1559,11 @@ const blockName = (id, d, pivots = []) => isFinding(id)
   ? ((d.tests.find((t) => FKEY(t.id) === id) || {}).words || "a finding")
   : isPivot(id)
     ? ((cutFrom(id.slice(2), pivots) || {}).name || "a pivot cut")
-    : isDeckFig(id)
-      ? deckPrints(id)
-      : publishedBlockName(id);
+    : isGraph(id)
+      ? graphName(id)
+      : isDeckFig(id)
+        ? deckPrints(id)
+        : publishedBlockName(id);
 
 function FrameInference({ d, set, q, report, setReport }) {
   const runAt = runMode();
@@ -1634,7 +1689,7 @@ function FrameInference({ d, set, q, report, setReport }) {
 // Five lines, five cards — restored from the pre-scoping frame (D-049): pick a line,
 // draw its A/E by year from the engine-exported grids, then walk the factor cuts one
 // layer deeper. Every value is placed engine bytes; this frame calculates nothing.
-function FrameFindings({ bundle, setHash, q, set }) {
+function FrameFindings({ bundle, setHash, q, set, report = [], setReport }) {
   const c = ((bundle || {}).control) || {};
   const grids = c.grids || {};
   const tab = (g) => ((g || {}).rows || []).map((r) => {
@@ -1722,7 +1777,10 @@ function FrameFindings({ bundle, setHash, q, set }) {
         </div>
         <p className="stx-engrow"><button className="stx-englink"
           onClick={() => engineJump(isTerm(sel) ? "fp-screen" : "fp-by_year", setHash)}
-          title="open the Engine job that computed this data">⚙ see what computed this in the Engine</button></p>
+          title="open the Engine job that computed this data">⚙ see what computed this in the Engine</button>
+          {setReport && (<button className="stx-englink"
+            onClick={() => { const k = AEG(sel); setReport(report.includes(k) ? report.filter((x) => x !== k) : report.concat(k)); }}>
+            {report.includes(AEG(sel)) ? "✓ in the report — take it out" : "＋ add this graph to the report"}</button>)}</p>
       </div>
       {deep.length > 0 && (
         <button className="stx-deeptrigger" onClick={() => setPop(true)}
@@ -1743,27 +1801,18 @@ function FrameFindings({ bundle, setHash, q, set }) {
                    dangerouslySetInnerHTML={{ __html: aeFactorSvg(cur.rows.map((r) => ({ level: r.level, ae: Number(r.ae), txt: r.ae })), cutLabels[cur.cut] || cur.cut) }} />
               <p className="stx-deepfig"><b>{cur.rows.length} levels</b> <span>pooled across the study window — the bars reach for the same parity the graph above draws</span></p>
               <button className="stx-deepeng" onClick={() => engineJump(isTerm(sel) ? "fp-screen" : "fp-pooled", setHash)}>⚙ see what computed this in the Engine</button>
+              {setReport && (() => { const k = AFG(sel, cur.cut); const inn = report.includes(k); return (
+                <p className="stx-engrow" style={{ margin: "6px 0 0" }}><button className="stx-englink"
+                  onClick={() => setReport(inn ? report.filter((x) => x !== k) : report.concat(k))}>
+                  {inn ? "✓ in the report — take it out" : "＋ add this deeper graph to the report"}</button></p>); })()}
             </div>
             <p className="stx-sheetpos">row {Math.min(rix, deep.length - 1) + 1} of {deep.length} · ‹ › walk the rows, esc or a click outside closes</p>
           </div>
           <button className="stx-deeppop-nav right" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="next row">›</button>
         </div>)}
-      <div className="stx-card">
-        <div className="stx-cardhead">
-          <h3>the whole book</h3>
-          {typeof head.ae === "number" && <span className="stx-chip ok">A/E {head.ae}</span>}
-        </div>
-        <p className="stx-help">{head.window || ""}{typeof head.claims === "number" ? ` · ${head.claims.toLocaleString()} claims against ${Number(head.expected).toLocaleString(undefined, { maximumFractionDigits: 0 })} expected on ${Number(head.py).toLocaleString(undefined, { maximumFractionDigits: 0 })} person-years` : ""}.</p>
-        <p className="stx-help">every line here is a question the engine asked and answered this build — the Inference frame carries the full battery and what survived the corrections.</p>
-      </div>
-      {figs.length > 0 && (<h3 className="stx-h">the drawings</h3>)}
-      {figs.map((o) => (
-        <div key={o.id} className="stx-card stx-figcard">
-          <div className="stx-cardhead"><h3>{o.name}</h3><span className="stx-help">{o.id}</span></div>
-          <p className="stx-help stx-fignote">{o.plain}</p>
-          <div role="img" aria-label={o.name} dangerouslySetInnerHTML={{ __html: o.figure }} />
-          <p className="stx-figsrc">drawn by python, not by this page — {o.origin && o.origin.file ? `${o.origin.file} · ${o.srcId}` : (o.srcId || "the study's figures module")}</p>
-        </div>))}
+      {/* owner 2026-12-27 (goal item 7): the whole-book card and the drawings section were
+          removed from Findings. This frame is the five benefit cards, the A/E-by-year drawing
+          for the selected card, and the one-layer-deeper popup — nothing below them. */}
     </div>);
 }
 
@@ -1772,7 +1821,7 @@ function FrameFindings({ bundle, setHash, q, set }) {
 // forwarded untouched, every sampling is parsed and guarded by the study's own run
 // card (engine/outputs/ai-rec.js), and the result is stamped here. The page places;
 // it composes no prompt, calculates no figure (owner 2026-12-19).
-function FrameAI({ bundle, blocks, d }) {
+function FrameAI({ bundle, blocks, d, report = [], setReport }) {
   const kit = ((bundle || {}).control || {}).recKit || null;
   const boot = (k) => { try { return typeof AI[k] === "function" ? AI[k] : null; } catch { return null; } };
   // the reader's model settings (owner 2026-12-27, like the dashboard's LLM panel): demo mode
@@ -1936,6 +1985,10 @@ function FrameAI({ bundle, blocks, d }) {
                 </div>
               ) : <p className="stx-help">no yearly A/E grid names this subject — no graph is invented.</p>;
             })()}
+            {setReport && (() => { const k = AIG(cur.headline); const inn = report.includes(k); return (
+              <p className="stx-engrow" style={{ margin: "8px 0 0" }}><button className="stx-englink"
+                onClick={() => setReport(inn ? report.filter((x) => x !== k) : report.concat(k))}>
+                {inn ? "✓ in the report — take it out" : "＋ add this claim to the report"}</button></p>); })()}
             <div className="stx-pager">
               <span className="stx-help">claim {Math.min(ci, shown.length - 1) + 1} of {shown.length} sorted by support · {M} sampling{M === 1 ? "" : "s"} recorded · prompt {kit ? String(kit.promptSha).slice(0, 8) : ""}</span>
             </div>
@@ -2090,7 +2143,19 @@ function FramePivot({ bundle, set, setHash, report, setReport, pivots, setPivots
 }
 
 // ── frame 7 · Output ──────────────────────────────────────────────────────
-function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pivots = [], bundle, setHash, runView }) {
+function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pivots = [], bundle, setHash, runView, defReport = DEFAULT_REPORT }) {
+  // graph tokens mount the engine's exported grids — the same lookups the Findings frame uses,
+  // so a report re-draws exactly what the frame drew (owner 2026-12-27: any graph addable)
+  const gc = ((bundle || {}).control || {});
+  const byYearG = aeGridTab((gc.grids || {})["card/by_year"]);
+  const termYearG = aeGridTab((gc.grids || {})["card/term_year"]);
+  const pooledG = aeGridTab((gc.grids || {})["card/pooled"]);
+  const termFacG = aeGridTab((gc.grids || {})["card/term_factor"]);
+  const cutLabG = ((gc.facts || {}).cutLabels) || {};
+  const aeYearFor = (name) => { const isT = !!termYearG.length && termYearG[0].benefit === name; const rows = (isT ? termYearG : byYearG).filter((r) => r.benefit === name); return rows.length ? { pts: rows.map((r) => ({ year: r.year, ae: Number(r.ae), txt: r.ae })), src: isT ? "card/term_year" : "card/by_year" } : null; };
+  const aeFactorFor = (name, cut) => { const isT = !!termYearG.length && termYearG[0].benefit === name; const src = isT ? termFacG : pooledG.filter((r) => r.benefit === name); const rows = src.filter((r) => r.cut === cut); return rows.length ? { rows: rows.map((r) => ({ level: r.level, ae: Number(r.ae), txt: r.ae })), label: cutLabG[cut] || cut } : null; };
+  const aiClaimFor = (headline) => { try { const st = AI.recLoad(); const runs = (st && st.runs) || []; for (const run of runs) { const recs = (run && run.recommendations) || []; const hit = recs.find((r) => String(r.headline) === String(headline)); if (hit) return hit; } } catch { /* this browser holds no recorded reading */ } return null; };
+  const claimTestFor = (cl) => { const toks = ((cl && cl.citations) || []).flatMap((x) => String(x).split("·")); for (const tk of toks) { const m = tk.trim().match(/^([a-z0-9_]+)\|{1,2}(.+)$/); if (!m) continue; const det = m[1], ln = m[2].trim(); const hit = (d.tests || []).find((t2) => t2.id === `${det}|${ln}` && (t2.plot || t2.spark)) || (d.tests || []).find((t2) => t2.lv === det && t2.b === ln && (t2.plot || t2.spark)); if (hit) return hit; } return null; };
   // the deck's graphs are the engine's output cards: python ran figures.py and published the SVG,
   // so a block here mounts those bytes and names the code that made them — it draws nothing itself
   const figCards = ((bundle && bundle.control && bundle.control.outputs) || []);
@@ -2231,7 +2296,12 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
       const p = cutFrom(k.slice(2), pivots);
       // A cut the link cannot rebuild is STATED in the export too, never left out quietly (D-126).
       return p ? pivotText(p) : "pivot cut: this report names a cut whose definition could not be read from the link, so none of its figures are in this export — re-add it from the Pivot lab.";
-    }).filter(Boolean), "",
+    }).filter(Boolean),
+    ...report.filter(isGraph).map((k) => { const p = k.slice(2).split(":");
+      if (p[0] === "aeyear") { const g = aeYearFor(p[1]); return g ? `chart: A/E by year — ${p[1]}, drawn from the engine’s yearly grid (${g.src}): ${g.pts.map((x) => `${x.year} ${x.txt}`).join("; ")}` : ""; }
+      if (p[0] === "aefactor") { const g = aeFactorFor(p[1], p[2]); return g ? `chart: A/E by ${g.label} — ${p[1]}, one layer deeper: ${g.rows.map((r) => `${r.level} ${r.txt}`).join("; ")}` : ""; }
+      if (p[0] === "ai") { let h = ""; try { h = decodeURIComponent(p.slice(1).join(":")); } catch { h = p.slice(1).join(":"); } const cl = aiClaimFor(h); return cl ? `AI claim: ${cl.headline}${cl.rationale ? ` — ${cl.rationale}` : ""}` : `AI claim: ${h} — no recorded reading in this browser holds it`; }
+      return ""; }).filter(Boolean).concat(""),
     `${keep.length} of ${d.nTests} findings beat the correction line at α=${fmtAlpha(alpha)}: `
       + `${sure} survive it, ${keep.length - sure} borderline.`,
   ].join("\n");
@@ -2258,6 +2328,37 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
         <p className="stx-insight">{t.assume || t.famTitle}</p>
         {provenance(t.job, dev, runAt)}{note}</div>;
     }
+    if (isGraph(id)) {
+      const p = id.slice(2).split(":");
+      if (p[0] === "aeyear") {
+        const g = aeYearFor(p[1]);
+        if (!g) return <div key={id} className="stx-out"><h3>{graphName(id)}</h3><p className="stx-fault">no engine yearly grid names {p[1]} in this build — nothing is invented.</p>{note}</div>;
+        return <div key={id} className="stx-out"><h3>A/E by year — {p[1]}</h3>
+          <div className="stx-v3chart" role="img" aria-label={`A/E by year for ${p[1]}`} dangerouslySetInnerHTML={{ __html: aeYearSvg(g.pts, p[1]) }} />
+          <p className="stx-figsrc">from the engine&rsquo;s yearly A/E grid ({g.src}) — the same bytes the Findings frame draws</p>{note}</div>;
+      }
+      if (p[0] === "aefactor") {
+        const g = aeFactorFor(p[1], p[2]);
+        if (!g) return <div key={id} className="stx-out"><h3>{graphName(id)}</h3><p className="stx-fault">the engine published no such factor cut in this build.</p>{note}</div>;
+        return <div key={id} className="stx-out"><h3>A/E by {g.label} — {p[1]}</h3>
+          <div className="stx-v3chart" role="img" aria-label={`A/E by ${g.label} for ${p[1]}`} dangerouslySetInnerHTML={{ __html: aeFactorSvg(g.rows, g.label) }} />
+          <p className="stx-figsrc">one layer deeper, pooled across the study window — engine bytes, the same the Findings popup draws</p>{note}</div>;
+      }
+      if (p[0] === "ai") {
+        let headline = ""; try { headline = decodeURIComponent(p.slice(1).join(":")); } catch { headline = p.slice(1).join(":"); }
+        const cl = aiClaimFor(headline);
+        if (!cl) return <div key={id} className="stx-out"><h3>AI claim</h3><p className="stx-fault">this browser holds no recorded reading with that claim — open the AI frame and add it again.</p>{note}</div>;
+        const t = claimTestFor(cl);
+        return <div key={id} className="stx-out"><h3>{(t && t.title) || cl.headline}</h3>
+          {t && t.title ? <p className="stx-meas">{cl.headline}</p> : null}
+          {cl.subject ? <p className="stx-insight"><b>about</b> — {cl.subject}</p> : null}
+          {cl.rationale ? <p className="stx-help">{cl.rationale}</p> : null}
+          {(cl.citations || []).length ? <p className="stx-help">cites: {cl.citations.join(" · ")}</p> : null}
+          {t && (t.plot || t.spark) ? <><div className="stx-v3chart" role="img" aria-label={`the evidence behind this claim${t.b ? " — " + t.b : ""}`} dangerouslySetInnerHTML={{ __html: t.graph(false) || "<svg/>" }} /><p className="stx-figsrc">the engine&rsquo;s own evidence for {t.title || t.words}</p></> : null}
+          {note}</div>;
+      }
+      return null;
+    }
     if (isDeckFig(id)) {
       const cd = figCard(id), code = figCode(id);
       return <div key={id} className="stx-out"><h3>{cd ? cd.name : deckPrints(id)}</h3>
@@ -2272,8 +2373,10 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
     return null;
   };
   const fromFrame = (id) => (isFinding(id) ? 5 : isPivot(id) ? 6 : 4);
-  const where = (id) => (isDeckFig(id) ? "the Engine" : ({ 4: "Findings", 5: "Inference", 6: "Pivot lab" })[fromFrame(id)]);
-  const openWhere = (id) => (isDeckFig(id) ? engineJump(id, setHash) : set({ f: fromFrame(id) }));
+  const where = (id) => (isDeckFig(id) ? "the Engine" : isGraph(id) ? (id.indexOf("g:ai") === 0 ? "the AI reading" : "Findings") : ({ 4: "Findings", 5: "Inference", 6: "Pivot lab" })[fromFrame(id)]);
+  const openWhere = (id) => (isDeckFig(id) ? engineJump(id, setHash)
+    : isGraph(id) ? (id.indexOf("g:ai") === 0 ? set({ f: FRAMES.findIndex((f) => f.key === "recommend") + 1, k: "recommend" }) : set({ f: 4, ae: id.split(":")[1] }))
+    : set({ f: fromFrame(id) }));
   // The name a block carries, read from the same bytes block() renders — the full-screen title
   // cannot invent one (D-031). A deck figure is named by its output card, falling back to what the
   // deck says it prints, exactly as the inline block does.
@@ -2281,12 +2384,14 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
     ? ((cutFrom(id.slice(2), pivots) || {}).name || "a cut that could not be rebuilt")
     : isDeckFig(id) ? ((figCard(id) || {}).name || deckPrints(id))
       : isFinding(id) ? ((d.tests.find((x) => FKEY(x.id) === id) || {}).words || "a finding")
-        : publishedBlockName(id));
-  const untouched = report.length === DEFAULT_REPORT.length && DEFAULT_REPORT.every((x) => report.indexOf(x) >= 0);
+        : isGraph(id) ? graphName(id)
+          : publishedBlockName(id));
+  const untouched = report.length === defReport.length && defReport.every((x) => report.indexOf(x) >= 0);
   return (
     <div className="stx-frame">
       <h2 className="stx-h">{frameWords(bundle, "output").name || "this frame"}</h2>
       <FaultNote />
+      {!runView && <p className="stx-help">Any graph this app draws can join this report — the five Findings card charts (in from the start), their one-layer-deeper bars, Pivot cuts, Inference and AI evidence charts, and the engine&rsquo;s own figures — and any of them can be taken out again here.</p>}
       {bundle && bundle.review && <p className="stx-help">these blocks and comments came from the report as it was <b>saved for review</b> — not from this tab.</p>}
       {viewedOther ? (
         <p className="stx-help stx-savestate">
@@ -2314,13 +2419,7 @@ function FrameOutput({ d, report, notes, setNote, set, setReport, alpha, dev, pi
           {reviewSave.msg && <p className={"stx-verdict " + (reviewSave.msg.ok ? "ok" : "err")}>{reviewSave.msg.t}</p>}
         </div>
       )}
-      {report.length === 0 && <p className="stx-lead">{DEFAULT_REPORT.length
-        ? ((() => { const src2 = ((((bundle || {}).control || {}).askGuide || {}).frames || [])
-              .filter((x) => x.addable).map((x) => x.name).filter(Boolean);
-            const names = src2.length ? (src2.length === 1 ? src2[0] : src2.slice(0, -1).join(", ") + " or " + src2[src2.length - 1]) : "";
-            return names ? `Nothing here yet. Add a figure from ${names} and it lands in this report with the definition it was computed from.`
-              : "Nothing here yet. Add a figure and it lands in this report with the definition it was computed from."; })())
-        : "The run published no report card, so there is no default report to carry — the study's own arrangement of its output lives in engine/outputs/report.py, and this frame shows nothing until it does."}</p>}
+      {report.length === 0 && <p className="stx-lead">Nothing here yet — even the five card charts were taken out. Every graph this app draws can join this report: the Findings card charts and their one-layer-deeper bars, Pivot cuts, Inference and AI evidence charts, and the engine&rsquo;s own figures — add one wherever you see it, and it lands here with the bytes it was computed from.</p>}
       {/* One block on screen, walked with the same side arrows Inference uses (owner 2026-12-14):
           the graph, where it came from, take-it-out and its comment box — one at a time. Every
           entry named in the report still renders somewhere: an unreadable cut states itself (D-126). */}
@@ -2428,9 +2527,12 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
   const [src, setSrc] = useState({ kind: "none", label: "" });
   // When a SAVED run is opened (reviewer path), its report and comments travel inside the saved
   // bytes (bundle.review) — the reviewer sees what the writer saved, not this tab's session.
+  // What a fresh report starts with (owner 2026-12-27): the five Findings card charts — the A/E
+  // by year the study is read by. Everything else joins on request and leaves on request.
+  const defReport = defaultReportFor((bundle || {}).control);
   const [report, setReportState] = useState(() => (bundle && bundle.review && Array.isArray(bundle.review.report) && bundle.review.report.length)
     ? bundle.review.report
-    : reportList({ report: q.report }, readSess(REPORT_KEY, DEFAULT_REPORT)));
+    : reportList({ report: q.report }, readSess(REPORT_KEY, defReport)));
   const [notes, setNotes] = useState(() => (bundle && bundle.review && bundle.review.notes) || readSess(NOTES_KEY, {}));
   // Pivot cuts the reader built, with the definition each one was added under
   const [pivots, setPivots] = useState(() => read(PIV_KEY, []));
@@ -2444,7 +2546,7 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
     setReportState(r); saveSess(REPORT_KEY, r);
     // whose figures are in the report is shareable: the link carries it, and stays clean when
     // the report is the default set the run puts forward
-    const same = r.length === DEFAULT_REPORT.length && r.every((x) => DEFAULT_REPORT.includes(x));
+    const same = r.length === defReport.length && r.every((x) => defReport.includes(x));
     set({ report: same ? null : r.join(",") });
   };
   // A link that names its own report is the reader's own evidence: when the address changes to a
@@ -2468,12 +2570,12 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
     assumptions: () => (<FrameAssumptions d={d} set={set} q={q} phone={phone} bundle={bundle} runView={runView} />),
     run: () => (runView ? <RecordedRun bundle={bundle} runView={runView} />
       : <FrameRun d={d} set={set} dev={dev} bundle={bundle} report={report} notes={notes} replaced={Object.keys(readSess(STAGED_KEY, {})).filter((id) => heldBytes().has(id)).length} />),
-    findings: () => (<FrameFindings bundle={bundle} setHash={setHash} q={q} set={set} />),
+    findings: () => (<FrameFindings bundle={bundle} setHash={setHash} q={q} set={set} report={report} setReport={setReport} />),
     inference: () => (<FrameInference d={d} set={set} q={{ ...q, dev: dev ? "1" : "" }} report={report} setReport={setReport} />),
-    recommend: () => (<FrameAI bundle={bundle} blocks={viewOf.blocks} d={d} />),
+    recommend: () => (<FrameAI bundle={bundle} blocks={viewOf.blocks} d={d} report={report} setReport={setReport} />),
     graphs: () => (<FramePivot d={d} bundle={bundle} setHash={setHash} report={report} setReport={setReport} set={set} pivots={pivots} setPivots={setPivots} />),
-    output: () => (<FrameOutput d={d} report={report} notes={notes} setNote={setNote} set={set} setReport={setReport} alpha={alpha} dev={dev} pivots={pivots} bundle={bundle} setHash={setHash} runView={runView} />),
-    signoff: () => (<FrameSignoff d={d} bundle={bundle} runView={runView} liveBundle={liveBundle} />),
+    output: () => (<FrameOutput d={d} report={report} notes={notes} setNote={setNote} set={set} setReport={setReport} alpha={alpha} dev={dev} pivots={pivots} bundle={bundle} setHash={setHash} runView={runView} defReport={defReport} />),
+    signoff: () => (<FrameSignoff d={d} bundle={bundle} runView={runView} liveBundle={liveBundle} setHash={setHash} />),
     calc: () => (<FrameCalc fwKey="calc" bundle={bundle} liveBundle={liveBundle} setHash={setHash} />),
     // this study's card keys the registry frame "engine" (mortality-era pages used "calc");
     // same view, now bound to the key the study actually uses — the D-796 rule (owner 2026-12-19)

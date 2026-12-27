@@ -1353,7 +1353,8 @@ export function ControlPage({ bundle, hash, setHash, frozen }) {
       const it = (c.outputs || []).find((o) => o.id === ref);
       if (it && it.custom) setModal({ type: "job", item: it });
       else if (it && it.figure) setModal({ type: "figure", item: it });
-      else if (it) frozen ? setStaticOut(it) : setHash(it.view === "pivot" ? `control/pivot/${it.dataset || "weekly"}` : it.view);
+      else if (it) (frozen || DEAD_VIEWS.has(it.view) || RETIRED_DECK_VIEWS.has(it.view))
+        ? setStaticOut(it) : setHash(it.view === "pivot" ? `control/pivot/${it.dataset || "weekly"}` : it.view);
     }
     else if (kind === "in") { const it = (c.inputs || []).find((x) => x.id === ref); if (it) setModal({ type: "input", item: it }); }
     else if (kind === "def") { const it = defsById[ref]; if (it) setModal({ type: "def", item: it }); }

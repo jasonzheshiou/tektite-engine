@@ -69,15 +69,15 @@ export function WheelDoor({ bundle, runApi }) {
     .catch(() => { setPickErr("that record could not be opened from the store — it is still saved; try again."); return false; });
 
   const doors = [
-    { ico: "📄", t: "read the report", btn: true,
+    { ico: "📄", t: "Open Saved Reports", btn: true,
       line: verdict || "the study published no verdict sentence.",
       meta: `${so ? `✓ signed off · ${so.by} · ${soAt}` : "○ not signed off yet"} · ${src}`,
       act: "choose a saved run →" },
-    { ico: "▶", t: "run fresh numbers", href: freshHref, reset: true,
+    { ico: "▶", t: "Starting a New Process", href: freshHref, reset: true,
       line: "the engine re-reads the release again, start to finish — this tab is cleared first (staged files, last run, sign-off, notes): a completely new run that lands as its own new record.",
       act: freshHref ? "start at Inputs →" : null,
       meta: runHref ? null : "this study publishes no run room" },
-    { ico: "✎", t: "how this works", href: "#/guide",
+    { ico: "✎", t: "How this app works", href: "#/guide",
       line: "the film, then one short narrated walkthrough per room — real clicks, a real run, nothing staged. The offline written guide is one tap away inside.",
       act: "watch the walkthroughs →" },
   ];

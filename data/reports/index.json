@@ -1,0 +1,62 @@
+[
+ {
+  "id": "baseline",
+  "name": "Baseline \u2014 pinned study inputs (2026-12-21T01:42:22)",
+  "generated": "2026-12-21T01:42:22",
+  "saved_at": "12/21/2026, 1:45:06 AM",
+  "kb": 234,
+  "run": null,
+  "headline": null,
+  "store": "machine",
+  "engine": {
+   "bundleSha": "cb4218be971c1351fa86c4044391fa79357832007584ceeda25c06f2eb652f1a"
+  }
+ },
+ {
+  "id": "run-20261227124846",
+  "name": "Run \u00b7 12/27/2026, 11:48:46 PM",
+  "generated": "2026-12-27T23:36:53",
+  "saved_at": "12/27/2026, 11:48:46 PM",
+  "kb": 243,
+  "run": {
+   "at": 1798375726148,
+   "period": "2015\u20132024",
+   "passed": 1168,
+   "total": 1168,
+   "staged": false,
+   "files": 8,
+   "signoff": {
+    "sections": {
+     "inputs": {
+      "by": "QA Agent ship check 2026-12-27",
+      "at": "2026-12-27T12:55:03.231Z",
+      "note": ""
+     },
+     "assumptions": {
+      "by": "QA Agent ship check 2026-12-27",
+      "at": "2026-12-27T12:55:04.433Z",
+      "note": ""
+     },
+     "run": {
+      "by": "QA Agent ship check 2026-12-27",
+      "at": "2026-12-27T12:55:05.636Z",
+      "note": ""
+     },
+     "calculation": {
+      "by": "QA Agent ship check 2026-12-27",
+      "at": "2026-12-27T12:55:06.838Z",
+      "note": ""
+     }
+    },
+    "by": "QA Agent ship check 2026-12-27",
+    "at": "2026-12-27T12:55:05.636Z",
+    "definitions": []
+   }
+  },
+  "headline": null,
+  "store": "machine",
+  "engine": {
+   "bundleSha": "f52b114955e229aa351436941fa1c47fb0c6a7b42eb6bf7d61b7a7a2fb13b5f1"
+  }
+ }
+]
