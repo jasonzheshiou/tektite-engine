@@ -6,10 +6,11 @@ Every figure an AI agent computes must run through the engine, stay traceable to
 
 ## Open the app
 
-**[Tektite Engine app](https://jason-z370xp-sli.taile86801.ts.net:8452/#/)**
+**[Tektite Engine app](https://jasonzheshiou.com/engine)** — public, no account needed.
 
-This link always shows the live engine — it updates with every commit and push.
-(Requires the owner's Tailscale network to open.)
+See how every tab works: [walkthrough films](https://jasonzheshiou.com/guide) (12 narrated room tours, plus the full film [engine-promotion-full.mp4](https://jasonzheshiou.com/guide/engine-promotion-full.mp4)).
+
+The app and films are served by Cloudflare Pages and refresh on every push — this repository is the source of record.
 
 ## Repository contents
 
