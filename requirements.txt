@@ -1,8 +1,13 @@
-openpyxl>=3.1
-matplotlib>=3.9
-networkx>=3.0
-numpy>=2.0
-pandas>=2.2
-pillow>=10
-xlsxwriter>=3.2
-statsmodels>=0.15
+# exact pins — every one of these is the version the engine's own library cards
+# record and the shipped build was proved on; floating here breaks library_check
+# on a fresh clone.
+openpyxl==3.1.5
+matplotlib==3.11.2
+networkx==3.7
+numpy==2.5.4
+pandas==3.1.1
+pillow==13.0.0
+polars==2.2.0
+scipy==1.18.1
+xlsxwriter==3.3.6
+statsmodels==0.15.0
