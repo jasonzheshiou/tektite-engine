@@ -1,0 +1,956 @@
+claim_id,policy_id,claim_onset_date,attained_age_at_onset,gender,occupation_class,claim_outcome,tpd_sum_insured,primary_diagnosis_category,specific_diagnosis,decline_reason,tpd_waiting_period,tpd_benefit_period,tpd_definition
+TPD-000001,POL-018073,2024-05-04,53,Female,Light Manual,Accepted,739386.3926552708,Mental Health,PTSD,,12 months,To Age 60,Activities of Daily Living
+TPD-000002,POL-028318,2021-12-30,56,Male,White Collar,Accepted,477623.84402828204,Mental Health,Adjustment Disorder,,6 months,To Age 60,Any Occupation
+TPD-000003,POL-024479,2015-05-21,24,Male,Heavy Manual,Accepted,571851.3549886411,Injury/Accident,Amputation,,12 months,5 Years,Own Occupation
+TPD-000004,POL-017788,2023-11-30,61,Male,Homemaker,Accepted,458734.1699793581,Cancer,Other Cancer,,12 months,To Age 65,Any Occupation
+TPD-000005,POL-022566,2020-12-16,52,Male,Heavy Manual,Accepted,437783.6298275042,Mental Health,Depression,,6 months,To Age 60,Any Occupation
+TPD-000006,POL-029360,2017-12-28,30,Female,Light Manual,Accepted,183494.9344174297,Mental Health,PTSD,,6 months,5 Years,Own Occupation
+TPD-000007,POL-001794,2016-12-03,55,Male,Homemaker,Declined,479454.7855200619,Mental Health,PTSD,Not Totally Disabled,6 months,To Age 65,Activities of Daily Living
+TPD-000008,POL-004401,2017-09-03,45,Male,Light Manual,Accepted,324109.7111853153,Mental Health,Stress-Related,,12 months,To Age 65,Activities of Daily Living
+TPD-000009,POL-002111,2018-07-31,37,Female,Blue Collar,Accepted,497824.6143730408,Musculoskeletal,Back Disorder,,3 months,To Age 70,Any Occupation
+TPD-000010,POL-027318,2016-11-07,48,Female,Heavy Manual,Accepted,247001.66513827644,Cancer,Prostate Cancer,,12 months,To Age 65,Activities of Daily Living
+TPD-000011,POL-028518,2016-07-20,35,Female,Blue Collar,Declined,580344.7506931387,Musculoskeletal,Joint Disorder,Not Permanently Disabled,3 months,2 Years,Own Occupation
+TPD-000012,POL-001878,2024-03-17,54,Male,Light Manual,Accepted,193186.03844527205,Musculoskeletal,Neck Disorder,,3 months,2 Years,Own Occupation
+TPD-000013,POL-018637,2021-10-05,49,Male,White Collar,Accepted,682212.8587056068,Cancer,Other Cancer,,3 months,2 Years,Any Occupation
+TPD-000014,POL-024244,2021-09-13,62,Male,Professional,Accepted,484632.27029350563,Mental Health,Stress-Related,,3 months,To Age 70,Activities of Daily Living
+TPD-000015,POL-001943,2020-05-13,40,Male,Light Manual,Withdrawn,802304.2616102932,Musculoskeletal,Neck Disorder,,12 months,To Age 65,Own Occupation
+TPD-000016,POL-008085,2024-08-16,64,Male,Homemaker,Pending,751989.5852558385,Cardiovascular,Heart Disease,,12 months,To Age 65,Own Occupation
+TPD-000017,POL-009890,2021-05-13,46,Female,Blue Collar,Accepted,538305.5848371154,Cancer,Colorectal Cancer,,12 months,To Age 60,Activities of Daily Living
+TPD-000018,POL-025374,2020-04-17,46,Male,Heavy Manual,Accepted,706926.0056223875,Mental Health,Stress-Related,,12 months,5 Years,Own Occupation
+TPD-000019,POL-028954,2020-08-19,41,Male,Blue Collar,Accepted,203142.31601049783,Injury/Accident,Burn,,3 months,To Age 70,Activities of Daily Living
+TPD-000020,POL-024202,2023-03-22,25,Male,Professional,Declined,906401.719995512,Cancer,Breast Cancer,Fraud,6 months,To Age 60,Any Occupation
+TPD-000021,POL-003906,2015-08-31,47,Female,White Collar,Accepted,805755.85069662,Injury/Accident,Burn,,12 months,To Age 65,Own Occupation
+TPD-000022,POL-014340,2021-06-12,49,Male,Light Manual,Accepted,368050.9464616432,Mental Health,Adjustment Disorder,,3 months,To Age 60,Own Occupation
+TPD-000023,POL-020264,2020-02-19,22,Female,Hazardous,Accepted,251609.59059519775,Musculoskeletal,Neck Disorder,,3 months,To Age 70,Own Occupation
+TPD-000024,POL-008085,2018-10-20,59,Male,Homemaker,Accepted,751989.5852558385,Cardiovascular,Hypertension,,3 months,To Age 65,Own Occupation
+TPD-000025,POL-021006,2020-07-03,58,Female,Hazardous,Accepted,224316.8142357888,Musculoskeletal,Spinal Disorder,,12 months,To Age 60,Own Occupation
+TPD-000026,POL-020458,2019-11-15,58,Male,Blue Collar,Accepted,227262.4781294367,Injury/Accident,Head Injury,,6 months,5 Years,Activities of Daily Living
+TPD-000027,POL-021040,2016-06-26,46,Male,Blue Collar,Accepted,662259.5545037177,Cancer,Colorectal Cancer,,3 months,To Age 60,Activities of Daily Living
+TPD-000028,POL-018434,2021-05-06,57,Male,Blue Collar,Accepted,246846.06472865713,Cancer,Melanoma,,3 months,2 Years,Activities of Daily Living
+TPD-000029,POL-022086,2024-06-07,47,Male,Professional,Accepted,253310.51646010563,Musculoskeletal,Back Disorder,,6 months,5 Years,Own Occupation
+TPD-000030,POL-022379,2022-11-21,61,Female,Homemaker,Accepted,442411.7771765371,Injury/Accident,Fracture,,12 months,2 Years,Activities of Daily Living
+TPD-000031,POL-008154,2024-09-13,44,Male,Blue Collar,Accepted,163978.7004148627,Mental Health,Anxiety,,6 months,5 Years,Activities of Daily Living
+TPD-000032,POL-012232,2016-10-28,19,Female,White Collar,Accepted,217367.48997817832,Musculoskeletal,Back Disorder,,3 months,5 Years,Activities of Daily Living
+TPD-000033,POL-009384,2022-04-07,58,Male,White Collar,Accepted,241671.55212901515,Mental Health,Stress-Related,,6 months,5 Years,Own Occupation
+TPD-000034,POL-009073,2022-11-16,38,Female,Light Manual,Accepted,448534.52943049034,Musculoskeletal,Neck Disorder,,12 months,2 Years,Activities of Daily Living
+TPD-000035,POL-024734,2023-09-04,47,Male,White Collar,Accepted,215493.18629803215,Mental Health,Depression,,12 months,To Age 70,Activities of Daily Living
+TPD-000036,POL-013746,2022-07-19,49,Female,White Collar,Declined,333252.02676363365,Other,Other,Pre-existing Condition,6 months,To Age 60,Any Occupation
+TPD-000037,POL-008778,2024-01-15,60,Male,Blue Collar,Accepted,391831.2155739044,Cancer,Breast Cancer,,12 months,5 Years,Activities of Daily Living
+TPD-000038,POL-007343,2021-12-09,59,Female,Heavy Manual,Accepted,225157.66427894906,Cancer,Melanoma,,3 months,To Age 60,Own Occupation
+TPD-000039,POL-026407,2020-02-14,41,Male,Heavy Manual,Accepted,178279.73830278817,Cancer,Colorectal Cancer,,3 months,To Age 60,Own Occupation
+TPD-000040,POL-028878,2021-06-11,56,Female,White Collar,Accepted,592093.8076183624,Mental Health,PTSD,,12 months,To Age 70,Any Occupation
+TPD-000041,POL-013830,2019-08-01,46,Male,Blue Collar,Accepted,881991.7208731764,Cardiovascular,Cardiomyopathy,,3 months,2 Years,Activities of Daily Living
+TPD-000042,POL-010574,2019-10-06,48,Male,Light Manual,Accepted,335621.107670225,Mental Health,Stress-Related,,12 months,To Age 65,Own Occupation
+TPD-000043,POL-021752,2019-09-04,32,Male,Hazardous,Declined,381215.3368469832,Cancer,Prostate Cancer,Insufficient Medical Evidence,12 months,5 Years,Any Occupation
+TPD-000044,POL-005640,2021-08-26,51,Female,Homemaker,Accepted,667292.6548073366,Injury/Accident,Head Injury,,6 months,5 Years,Activities of Daily Living
+TPD-000045,POL-007781,2020-07-16,42,Female,Blue Collar,Accepted,389715.5558470086,Neurological,Parkinson's Disease,,12 months,To Age 60,Any Occupation
+TPD-000046,POL-015583,2017-11-14,34,Female,Professional,Accepted,169234.5796936001,Musculoskeletal,Neck Disorder,,12 months,5 Years,Own Occupation
+TPD-000047,POL-001517,2016-10-05,51,Male,Blue Collar,Accepted,336598.2528678408,Injury/Accident,Head Injury,,6 months,5 Years,Any Occupation
+TPD-000048,POL-017448,2018-06-28,50,Male,Professional,Accepted,639103.3920059913,Other,Infectious Disease,,12 months,2 Years,Own Occupation
+TPD-000049,POL-016382,2016-06-15,49,Male,Light Manual,Accepted,239416.49456983458,Other,Infectious Disease,,3 months,5 Years,Own Occupation
+TPD-000050,POL-025466,2020-03-20,59,Male,Heavy Manual,Accepted,379498.7408086352,Cardiovascular,Stroke,,3 months,To Age 70,Own Occupation
+TPD-000051,POL-011694,2021-03-10,57,Male,Light Manual,Accepted,174484.31264441085,Cancer,Colorectal Cancer,,3 months,2 Years,Own Occupation
+TPD-000052,POL-028201,2021-07-04,36,Male,Professional,Accepted,106167.03880188159,Mental Health,Stress-Related,,3 months,2 Years,Activities of Daily Living
+TPD-000053,POL-008121,2019-07-12,54,Male,Blue Collar,Accepted,269535.85328530957,Other,Other,,12 months,To Age 65,Own Occupation
+TPD-000054,POL-029879,2023-06-08,48,Male,Heavy Manual,Accepted,263550.2193296613,Other,Other,,6 months,To Age 65,Activities of Daily Living
+TPD-000055,POL-002903,2020-08-17,52,Female,White Collar,Accepted,201824.93701543877,Mental Health,Stress-Related,,12 months,To Age 65,Activities of Daily Living
+TPD-000056,POL-019060,2023-09-11,45,Male,Blue Collar,Declined,255233.49420871865,Mental Health,Depression,Pre-existing Condition,12 months,To Age 65,Any Occupation
+TPD-000057,POL-005414,2019-04-13,23,Female,White Collar,Accepted,190878.0947055637,Musculoskeletal,Spinal Disorder,,12 months,5 Years,Own Occupation
+TPD-000058,POL-019011,2017-12-11,53,Male,Professional,Accepted,537580.9581305059,Mental Health,Stress-Related,,6 months,2 Years,Any Occupation
+TPD-000059,POL-014029,2016-05-16,51,Male,Professional,Accepted,1290688.3962918606,Injury/Accident,Burn,,12 months,2 Years,Any Occupation
+TPD-000060,POL-025143,2023-09-22,51,Female,Homemaker,Withdrawn,142926.6536998639,Cancer,Lung Cancer,,3 months,2 Years,Own Occupation
+TPD-000061,POL-015014,2018-06-20,45,Male,White Collar,Accepted,420170.58781286556,Cancer,Colorectal Cancer,,6 months,5 Years,Any Occupation
+TPD-000062,POL-018575,2021-06-15,60,Male,White Collar,Accepted,188177.63174600276,Other,Other,,6 months,2 Years,Any Occupation
+TPD-000063,POL-005172,2020-02-05,55,Male,Light Manual,Accepted,762294.4322381153,Mental Health,Anxiety,,3 months,5 Years,Activities of Daily Living
+TPD-000064,POL-007508,2024-03-06,46,Male,Blue Collar,Accepted,266723.15357477637,Cancer,Breast Cancer,,6 months,To Age 60,Own Occupation
+TPD-000065,POL-013761,2017-07-17,43,Male,White Collar,Accepted,239115.45338093248,Injury/Accident,Burn,,12 months,To Age 70,Own Occupation
+TPD-000066,POL-008159,2022-08-28,52,Female,Light Manual,Accepted,207709.58632812955,Mental Health,PTSD,,6 months,2 Years,Own Occupation
+TPD-000067,POL-024886,2023-06-02,56,Male,Heavy Manual,Accepted,524413.8557888648,Cardiovascular,Valvular Disease,,12 months,To Age 70,Activities of Daily Living
+TPD-000068,POL-020756,2022-02-17,46,Female,White Collar,Accepted,667761.8984892047,Musculoskeletal,Arthritis,,3 months,To Age 65,Own Occupation
+TPD-000069,POL-005596,2021-05-16,54,Male,White Collar,Declined,470978.8102125484,Cancer,Prostate Cancer,Waiting Period Not Met,6 months,To Age 70,Any Occupation
+TPD-000070,POL-027454,2016-06-17,26,Male,Blue Collar,Accepted,434441.5923747707,Cancer,Colorectal Cancer,,6 months,5 Years,Activities of Daily Living
+TPD-000071,POL-022004,2020-10-28,47,Female,Heavy Manual,Accepted,281705.01978741796,Cancer,Other Cancer,,12 months,To Age 70,Own Occupation
+TPD-000072,POL-002356,2022-02-11,44,Female,White Collar,Accepted,783675.3994241836,Musculoskeletal,Neck Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000073,POL-011225,2024-09-10,64,Female,Heavy Manual,Accepted,663610.1849460844,Musculoskeletal,Neck Disorder,,12 months,2 Years,Activities of Daily Living
+TPD-000074,POL-020443,2021-12-04,29,Male,Light Manual,Accepted,543027.2495596628,Mental Health,PTSD,,12 months,5 Years,Own Occupation
+TPD-000075,POL-003903,2024-09-11,65,Male,Heavy Manual,Pending,451613.8339701764,Cardiovascular,Hypertension,,12 months,5 Years,Activities of Daily Living
+TPD-000076,POL-007822,2020-06-29,27,Female,Light Manual,Accepted,217596.84143780146,Mental Health,PTSD,,12 months,2 Years,Activities of Daily Living
+TPD-000077,POL-014789,2019-12-28,23,Female,Homemaker,Pending,588530.951826015,Mental Health,PTSD,,12 months,To Age 65,Any Occupation
+TPD-000078,POL-027028,2019-12-09,55,Male,White Collar,Accepted,987382.363377228,Cancer,Breast Cancer,,12 months,5 Years,Activities of Daily Living
+TPD-000079,POL-026826,2019-03-16,27,Male,Hazardous,Declined,196866.10723088714,Cancer,Breast Cancer,Insufficient Medical Evidence,12 months,To Age 60,Activities of Daily Living
+TPD-000080,POL-015280,2023-11-15,51,Male,White Collar,Accepted,354764.08805985213,Musculoskeletal,Joint Disorder,,12 months,5 Years,Own Occupation
+TPD-000081,POL-003187,2020-02-06,21,Female,Light Manual,Accepted,434442.69806961325,Cancer,Colorectal Cancer,,6 months,2 Years,Activities of Daily Living
+TPD-000082,POL-018450,2021-12-17,59,Male,Blue Collar,Accepted,449863.44308773626,Cancer,Melanoma,,12 months,To Age 65,Activities of Daily Living
+TPD-000083,POL-029778,2023-01-04,45,Female,Light Manual,Accepted,587041.7945008855,Mental Health,Anxiety,,12 months,To Age 70,Own Occupation
+TPD-000084,POL-004563,2022-08-22,34,Female,Light Manual,Accepted,399516.8417834663,Neurological,Epilepsy,,12 months,To Age 60,Any Occupation
+TPD-000085,POL-024466,2022-10-28,55,Male,Blue Collar,Accepted,367227.834140455,Musculoskeletal,Back Disorder,,6 months,2 Years,Any Occupation
+TPD-000086,POL-013935,2020-02-09,32,Male,Light Manual,Accepted,344163.8157353624,Musculoskeletal,Joint Disorder,,3 months,To Age 60,Activities of Daily Living
+TPD-000087,POL-021006,2019-01-31,56,Female,Hazardous,Accepted,224316.8142357888,Musculoskeletal,Back Disorder,,6 months,5 Years,Own Occupation
+TPD-000088,POL-000230,2023-01-26,56,Male,Heavy Manual,Accepted,100000.0,Mental Health,Adjustment Disorder,,12 months,To Age 60,Activities of Daily Living
+TPD-000089,POL-004558,2023-12-10,37,Male,Professional,Accepted,560911.6815615336,Cancer,Lung Cancer,,12 months,5 Years,Own Occupation
+TPD-000090,POL-011448,2024-05-19,36,Male,Heavy Manual,Accepted,565085.5248355557,Musculoskeletal,Back Disorder,,3 months,To Age 60,Own Occupation
+TPD-000091,POL-024158,2018-05-09,40,Male,Professional,Accepted,513184.01636028395,Cancer,Melanoma,,12 months,To Age 65,Activities of Daily Living
+TPD-000092,POL-004551,2024-06-20,59,Male,Homemaker,Accepted,483773.7905761966,Cancer,Prostate Cancer,,3 months,2 Years,Activities of Daily Living
+TPD-000093,POL-005043,2020-05-25,56,Male,Light Manual,Accepted,256165.96835956525,Musculoskeletal,Joint Disorder,,12 months,5 Years,Own Occupation
+TPD-000094,POL-027712,2024-09-18,36,Female,White Collar,Declined,451382.367763997,Cancer,Colorectal Cancer,Not Under Definition,6 months,5 Years,Any Occupation
+TPD-000095,POL-016770,2023-04-06,49,Male,Blue Collar,Accepted,249466.20980723278,Musculoskeletal,Arthritis,,3 months,2 Years,Activities of Daily Living
+TPD-000096,POL-028215,2024-04-06,33,Male,White Collar,Pending,372686.0421653473,Mental Health,Anxiety,,6 months,5 Years,Activities of Daily Living
+TPD-000097,POL-005366,2017-12-25,46,Female,Hazardous,Accepted,167951.50995458767,Musculoskeletal,Arthritis,,3 months,5 Years,Any Occupation
+TPD-000098,POL-027034,2024-12-14,61,Male,Blue Collar,Accepted,148937.42932817648,Musculoskeletal,Spinal Disorder,,6 months,2 Years,Any Occupation
+TPD-000099,POL-029395,2018-05-31,26,Female,Light Manual,Accepted,315283.01763823273,Musculoskeletal,Neck Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000100,POL-011535,2019-05-30,56,Female,Professional,Accepted,249791.5218052626,Cancer,Melanoma,,6 months,2 Years,Any Occupation
+TPD-000101,POL-012284,2017-12-03,53,Female,Blue Collar,Accepted,372940.7095975518,Other,Infectious Disease,,3 months,5 Years,Own Occupation
+TPD-000102,POL-016804,2021-07-31,30,Male,Blue Collar,Accepted,330772.1302519267,Musculoskeletal,Arthritis,,6 months,To Age 70,Activities of Daily Living
+TPD-000103,POL-022773,2018-09-05,52,Male,White Collar,Accepted,883846.2747876114,Cardiovascular,Cardiomyopathy,,12 months,2 Years,Activities of Daily Living
+TPD-000104,POL-015991,2022-07-03,32,Female,White Collar,Accepted,995277.6125437842,Cancer,Breast Cancer,,12 months,5 Years,Own Occupation
+TPD-000105,POL-025958,2018-05-28,59,Female,Light Manual,Accepted,143606.84531488398,Musculoskeletal,Arthritis,,6 months,2 Years,Own Occupation
+TPD-000106,POL-009035,2020-09-11,53,Female,Heavy Manual,Accepted,296331.368201811,Cancer,Other Cancer,,12 months,To Age 70,Any Occupation
+TPD-000107,POL-020982,2018-06-25,42,Male,Blue Collar,Accepted,205431.63395822066,Mental Health,Anxiety,,3 months,To Age 70,Activities of Daily Living
+TPD-000108,POL-006027,2017-03-07,46,Female,Professional,Accepted,623350.8471612334,Musculoskeletal,Spinal Disorder,,3 months,5 Years,Own Occupation
+TPD-000109,POL-007725,2024-09-09,64,Male,Blue Collar,Accepted,341280.15996012086,Mental Health,Anxiety,,3 months,2 Years,Own Occupation
+TPD-000110,POL-006895,2024-12-07,33,Male,Heavy Manual,Accepted,289494.28165278636,Cardiovascular,Valvular Disease,,3 months,To Age 65,Activities of Daily Living
+TPD-000111,POL-026776,2016-04-02,42,Male,Light Manual,Accepted,704471.6692078875,Cancer,Prostate Cancer,,3 months,To Age 60,Any Occupation
+TPD-000112,POL-002609,2022-09-01,44,Male,Homemaker,Accepted,273688.4600585779,Mental Health,PTSD,,12 months,2 Years,Activities of Daily Living
+TPD-000113,POL-002434,2021-11-19,53,Male,Blue Collar,Accepted,206633.30013772656,Cancer,Lung Cancer,,3 months,To Age 70,Any Occupation
+TPD-000114,POL-023494,2016-02-08,52,Female,White Collar,Accepted,368479.2366564503,Mental Health,Stress-Related,,3 months,To Age 60,Any Occupation
+TPD-000115,POL-027567,2020-09-05,61,Male,Light Manual,Pending,441969.6020290408,Musculoskeletal,Arthritis,,12 months,2 Years,Activities of Daily Living
+TPD-000116,POL-003783,2015-03-17,21,Male,Homemaker,Accepted,317290.30704164965,Neurological,Motor Neurone Disease,,3 months,2 Years,Activities of Daily Living
+TPD-000117,POL-001698,2016-06-12,47,Female,White Collar,Accepted,615818.8325376897,Mental Health,Depression,,6 months,5 Years,Activities of Daily Living
+TPD-000118,POL-022760,2020-12-02,61,Male,Light Manual,Accepted,336024.15718021395,Cancer,Colorectal Cancer,,6 months,2 Years,Own Occupation
+TPD-000119,POL-020191,2018-07-06,49,Male,Heavy Manual,Accepted,430719.6469433052,Musculoskeletal,Spinal Disorder,,3 months,5 Years,Own Occupation
+TPD-000120,POL-018075,2023-08-03,62,Female,Blue Collar,Accepted,315903.1924031177,Mental Health,Adjustment Disorder,,6 months,To Age 60,Own Occupation
+TPD-000121,POL-028494,2023-04-21,52,Male,Heavy Manual,Accepted,264325.7702108763,Cancer,Prostate Cancer,,6 months,To Age 60,Own Occupation
+TPD-000122,POL-013764,2019-09-08,52,Female,Light Manual,Accepted,329619.08486883,Cancer,Lung Cancer,,3 months,5 Years,Own Occupation
+TPD-000123,POL-018410,2022-01-18,42,Male,Hazardous,Accepted,446844.49002540676,Cancer,Breast Cancer,,6 months,To Age 65,Any Occupation
+TPD-000124,POL-003647,2018-02-23,32,Female,Heavy Manual,Accepted,293475.88879427937,Mental Health,Stress-Related,,12 months,To Age 60,Own Occupation
+TPD-000125,POL-006652,2018-02-02,50,Male,White Collar,Accepted,485760.4118493587,Mental Health,Depression,,3 months,To Age 65,Any Occupation
+TPD-000126,POL-013613,2020-07-19,58,Male,White Collar,Accepted,631189.4519249197,Cancer,Other Cancer,,12 months,2 Years,Own Occupation
+TPD-000127,POL-019209,2021-02-19,39,Female,White Collar,Accepted,189668.76092110778,Musculoskeletal,Joint Disorder,,6 months,2 Years,Any Occupation
+TPD-000128,POL-013841,2023-03-27,63,Female,White Collar,Accepted,260855.24174972103,Musculoskeletal,Joint Disorder,,3 months,To Age 70,Any Occupation
+TPD-000129,POL-005611,2021-04-30,35,Male,Light Manual,Declined,940036.762638837,Cardiovascular,Valvular Disease,Pre-existing Condition,12 months,2 Years,Own Occupation
+TPD-000130,POL-010700,2018-06-27,39,Male,White Collar,Accepted,809742.8317532481,Mental Health,PTSD,,12 months,To Age 60,Own Occupation
+TPD-000131,POL-016481,2020-01-31,59,Female,White Collar,Accepted,500347.6053586153,Musculoskeletal,Back Disorder,,3 months,To Age 65,Own Occupation
+TPD-000132,POL-018089,2022-02-12,37,Male,Heavy Manual,Accepted,628253.4882683278,Mental Health,Anxiety,,12 months,2 Years,Any Occupation
+TPD-000133,POL-012683,2018-05-06,50,Female,Homemaker,Accepted,528067.4690992135,Mental Health,Depression,,12 months,To Age 60,Activities of Daily Living
+TPD-000134,POL-028788,2018-03-13,20,Male,Professional,Accepted,452325.7922472585,Cardiovascular,Stroke,,3 months,2 Years,Any Occupation
+TPD-000135,POL-018336,2019-05-17,39,Female,Blue Collar,Accepted,487560.34230689786,Cancer,Lung Cancer,,6 months,To Age 65,Own Occupation
+TPD-000136,POL-019516,2017-08-11,27,Female,Light Manual,Accepted,226778.85555080467,Cardiovascular,Cardiomyopathy,,3 months,2 Years,Any Occupation
+TPD-000137,POL-012012,2017-10-12,58,Female,White Collar,Accepted,277817.48321730417,Mental Health,Stress-Related,,3 months,To Age 65,Any Occupation
+TPD-000138,POL-007713,2021-01-27,38,Male,Blue Collar,Accepted,789420.4320502038,Mental Health,Depression,,3 months,To Age 60,Any Occupation
+TPD-000139,POL-025098,2022-01-31,43,Female,White Collar,Accepted,586696.3900737368,Mental Health,Anxiety,,12 months,To Age 65,Activities of Daily Living
+TPD-000140,POL-017563,2019-04-16,48,Male,Professional,Accepted,170131.13022683235,Mental Health,PTSD,,6 months,To Age 70,Any Occupation
+TPD-000141,POL-021502,2017-01-12,42,Female,Heavy Manual,Accepted,467931.601026491,Cardiovascular,Stroke,,3 months,2 Years,Any Occupation
+TPD-000142,POL-002773,2021-02-22,33,Male,Blue Collar,Pending,237449.23276608204,Musculoskeletal,Spinal Disorder,,3 months,2 Years,Any Occupation
+TPD-000143,POL-005006,2023-09-19,49,Male,White Collar,Accepted,283333.2370105032,Musculoskeletal,Back Disorder,,6 months,2 Years,Any Occupation
+TPD-000144,POL-025772,2024-09-21,61,Female,Light Manual,Declined,506276.7953912009,Mental Health,Anxiety,Not Totally Disabled,12 months,5 Years,Own Occupation
+TPD-000145,POL-019688,2021-02-09,55,Female,Light Manual,Accepted,295715.47916501126,Other,Endocrine,,3 months,2 Years,Activities of Daily Living
+TPD-000146,POL-012454,2021-05-13,49,Female,White Collar,Accepted,359378.3460938649,Neurological,Neuropathy,,12 months,To Age 60,Own Occupation
+TPD-000147,POL-021006,2017-11-03,55,Female,Hazardous,Accepted,224316.8142357888,Cancer,Other Cancer,,6 months,5 Years,Any Occupation
+TPD-000148,POL-009316,2015-10-09,48,Male,Light Manual,Withdrawn,513473.33592219505,Musculoskeletal,Back Disorder,,12 months,To Age 70,Own Occupation
+TPD-000149,POL-017656,2016-11-21,51,Male,White Collar,Declined,511198.85675841395,Cancer,Melanoma,Exclusion Applied,3 months,To Age 65,Activities of Daily Living
+TPD-000150,POL-024311,2021-03-22,35,Male,Light Manual,Accepted,223409.60997078012,Cancer,Breast Cancer,,3 months,To Age 70,Any Occupation
+TPD-000151,POL-009297,2015-02-03,45,Female,Blue Collar,Accepted,740158.2346997022,Other,Endocrine,,3 months,2 Years,Activities of Daily Living
+TPD-000152,POL-016220,2017-01-31,37,Female,White Collar,Accepted,272239.0923474209,Cardiovascular,Hypertension,,3 months,5 Years,Own Occupation
+TPD-000153,POL-020199,2018-04-26,27,Female,Professional,Accepted,635431.0032632762,Neurological,Multiple Sclerosis,,3 months,To Age 70,Any Occupation
+TPD-000154,POL-005086,2019-12-20,42,Male,Heavy Manual,Accepted,804261.4039054083,Cancer,Lung Cancer,,6 months,2 Years,Activities of Daily Living
+TPD-000155,POL-001915,2022-12-30,54,Female,White Collar,Accepted,339239.4134610062,Musculoskeletal,Neck Disorder,,3 months,To Age 60,Any Occupation
+TPD-000156,POL-008637,2022-10-24,58,Female,Blue Collar,Declined,210531.10526835293,Neurological,Multiple Sclerosis,Not Permanently Disabled,3 months,To Age 70,Any Occupation
+TPD-000157,POL-016031,2020-02-12,59,Female,Heavy Manual,Accepted,296553.38963835285,Cancer,Colorectal Cancer,,6 months,2 Years,Own Occupation
+TPD-000158,POL-021123,2018-12-13,48,Male,Professional,Accepted,664396.8317015544,Neurological,Epilepsy,,3 months,To Age 70,Own Occupation
+TPD-000159,POL-004842,2021-09-23,61,Female,Blue Collar,Accepted,480531.84150825214,Cancer,Other Cancer,,3 months,2 Years,Own Occupation
+TPD-000160,POL-012556,2024-11-29,63,Male,Professional,Accepted,2170264.476546295,Cancer,Prostate Cancer,,3 months,2 Years,Activities of Daily Living
+TPD-000161,POL-026730,2022-09-09,27,Male,Hazardous,Accepted,229723.76232321013,Mental Health,Adjustment Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000162,POL-004501,2024-07-12,64,Male,Blue Collar,Accepted,208274.2394421955,Musculoskeletal,Spinal Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000163,POL-024113,2015-10-27,53,Female,Heavy Manual,Accepted,370814.98017321824,Cardiovascular,Hypertension,,12 months,To Age 60,Own Occupation
+TPD-000164,POL-009404,2018-05-17,36,Female,Professional,Accepted,545177.5261326286,Mental Health,Anxiety,,6 months,To Age 70,Activities of Daily Living
+TPD-000165,POL-015745,2017-04-12,48,Male,Light Manual,Accepted,775848.7992713017,Musculoskeletal,Joint Disorder,,12 months,To Age 60,Any Occupation
+TPD-000166,POL-024141,2015-08-30,29,Female,Professional,Accepted,204572.92697983966,Musculoskeletal,Neck Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000167,POL-004904,2020-03-08,58,Female,Heavy Manual,Declined,635437.8507342541,Musculoskeletal,Neck Disorder,Waiting Period Not Met,3 months,5 Years,Own Occupation
+TPD-000168,POL-029190,2019-09-07,44,Female,White Collar,Accepted,464586.1834332371,Mental Health,Depression,,3 months,To Age 65,Own Occupation
+TPD-000169,POL-020244,2018-08-17,54,Female,Hazardous,Accepted,234927.23722095348,Musculoskeletal,Neck Disorder,,6 months,2 Years,Any Occupation
+TPD-000170,POL-012819,2021-04-22,55,Male,Blue Collar,Accepted,430254.33062385593,Musculoskeletal,Neck Disorder,,6 months,To Age 70,Activities of Daily Living
+TPD-000171,POL-001097,2016-12-30,55,Male,White Collar,Accepted,453614.4759960583,Mental Health,Stress-Related,,3 months,2 Years,Any Occupation
+TPD-000172,POL-004628,2017-02-09,53,Male,Light Manual,Accepted,313910.63432204246,Cancer,Colorectal Cancer,,3 months,To Age 70,Any Occupation
+TPD-000173,POL-008218,2018-02-02,58,Female,Heavy Manual,Accepted,308098.09542521584,Cardiovascular,Heart Disease,,6 months,To Age 60,Own Occupation
+TPD-000174,POL-020849,2021-11-06,53,Female,Heavy Manual,Accepted,322984.32165858336,Mental Health,Anxiety,,6 months,To Age 70,Own Occupation
+TPD-000175,POL-026070,2021-04-17,40,Male,White Collar,Accepted,693781.4552824764,Injury/Accident,Burn,,3 months,To Age 70,Own Occupation
+TPD-000176,POL-006316,2024-03-09,61,Female,White Collar,Withdrawn,100000.0,Cardiovascular,Hypertension,,3 months,To Age 60,Any Occupation
+TPD-000177,POL-025188,2023-08-10,53,Male,Blue Collar,Declined,807882.569304453,Musculoskeletal,Arthritis,Fraud,12 months,To Age 60,Any Occupation
+TPD-000178,POL-020658,2021-03-07,39,Female,White Collar,Accepted,346908.08237519884,Musculoskeletal,Back Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000179,POL-005054,2017-11-07,58,Male,Heavy Manual,Accepted,239464.02649704326,Cancer,Other Cancer,,3 months,To Age 65,Own Occupation
+TPD-000180,POL-008024,2015-11-09,50,Male,White Collar,Declined,326915.93974743085,Cancer,Melanoma,Not Permanently Disabled,3 months,To Age 65,Own Occupation
+TPD-000181,POL-012517,2019-07-03,57,Male,White Collar,Accepted,435307.08005475905,Cancer,Colorectal Cancer,,12 months,To Age 60,Own Occupation
+TPD-000182,POL-020356,2018-06-07,57,Female,Professional,Accepted,543067.6717423478,Mental Health,Stress-Related,,12 months,5 Years,Activities of Daily Living
+TPD-000183,POL-016976,2024-12-24,59,Female,Blue Collar,Accepted,294212.93687032827,Mental Health,PTSD,,3 months,To Age 65,Activities of Daily Living
+TPD-000184,POL-007390,2016-09-28,49,Female,Heavy Manual,Accepted,622550.3094131884,Musculoskeletal,Spinal Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000185,POL-026315,2023-06-28,37,Female,Heavy Manual,Accepted,472319.41019060824,Cancer,Colorectal Cancer,,6 months,To Age 60,Any Occupation
+TPD-000186,POL-013609,2021-07-02,48,Female,Hazardous,Accepted,567711.9250198392,Cardiovascular,Heart Disease,,6 months,5 Years,Any Occupation
+TPD-000187,POL-020729,2021-05-21,56,Female,Blue Collar,Accepted,204602.71835974118,Cardiovascular,Hypertension,,3 months,2 Years,Any Occupation
+TPD-000188,POL-028442,2020-08-23,44,Male,Blue Collar,Accepted,904005.3609949984,Cancer,Lung Cancer,,3 months,To Age 70,Own Occupation
+TPD-000189,POL-005683,2024-05-24,56,Female,Light Manual,Declined,144578.92393886542,Cancer,Other Cancer,Waiting Period Not Met,3 months,To Age 60,Activities of Daily Living
+TPD-000190,POL-002211,2018-12-29,54,Female,White Collar,Accepted,578168.9994582342,Mental Health,Anxiety,,12 months,To Age 70,Own Occupation
+TPD-000191,POL-016019,2023-06-26,49,Male,Professional,Accepted,855900.1958100478,Other,Other,,3 months,To Age 60,Activities of Daily Living
+TPD-000192,POL-009838,2021-05-28,52,Female,Blue Collar,Accepted,247936.69804932247,Cancer,Colorectal Cancer,,3 months,To Age 65,Own Occupation
+TPD-000193,POL-018664,2019-03-16,46,Female,Blue Collar,Accepted,323439.99193946895,Cardiovascular,Heart Disease,,6 months,To Age 60,Own Occupation
+TPD-000194,POL-027554,2023-08-27,53,Female,Blue Collar,Accepted,532401.7302907308,Mental Health,Anxiety,,12 months,To Age 60,Activities of Daily Living
+TPD-000195,POL-003149,2020-04-09,23,Male,Hazardous,Accepted,304207.82670951297,Mental Health,Stress-Related,,3 months,To Age 70,Own Occupation
+TPD-000196,POL-025273,2020-05-30,56,Male,Light Manual,Declined,356766.0167056373,Musculoskeletal,Joint Disorder,Policy Lapsed,3 months,To Age 65,Activities of Daily Living
+TPD-000197,POL-015859,2019-01-03,51,Female,Hazardous,Declined,316472.7974862355,Mental Health,Anxiety,Pre-existing Condition,3 months,To Age 65,Own Occupation
+TPD-000198,POL-012164,2018-11-08,57,Male,Heavy Manual,Accepted,222697.1327604676,Cancer,Lung Cancer,,3 months,To Age 60,Own Occupation
+TPD-000199,POL-018192,2021-06-01,45,Male,White Collar,Accepted,725955.8112406811,Cancer,Lung Cancer,,6 months,To Age 65,Any Occupation
+TPD-000200,POL-006675,2020-11-25,24,Male,White Collar,Accepted,1347554.4915573746,Injury/Accident,Burn,,6 months,2 Years,Activities of Daily Living
+TPD-000201,POL-009226,2017-08-29,48,Female,Light Manual,Accepted,379369.32935577526,Mental Health,PTSD,,12 months,To Age 60,Any Occupation
+TPD-000202,POL-010972,2023-02-17,40,Male,Blue Collar,Accepted,271132.4681639897,Neurological,Epilepsy,,6 months,To Age 65,Activities of Daily Living
+TPD-000203,POL-026367,2021-12-11,59,Male,White Collar,Accepted,1213902.2155751847,Cancer,Colorectal Cancer,,3 months,To Age 60,Activities of Daily Living
+TPD-000204,POL-000030,2021-10-29,41,Female,Homemaker,Declined,236651.1006791812,Musculoskeletal,Spinal Disorder,Waiting Period Not Met,6 months,2 Years,Activities of Daily Living
+TPD-000205,POL-017454,2021-12-24,39,Female,Light Manual,Accepted,383860.6831537968,Musculoskeletal,Spinal Disorder,,6 months,2 Years,Any Occupation
+TPD-000206,POL-015808,2017-10-17,36,Female,Hazardous,Accepted,252014.34944277428,Musculoskeletal,Back Disorder,,3 months,To Age 65,Own Occupation
+TPD-000207,POL-010747,2021-06-02,34,Male,Blue Collar,Accepted,317915.6665175906,Cancer,Lung Cancer,,12 months,To Age 60,Any Occupation
+TPD-000208,POL-009206,2015-05-27,54,Female,Light Manual,Accepted,360667.78039535636,Cancer,Prostate Cancer,,3 months,5 Years,Activities of Daily Living
+TPD-000209,POL-006401,2018-01-05,33,Female,Heavy Manual,Accepted,554590.8662950126,Mental Health,Stress-Related,,3 months,To Age 70,Activities of Daily Living
+TPD-000210,POL-023484,2024-11-25,60,Male,Light Manual,Accepted,1072694.724064258,Musculoskeletal,Arthritis,,6 months,To Age 70,Own Occupation
+TPD-000211,POL-002449,2019-12-16,58,Male,Homemaker,Accepted,410563.3506467324,Cancer,Other Cancer,,12 months,To Age 60,Activities of Daily Living
+TPD-000212,POL-009509,2023-02-20,57,Male,Blue Collar,Accepted,347787.15263657086,Mental Health,Stress-Related,,12 months,2 Years,Own Occupation
+TPD-000213,POL-020717,2018-06-07,34,Female,White Collar,Withdrawn,821219.4652858288,Neurological,Motor Neurone Disease,,3 months,To Age 60,Own Occupation
+TPD-000214,POL-019085,2019-01-26,36,Female,Homemaker,Accepted,298756.0170500713,Cancer,Other Cancer,,3 months,5 Years,Activities of Daily Living
+TPD-000215,POL-018882,2022-04-04,50,Male,Hazardous,Accepted,591029.8246320883,Musculoskeletal,Arthritis,,12 months,To Age 70,Any Occupation
+TPD-000216,POL-020706,2023-06-02,61,Female,Blue Collar,Accepted,146420.52721402384,Injury/Accident,Fracture,,12 months,To Age 70,Activities of Daily Living
+TPD-000217,POL-020882,2017-06-16,57,Female,Blue Collar,Declined,332286.6761253382,Mental Health,Adjustment Disorder,Pre-existing Condition,6 months,2 Years,Own Occupation
+TPD-000218,POL-004745,2024-10-19,51,Male,Professional,Accepted,779689.8937386036,Injury/Accident,Burn,,3 months,To Age 60,Any Occupation
+TPD-000219,POL-002486,2015-01-11,46,Male,White Collar,Declined,730108.5952066196,Cardiovascular,Cardiomyopathy,Policy Lapsed,6 months,To Age 70,Any Occupation
+TPD-000220,POL-022412,2021-11-13,56,Male,White Collar,Accepted,238665.3689423546,Mental Health,PTSD,,6 months,To Age 65,Activities of Daily Living
+TPD-000221,POL-021245,2018-08-31,59,Male,White Collar,Accepted,179561.86360555908,Mental Health,Depression,,6 months,5 Years,Own Occupation
+TPD-000222,POL-001491,2024-10-02,33,Female,Blue Collar,Accepted,727875.8833908497,Mental Health,Adjustment Disorder,,6 months,To Age 60,Own Occupation
+TPD-000223,POL-023544,2020-10-19,21,Female,Blue Collar,Accepted,306526.8392797155,Cancer,Melanoma,,3 months,To Age 70,Any Occupation
+TPD-000224,POL-020728,2021-03-29,48,Male,White Collar,Withdrawn,184328.84950560462,Cardiovascular,Stroke,,12 months,2 Years,Own Occupation
+TPD-000225,POL-018023,2018-03-17,49,Male,Blue Collar,Pending,359280.71511557954,Neurological,Epilepsy,,12 months,To Age 60,Activities of Daily Living
+TPD-000226,POL-021506,2021-05-24,41,Female,White Collar,Accepted,292722.7254391206,Injury/Accident,Soft Tissue Injury,,12 months,To Age 65,Activities of Daily Living
+TPD-000227,POL-014499,2018-05-01,26,Male,Light Manual,Accepted,322107.23334956006,Musculoskeletal,Back Disorder,,3 months,To Age 65,Own Occupation
+TPD-000228,POL-023501,2017-09-07,57,Male,Heavy Manual,Accepted,249154.63010116376,Musculoskeletal,Joint Disorder,,6 months,5 Years,Own Occupation
+TPD-000229,POL-020937,2022-09-24,40,Male,Light Manual,Declined,728463.5209273358,Cardiovascular,Valvular Disease,Policy Lapsed,3 months,To Age 65,Own Occupation
+TPD-000230,POL-025645,2021-07-18,60,Male,Homemaker,Accepted,369743.6403251781,Cancer,Breast Cancer,,3 months,5 Years,Activities of Daily Living
+TPD-000231,POL-023668,2018-08-06,47,Female,Blue Collar,Accepted,129172.53351688938,Musculoskeletal,Arthritis,,6 months,To Age 60,Own Occupation
+TPD-000232,POL-012164,2022-10-20,61,Male,Heavy Manual,Accepted,222697.1327604676,Cardiovascular,Valvular Disease,,3 months,To Age 70,Any Occupation
+TPD-000233,POL-014272,2020-04-20,53,Male,Homemaker,Accepted,751917.8795734482,Mental Health,Depression,,6 months,To Age 60,Activities of Daily Living
+TPD-000234,POL-026505,2024-12-23,57,Female,White Collar,Accepted,599885.0810379485,Other,Gastrointestinal,,6 months,2 Years,Any Occupation
+TPD-000235,POL-000978,2024-04-14,59,Female,Blue Collar,Declined,548450.8387550507,Mental Health,PTSD,Fraud,6 months,To Age 60,Any Occupation
+TPD-000236,POL-029710,2021-11-14,59,Male,Heavy Manual,Accepted,159185.71525994045,Injury/Accident,Burn,,6 months,To Age 65,Own Occupation
+TPD-000237,POL-023811,2015-01-20,47,Male,White Collar,Pending,1266373.8788188354,Musculoskeletal,Spinal Disorder,,6 months,2 Years,Own Occupation
+TPD-000238,POL-008046,2023-01-14,53,Male,White Collar,Accepted,567118.9737058226,Neurological,Motor Neurone Disease,,6 months,To Age 65,Any Occupation
+TPD-000239,POL-017839,2018-05-16,36,Female,Heavy Manual,Accepted,280206.37152666604,Mental Health,PTSD,,12 months,2 Years,Any Occupation
+TPD-000240,POL-026176,2022-02-06,27,Male,White Collar,Accepted,955953.8235394144,Injury/Accident,Burn,,12 months,5 Years,Own Occupation
+TPD-000241,POL-023456,2020-09-22,30,Female,Heavy Manual,Accepted,112502.60485923229,Injury/Accident,Burn,,6 months,2 Years,Own Occupation
+TPD-000242,POL-000169,2015-05-11,50,Male,Heavy Manual,Declined,409523.27787500457,Musculoskeletal,Joint Disorder,Waiting Period Not Met,6 months,To Age 70,Own Occupation
+TPD-000243,POL-018610,2017-11-27,57,Male,Hazardous,Accepted,398290.99894820096,Mental Health,Stress-Related,,6 months,5 Years,Own Occupation
+TPD-000244,POL-013603,2021-11-03,37,Male,White Collar,Accepted,231354.53220004658,Musculoskeletal,Arthritis,,6 months,To Age 60,Own Occupation
+TPD-000245,POL-019534,2015-03-28,54,Female,Heavy Manual,Declined,905052.2518529622,Musculoskeletal,Arthritis,Not Totally Disabled,3 months,5 Years,Activities of Daily Living
+TPD-000246,POL-004074,2024-11-28,34,Female,White Collar,Accepted,285659.1167469015,Cardiovascular,Valvular Disease,,3 months,2 Years,Activities of Daily Living
+TPD-000247,POL-004685,2023-12-21,49,Male,Heavy Manual,Accepted,302026.05245036987,Musculoskeletal,Spinal Disorder,,6 months,To Age 70,Any Occupation
+TPD-000248,POL-003188,2020-06-30,48,Male,White Collar,Accepted,555723.4644192967,Mental Health,Depression,,12 months,To Age 60,Any Occupation
+TPD-000249,POL-005040,2024-10-28,59,Female,White Collar,Accepted,370145.77310751675,Mental Health,Adjustment Disorder,,6 months,To Age 70,Activities of Daily Living
+TPD-000250,POL-011448,2020-02-22,32,Male,Heavy Manual,Accepted,565085.5248355557,Musculoskeletal,Back Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000251,POL-004122,2015-04-04,49,Male,Heavy Manual,Accepted,973980.1985241886,Cancer,Melanoma,,6 months,2 Years,Any Occupation
+TPD-000252,POL-011786,2024-12-08,64,Female,Homemaker,Accepted,435024.12459326367,Mental Health,PTSD,,12 months,To Age 65,Activities of Daily Living
+TPD-000253,POL-017333,2017-03-07,54,Female,Heavy Manual,Accepted,264264.18086598045,Musculoskeletal,Back Disorder,,3 months,5 Years,Own Occupation
+TPD-000254,POL-018086,2022-02-13,49,Female,Light Manual,Declined,322605.2563830297,Mental Health,Adjustment Disorder,Policy Lapsed,6 months,To Age 60,Own Occupation
+TPD-000255,POL-027669,2022-12-17,62,Male,Blue Collar,Accepted,375237.19798003294,Neurological,Parkinson's Disease,,3 months,To Age 70,Any Occupation
+TPD-000256,POL-025839,2022-12-19,60,Male,Light Manual,Accepted,251023.57271881014,Neurological,Parkinson's Disease,,6 months,To Age 70,Own Occupation
+TPD-000257,POL-022894,2015-10-27,36,Male,Blue Collar,Declined,507886.3724157081,Mental Health,Adjustment Disorder,Waiting Period Not Met,3 months,To Age 65,Activities of Daily Living
+TPD-000258,POL-014612,2022-10-27,46,Female,Homemaker,Accepted,219375.02639900715,Cancer,Colorectal Cancer,,12 months,2 Years,Any Occupation
+TPD-000259,POL-008124,2021-06-19,44,Male,Light Manual,Accepted,512326.88639352156,Musculoskeletal,Joint Disorder,,6 months,To Age 65,Own Occupation
+TPD-000260,POL-013813,2021-03-13,61,Female,Blue Collar,Declined,176829.32462642406,Cancer,Colorectal Cancer,Non-disclosure,12 months,To Age 60,Any Occupation
+TPD-000261,POL-028325,2023-02-22,61,Female,Homemaker,Declined,374613.35312450654,Musculoskeletal,Joint Disorder,Policy Lapsed,3 months,5 Years,Own Occupation
+TPD-000262,POL-007073,2023-01-15,54,Male,Light Manual,Accepted,542446.5003638642,Musculoskeletal,Back Disorder,,3 months,5 Years,Any Occupation
+TPD-000263,POL-012775,2016-10-11,52,Female,White Collar,Accepted,487405.6624929701,Musculoskeletal,Joint Disorder,,3 months,To Age 60,Own Occupation
+TPD-000264,POL-003693,2018-07-26,54,Female,Light Manual,Accepted,283399.6433983574,Cardiovascular,Valvular Disease,,12 months,2 Years,Own Occupation
+TPD-000265,POL-008912,2019-03-06,54,Female,Homemaker,Accepted,291485.64982787345,Cardiovascular,Hypertension,,6 months,To Age 65,Activities of Daily Living
+TPD-000266,POL-015201,2018-07-16,44,Male,Blue Collar,Accepted,594322.2752444565,Cardiovascular,Cardiomyopathy,,12 months,To Age 65,Activities of Daily Living
+TPD-000267,POL-015640,2024-09-03,36,Female,Blue Collar,Accepted,296769.17006099614,Musculoskeletal,Back Disorder,,12 months,To Age 60,Any Occupation
+TPD-000268,POL-029682,2021-12-01,37,Male,White Collar,Accepted,224934.1029758196,Neurological,Parkinson's Disease,,3 months,To Age 70,Any Occupation
+TPD-000269,POL-015866,2018-10-10,39,Male,White Collar,Accepted,512617.24310246395,Injury/Accident,Soft Tissue Injury,,3 months,To Age 60,Activities of Daily Living
+TPD-000270,POL-018288,2017-11-16,27,Female,Light Manual,Pending,166198.46723822894,Cancer,Lung Cancer,,3 months,To Age 70,Any Occupation
+TPD-000271,POL-020213,2020-08-29,30,Female,Hazardous,Accepted,443080.55821045773,Cancer,Melanoma,,6 months,2 Years,Own Occupation
+TPD-000272,POL-005219,2023-11-21,63,Male,White Collar,Accepted,199380.05240889417,Cardiovascular,Stroke,,12 months,To Age 70,Own Occupation
+TPD-000273,POL-023536,2021-06-14,42,Female,Blue Collar,Accepted,183627.65531156995,Injury/Accident,Amputation,,3 months,To Age 60,Any Occupation
+TPD-000274,POL-011051,2016-09-29,56,Male,Homemaker,Accepted,581526.6112618091,Musculoskeletal,Spinal Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000275,POL-006950,2022-12-30,55,Female,Homemaker,Accepted,348611.95790872775,Cancer,Other Cancer,,12 months,To Age 70,Own Occupation
+TPD-000276,POL-027332,2016-05-01,50,Male,Light Manual,Pending,352907.87577874033,Injury/Accident,Fracture,,6 months,2 Years,Own Occupation
+TPD-000277,POL-011449,2021-02-12,53,Female,Light Manual,Accepted,268590.5917364962,Injury/Accident,Soft Tissue Injury,,12 months,2 Years,Any Occupation
+TPD-000278,POL-022752,2019-04-14,49,Male,Hazardous,Withdrawn,332392.04870549653,Cardiovascular,Cardiomyopathy,,12 months,2 Years,Any Occupation
+TPD-000279,POL-016728,2024-09-16,46,Male,Blue Collar,Declined,661986.7377464094,Cancer,Melanoma,Not Under Definition,12 months,2 Years,Activities of Daily Living
+TPD-000280,POL-003391,2024-11-09,46,Female,Light Manual,Accepted,582397.9268942518,Cancer,Lung Cancer,,3 months,To Age 70,Any Occupation
+TPD-000281,POL-014565,2024-05-27,52,Female,Light Manual,Accepted,368193.123650957,Mental Health,Stress-Related,,6 months,To Age 60,Any Occupation
+TPD-000282,POL-014648,2015-01-16,26,Female,Light Manual,Accepted,359343.1772263788,Injury/Accident,Head Injury,,12 months,To Age 60,Own Occupation
+TPD-000283,POL-020755,2024-04-30,54,Male,Blue Collar,Declined,139783.49112969724,Mental Health,Anxiety,Not Under Definition,6 months,To Age 60,Any Occupation
+TPD-000284,POL-010169,2021-12-27,62,Male,Professional,Accepted,276050.20018395485,Musculoskeletal,Back Disorder,,12 months,2 Years,Own Occupation
+TPD-000285,POL-027925,2022-04-04,55,Male,White Collar,Accepted,100000.0,Musculoskeletal,Neck Disorder,,12 months,To Age 65,Own Occupation
+TPD-000286,POL-012024,2022-07-08,46,Male,Light Manual,Accepted,392991.0456060007,Cancer,Other Cancer,,6 months,To Age 60,Own Occupation
+TPD-000287,POL-015361,2015-05-04,44,Male,Blue Collar,Accepted,314064.23953884735,Neurological,Motor Neurone Disease,,6 months,5 Years,Activities of Daily Living
+TPD-000288,POL-003307,2021-01-29,29,Male,Light Manual,Declined,426099.7097988991,Musculoskeletal,Back Disorder,Waiting Period Not Met,6 months,To Age 70,Activities of Daily Living
+TPD-000289,POL-011952,2023-11-12,61,Male,Blue Collar,Accepted,258826.34530981793,Injury/Accident,Amputation,,12 months,To Age 70,Activities of Daily Living
+TPD-000290,POL-008261,2022-04-19,46,Male,Blue Collar,Accepted,422421.8043105067,Musculoskeletal,Joint Disorder,,3 months,2 Years,Own Occupation
+TPD-000291,POL-025616,2017-07-20,56,Female,Light Manual,Accepted,933841.6022668703,Cancer,Lung Cancer,,12 months,5 Years,Activities of Daily Living
+TPD-000292,POL-014014,2023-05-15,56,Female,Light Manual,Accepted,392311.70749790606,Cancer,Colorectal Cancer,,3 months,5 Years,Activities of Daily Living
+TPD-000293,POL-026801,2015-08-19,34,Female,Heavy Manual,Accepted,195466.27004905778,Musculoskeletal,Arthritis,,12 months,To Age 60,Own Occupation
+TPD-000294,POL-025410,2016-05-17,37,Male,Homemaker,Accepted,900429.651731592,Injury/Accident,Head Injury,,3 months,2 Years,Own Occupation
+TPD-000295,POL-019423,2024-12-01,63,Male,Heavy Manual,Accepted,668755.5692734306,Mental Health,Depression,,6 months,5 Years,Activities of Daily Living
+TPD-000296,POL-011537,2022-10-26,53,Female,White Collar,Accepted,258259.93494360748,Cardiovascular,Valvular Disease,,12 months,5 Years,Own Occupation
+TPD-000297,POL-005253,2023-05-20,49,Male,Homemaker,Withdrawn,192417.26018792845,Cardiovascular,Valvular Disease,,3 months,To Age 65,Any Occupation
+TPD-000298,POL-021005,2023-02-04,37,Male,Professional,Accepted,231620.99710937688,Neurological,Multiple Sclerosis,,12 months,To Age 65,Own Occupation
+TPD-000299,POL-013938,2017-08-31,37,Female,White Collar,Accepted,506191.4223879955,Mental Health,Stress-Related,,3 months,2 Years,Activities of Daily Living
+TPD-000300,POL-000939,2019-05-13,47,Male,Heavy Manual,Accepted,348348.6357804447,Cancer,Melanoma,,12 months,To Age 65,Any Occupation
+TPD-000301,POL-017875,2023-09-03,45,Male,White Collar,Accepted,460879.699637072,Musculoskeletal,Back Disorder,,6 months,To Age 60,Any Occupation
+TPD-000302,POL-008718,2024-04-21,42,Male,Hazardous,Accepted,109491.9251210948,Cancer,Colorectal Cancer,,12 months,To Age 60,Own Occupation
+TPD-000303,POL-016059,2019-06-11,55,Female,White Collar,Accepted,232917.2906920282,Musculoskeletal,Spinal Disorder,,12 months,2 Years,Any Occupation
+TPD-000304,POL-003900,2020-03-31,54,Male,White Collar,Accepted,570256.8429751759,Musculoskeletal,Spinal Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000305,POL-011810,2019-07-01,57,Male,Blue Collar,Accepted,423695.96039399965,Musculoskeletal,Joint Disorder,,12 months,2 Years,Own Occupation
+TPD-000306,POL-018531,2018-09-10,52,Female,White Collar,Accepted,186397.70044967948,Musculoskeletal,Joint Disorder,,6 months,2 Years,Activities of Daily Living
+TPD-000307,POL-023002,2022-12-03,35,Female,Light Manual,Accepted,820142.3601559127,Musculoskeletal,Back Disorder,,12 months,To Age 65,Any Occupation
+TPD-000308,POL-000700,2019-12-02,56,Male,Blue Collar,Accepted,292908.59043597756,Cardiovascular,Hypertension,,12 months,To Age 70,Any Occupation
+TPD-000309,POL-024627,2015-12-03,56,Male,Light Manual,Accepted,253287.1423447743,Mental Health,Stress-Related,,12 months,2 Years,Activities of Daily Living
+TPD-000310,POL-020476,2020-05-26,54,Female,Light Manual,Accepted,190715.53107744138,Injury/Accident,Burn,,12 months,2 Years,Own Occupation
+TPD-000311,POL-025636,2023-12-17,49,Male,White Collar,Accepted,1081872.8493814243,Musculoskeletal,Back Disorder,,6 months,To Age 60,Own Occupation
+TPD-000312,POL-011128,2017-05-20,49,Male,White Collar,Accepted,334849.25064571726,Cardiovascular,Cardiomyopathy,,12 months,To Age 60,Any Occupation
+TPD-000313,POL-008532,2024-09-01,60,Female,White Collar,Accepted,585377.150141261,Neurological,Neuropathy,,12 months,2 Years,Own Occupation
+TPD-000314,POL-022395,2020-07-26,42,Female,White Collar,Accepted,262020.60346752472,Cancer,Lung Cancer,,3 months,To Age 65,Activities of Daily Living
+TPD-000315,POL-003255,2022-05-18,58,Male,White Collar,Accepted,282170.85441359936,Cardiovascular,Stroke,,6 months,To Age 70,Activities of Daily Living
+TPD-000316,POL-021946,2017-11-24,50,Male,Heavy Manual,Accepted,671858.5836336307,Mental Health,PTSD,,3 months,2 Years,Own Occupation
+TPD-000317,POL-001134,2024-10-19,41,Male,Light Manual,Declined,432435.3227583929,Cancer,Lung Cancer,Exclusion Applied,6 months,To Age 70,Own Occupation
+TPD-000318,POL-025334,2023-09-23,50,Male,Blue Collar,Accepted,376232.7604180439,Injury/Accident,Soft Tissue Injury,,3 months,2 Years,Own Occupation
+TPD-000319,POL-021339,2016-11-08,53,Male,Hazardous,Accepted,296617.57869092777,Cancer,Other Cancer,,3 months,To Age 65,Own Occupation
+TPD-000320,POL-023258,2020-05-08,54,Female,Hazardous,Withdrawn,239351.54615196303,Cancer,Melanoma,,12 months,To Age 70,Activities of Daily Living
+TPD-000321,POL-008638,2021-09-23,47,Female,Heavy Manual,Accepted,237952.29166987468,Cancer,Melanoma,,6 months,To Age 70,Own Occupation
+TPD-000322,POL-015622,2022-04-29,61,Female,Blue Collar,Pending,275738.14486147044,Cancer,Melanoma,,12 months,To Age 70,Any Occupation
+TPD-000323,POL-028598,2016-03-17,52,Male,Professional,Accepted,950465.1740837673,Cancer,Prostate Cancer,,6 months,To Age 60,Activities of Daily Living
+TPD-000324,POL-013188,2024-06-11,61,Male,White Collar,Accepted,218846.58121057777,Neurological,Motor Neurone Disease,,3 months,2 Years,Any Occupation
+TPD-000325,POL-026203,2021-06-15,60,Female,Professional,Accepted,401418.4536584876,Musculoskeletal,Joint Disorder,,3 months,2 Years,Own Occupation
+TPD-000326,POL-011118,2023-05-12,34,Male,Heavy Manual,Withdrawn,355652.28147900524,Mental Health,PTSD,,6 months,To Age 70,Activities of Daily Living
+TPD-000327,POL-014039,2018-10-20,24,Female,Professional,Accepted,431998.782340302,Injury/Accident,Head Injury,,3 months,5 Years,Any Occupation
+TPD-000328,POL-012320,2020-04-14,21,Female,Blue Collar,Accepted,153624.2784993367,Cancer,Lung Cancer,,12 months,5 Years,Any Occupation
+TPD-000329,POL-014272,2021-10-16,54,Male,Homemaker,Accepted,751917.8795734482,Musculoskeletal,Neck Disorder,,12 months,2 Years,Own Occupation
+TPD-000330,POL-010665,2020-01-10,40,Female,Heavy Manual,Accepted,460660.5306867603,Musculoskeletal,Joint Disorder,,3 months,5 Years,Activities of Daily Living
+TPD-000331,POL-009321,2024-09-19,35,Female,White Collar,Accepted,290189.6602677861,Mental Health,Adjustment Disorder,,6 months,To Age 60,Any Occupation
+TPD-000332,POL-006497,2023-04-26,36,Male,Light Manual,Declined,615977.863028498,Musculoskeletal,Arthritis,Exclusion Applied,6 months,To Age 60,Any Occupation
+TPD-000333,POL-023439,2018-08-21,58,Female,Homemaker,Accepted,116636.96066651936,Mental Health,Depression,,3 months,5 Years,Own Occupation
+TPD-000334,POL-002419,2020-10-19,43,Male,Professional,Declined,785837.5375396551,Mental Health,Anxiety,Insufficient Medical Evidence,12 months,2 Years,Any Occupation
+TPD-000335,POL-007081,2017-01-23,58,Female,White Collar,Accepted,952502.3730738991,Musculoskeletal,Spinal Disorder,,12 months,2 Years,Any Occupation
+TPD-000336,POL-012219,2024-01-19,35,Female,Homemaker,Accepted,355713.10616883566,Cancer,Other Cancer,,3 months,To Age 70,Any Occupation
+TPD-000337,POL-019216,2023-10-23,28,Male,Homemaker,Accepted,769657.8281304073,Musculoskeletal,Back Disorder,,12 months,To Age 65,Own Occupation
+TPD-000338,POL-018961,2022-03-07,35,Male,White Collar,Declined,445058.9713098389,Musculoskeletal,Spinal Disorder,Policy Lapsed,3 months,To Age 65,Any Occupation
+TPD-000339,POL-006342,2016-02-03,49,Male,Professional,Accepted,438135.5642567838,Cancer,Prostate Cancer,,6 months,To Age 70,Any Occupation
+TPD-000340,POL-018058,2024-06-16,43,Female,White Collar,Accepted,467011.1929588052,Other,Endocrine,,3 months,To Age 65,Own Occupation
+TPD-000341,POL-010698,2022-05-13,62,Male,Light Manual,Accepted,401011.78072002943,Mental Health,Anxiety,,6 months,2 Years,Activities of Daily Living
+TPD-000342,POL-027851,2023-04-26,42,Male,Light Manual,Accepted,218177.1777321151,Cardiovascular,Hypertension,,3 months,To Age 65,Own Occupation
+TPD-000343,POL-024296,2024-10-16,62,Male,Hazardous,Accepted,391905.5867458431,Other,Other,,6 months,5 Years,Any Occupation
+TPD-000344,POL-020847,2023-12-24,30,Female,White Collar,Accepted,407473.21522864274,Musculoskeletal,Joint Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000345,POL-019783,2023-07-13,46,Female,Blue Collar,Accepted,458190.2510944631,Cardiovascular,Cardiomyopathy,,12 months,To Age 65,Any Occupation
+TPD-000346,POL-023359,2018-02-25,50,Male,Light Manual,Declined,467089.25179027894,Musculoskeletal,Neck Disorder,Not Permanently Disabled,6 months,To Age 70,Activities of Daily Living
+TPD-000347,POL-002464,2020-01-29,58,Female,Blue Collar,Accepted,192072.46330453796,Cancer,Melanoma,,6 months,2 Years,Activities of Daily Living
+TPD-000348,POL-025268,2021-04-11,61,Male,Light Manual,Accepted,620329.3195949951,Musculoskeletal,Back Disorder,,3 months,5 Years,Own Occupation
+TPD-000349,POL-025548,2017-12-12,28,Male,White Collar,Accepted,364432.9249334435,Neurological,Motor Neurone Disease,,6 months,To Age 65,Activities of Daily Living
+TPD-000350,POL-010812,2018-12-10,52,Male,White Collar,Declined,201682.7199533215,Other,Respiratory,Pre-existing Condition,6 months,To Age 65,Own Occupation
+TPD-000351,POL-000520,2015-02-08,38,Male,Professional,Accepted,687724.1999747637,Cancer,Breast Cancer,,12 months,To Age 70,Any Occupation
+TPD-000352,POL-009421,2020-03-12,60,Female,Blue Collar,Accepted,481380.0935041864,Musculoskeletal,Spinal Disorder,,12 months,To Age 60,Any Occupation
+TPD-000353,POL-014574,2023-09-04,54,Female,Light Manual,Accepted,451801.1279197738,Musculoskeletal,Spinal Disorder,,3 months,To Age 65,Any Occupation
+TPD-000354,POL-000202,2022-11-11,24,Male,Light Manual,Declined,555265.0175107509,Musculoskeletal,Arthritis,Exclusion Applied,3 months,To Age 65,Activities of Daily Living
+TPD-000355,POL-004349,2024-05-18,54,Male,Homemaker,Declined,258174.99245451065,Cancer,Other Cancer,Not Under Definition,3 months,To Age 60,Own Occupation
+TPD-000356,POL-002449,2020-04-28,58,Male,Homemaker,Accepted,410563.3506467324,Musculoskeletal,Arthritis,,12 months,To Age 60,Any Occupation
+TPD-000357,POL-005728,2019-04-24,44,Male,Light Manual,Accepted,401886.13820811664,Cardiovascular,Stroke,,3 months,5 Years,Activities of Daily Living
+TPD-000358,POL-024219,2020-11-02,61,Female,Hazardous,Accepted,292416.89985044545,Musculoskeletal,Joint Disorder,,6 months,To Age 60,Any Occupation
+TPD-000359,POL-029266,2021-06-16,46,Female,Light Manual,Accepted,206294.98345619882,Musculoskeletal,Joint Disorder,,6 months,2 Years,Any Occupation
+TPD-000360,POL-015657,2018-07-25,57,Male,Blue Collar,Accepted,296125.705026274,Musculoskeletal,Joint Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000361,POL-020708,2019-07-06,55,Male,Hazardous,Accepted,358601.66482664115,Neurological,Motor Neurone Disease,,12 months,2 Years,Own Occupation
+TPD-000362,POL-011108,2022-08-10,45,Male,Light Manual,Accepted,285118.3723791862,Other,Infectious Disease,,3 months,To Age 60,Any Occupation
+TPD-000363,POL-011665,2023-10-16,46,Male,Heavy Manual,Accepted,100000.0,Musculoskeletal,Spinal Disorder,,12 months,To Age 70,Activities of Daily Living
+TPD-000364,POL-023084,2019-04-05,47,Female,Heavy Manual,Declined,286796.78795998957,Mental Health,Anxiety,Waiting Period Not Met,6 months,To Age 65,Activities of Daily Living
+TPD-000365,POL-019688,2023-10-20,57,Female,Light Manual,Accepted,295715.47916501126,Injury/Accident,Burn,,12 months,To Age 60,Activities of Daily Living
+TPD-000366,POL-009110,2020-04-02,44,Female,Blue Collar,Declined,447463.24218746764,Cardiovascular,Cardiomyopathy,Pre-existing Condition,3 months,To Age 60,Any Occupation
+TPD-000367,POL-010168,2024-04-13,55,Male,Blue Collar,Accepted,243475.85215115096,Injury/Accident,Amputation,,12 months,To Age 70,Any Occupation
+TPD-000368,POL-006663,2021-03-14,54,Female,Blue Collar,Accepted,249192.7071800233,Musculoskeletal,Joint Disorder,,3 months,To Age 70,Activities of Daily Living
+TPD-000369,POL-029017,2023-10-01,49,Male,Light Manual,Accepted,779520.1603206022,Injury/Accident,Soft Tissue Injury,,6 months,To Age 70,Own Occupation
+TPD-000370,POL-018015,2021-02-25,55,Male,White Collar,Withdrawn,206379.83650904457,Mental Health,Anxiety,,12 months,2 Years,Own Occupation
+TPD-000371,POL-002973,2020-07-12,52,Male,White Collar,Accepted,472473.468620925,Musculoskeletal,Joint Disorder,,3 months,To Age 60,Own Occupation
+TPD-000372,POL-003070,2015-04-24,41,Female,Light Manual,Accepted,382598.23984755395,Musculoskeletal,Arthritis,,6 months,5 Years,Any Occupation
+TPD-000373,POL-001329,2024-09-01,30,Male,Professional,Accepted,800506.829068952,Musculoskeletal,Neck Disorder,,12 months,2 Years,Own Occupation
+TPD-000374,POL-003904,2024-05-16,57,Male,Light Manual,Accepted,401757.9895869924,Cancer,Breast Cancer,,3 months,5 Years,Any Occupation
+TPD-000375,POL-014508,2020-12-13,37,Female,Homemaker,Accepted,311148.92733502877,Musculoskeletal,Joint Disorder,,12 months,To Age 70,Activities of Daily Living
+TPD-000376,POL-010477,2015-11-02,53,Female,Heavy Manual,Accepted,339324.47949550493,Other,Other,,12 months,5 Years,Own Occupation
+TPD-000377,POL-005545,2022-11-21,42,Male,Heavy Manual,Accepted,409596.0262924184,Cancer,Colorectal Cancer,,3 months,2 Years,Any Occupation
+TPD-000378,POL-009435,2020-11-04,46,Male,Homemaker,Accepted,393524.52160011587,Cancer,Other Cancer,,6 months,To Age 65,Any Occupation
+TPD-000379,POL-020927,2019-02-18,34,Male,Heavy Manual,Declined,515583.68122665,Cardiovascular,Valvular Disease,Not Under Definition,6 months,To Age 70,Own Occupation
+TPD-000380,POL-018427,2024-01-18,62,Male,Homemaker,Accepted,278751.2629950705,Mental Health,Anxiety,,12 months,5 Years,Any Occupation
+TPD-000381,POL-005912,2016-03-12,54,Male,Blue Collar,Accepted,186526.8155160173,Cancer,Melanoma,,3 months,2 Years,Activities of Daily Living
+TPD-000382,POL-020364,2020-12-16,60,Male,Heavy Manual,Accepted,604981.1912812449,Mental Health,Depression,,6 months,To Age 65,Activities of Daily Living
+TPD-000383,POL-009762,2015-05-24,41,Male,Light Manual,Accepted,319413.3610809973,Injury/Accident,Fracture,,6 months,To Age 65,Any Occupation
+TPD-000384,POL-013430,2022-12-13,46,Female,Hazardous,Accepted,518897.1699137455,Musculoskeletal,Back Disorder,,6 months,5 Years,Own Occupation
+TPD-000385,POL-012203,2016-11-06,47,Male,Light Manual,Accepted,313343.624287854,Mental Health,Anxiety,,12 months,2 Years,Any Occupation
+TPD-000386,POL-020238,2020-04-06,58,Male,White Collar,Withdrawn,264232.69669664797,Musculoskeletal,Back Disorder,,3 months,To Age 60,Activities of Daily Living
+TPD-000387,POL-006311,2021-06-23,57,Male,Hazardous,Accepted,148019.8782745114,Injury/Accident,Fracture,,12 months,To Age 70,Activities of Daily Living
+TPD-000388,POL-024616,2023-05-17,30,Female,Hazardous,Accepted,313926.8706157325,Mental Health,Adjustment Disorder,,6 months,To Age 65,Any Occupation
+TPD-000389,POL-023310,2015-06-18,28,Male,Professional,Accepted,188266.0251860937,Musculoskeletal,Back Disorder,,12 months,To Age 70,Activities of Daily Living
+TPD-000390,POL-008368,2023-10-13,43,Male,Light Manual,Accepted,285670.4026231386,Musculoskeletal,Arthritis,,6 months,To Age 60,Own Occupation
+TPD-000391,POL-006110,2021-12-21,58,Female,White Collar,Accepted,413785.6092655889,Musculoskeletal,Back Disorder,,12 months,5 Years,Any Occupation
+TPD-000392,POL-029705,2023-11-29,54,Female,Light Manual,Accepted,587339.7133170714,Cardiovascular,Hypertension,,3 months,To Age 70,Own Occupation
+TPD-000393,POL-000942,2021-08-07,46,Male,Light Manual,Accepted,533460.2982444199,Neurological,Parkinson's Disease,,6 months,5 Years,Own Occupation
+TPD-000394,POL-020307,2018-07-17,39,Female,Homemaker,Accepted,292954.82755727315,Mental Health,PTSD,,12 months,To Age 70,Activities of Daily Living
+TPD-000395,POL-003348,2016-03-16,46,Female,Professional,Accepted,306917.99381590425,Musculoskeletal,Back Disorder,,6 months,To Age 60,Any Occupation
+TPD-000396,POL-020458,2020-08-22,59,Male,Blue Collar,Accepted,227262.4781294367,Musculoskeletal,Arthritis,,6 months,To Age 65,Any Occupation
+TPD-000397,POL-025963,2021-01-19,48,Female,Light Manual,Accepted,678640.1797204706,Cancer,Other Cancer,,3 months,To Age 70,Any Occupation
+TPD-000398,POL-015913,2024-06-13,49,Male,Blue Collar,Accepted,399086.4232372675,Mental Health,Anxiety,,12 months,2 Years,Own Occupation
+TPD-000399,POL-023147,2022-10-13,40,Male,Light Manual,Pending,229890.08706724196,Musculoskeletal,Arthritis,,12 months,To Age 70,Any Occupation
+TPD-000400,POL-012111,2023-08-15,56,Female,Light Manual,Accepted,397779.1548253948,Cardiovascular,Hypertension,,12 months,To Age 70,Own Occupation
+TPD-000401,POL-029975,2024-08-21,61,Male,Blue Collar,Accepted,661870.8487364523,Mental Health,Depression,,3 months,To Age 70,Any Occupation
+TPD-000402,POL-019587,2021-02-09,49,Female,Blue Collar,Accepted,345603.4068268403,Injury/Accident,Burn,,6 months,To Age 65,Activities of Daily Living
+TPD-000403,POL-008931,2020-10-20,60,Male,Professional,Declined,347924.4080201996,Injury/Accident,Head Injury,Exclusion Applied,12 months,5 Years,Own Occupation
+TPD-000404,POL-025228,2022-06-06,37,Male,White Collar,Accepted,239458.44151871945,Cancer,Melanoma,,3 months,To Age 65,Own Occupation
+TPD-000405,POL-006344,2020-12-14,43,Male,Homemaker,Declined,398429.7047739709,Cancer,Lung Cancer,Non-disclosure,6 months,To Age 60,Any Occupation
+TPD-000406,POL-024551,2021-10-11,53,Female,Homemaker,Accepted,515840.1852406458,Neurological,Neuropathy,,6 months,To Age 70,Own Occupation
+TPD-000407,POL-010205,2022-12-03,60,Male,Blue Collar,Accepted,232456.54761236935,Musculoskeletal,Joint Disorder,,6 months,2 Years,Own Occupation
+TPD-000408,POL-006524,2018-08-27,46,Male,White Collar,Accepted,246191.33669037788,Injury/Accident,Head Injury,,12 months,To Age 65,Activities of Daily Living
+TPD-000409,POL-008782,2017-11-11,45,Female,Heavy Manual,Accepted,429390.932955465,Mental Health,Anxiety,,12 months,To Age 65,Any Occupation
+TPD-000410,POL-014006,2022-03-19,56,Male,Homemaker,Accepted,575196.8848080154,Mental Health,Depression,,12 months,5 Years,Activities of Daily Living
+TPD-000411,POL-024828,2020-09-14,58,Female,Blue Collar,Declined,325677.14415186003,Mental Health,Adjustment Disorder,Policy Lapsed,6 months,2 Years,Activities of Daily Living
+TPD-000412,POL-026958,2020-11-23,50,Female,Heavy Manual,Accepted,271326.3646116222,Cancer,Melanoma,,12 months,5 Years,Own Occupation
+TPD-000413,POL-021565,2022-09-07,60,Female,Heavy Manual,Accepted,411567.0254807177,Cancer,Breast Cancer,,3 months,To Age 65,Own Occupation
+TPD-000414,POL-010985,2017-09-16,55,Male,White Collar,Accepted,384706.8320373451,Cardiovascular,Stroke,,12 months,To Age 65,Any Occupation
+TPD-000415,POL-002251,2023-05-18,50,Male,Light Manual,Accepted,427173.8153775304,Cardiovascular,Cardiomyopathy,,3 months,2 Years,Activities of Daily Living
+TPD-000416,POL-029181,2018-08-15,58,Male,Homemaker,Accepted,259810.0667149685,Cancer,Breast Cancer,,12 months,To Age 70,Own Occupation
+TPD-000417,POL-012662,2024-02-09,46,Male,Blue Collar,Accepted,216285.76776187148,Mental Health,Anxiety,,12 months,To Age 60,Activities of Daily Living
+TPD-000418,POL-021810,2016-03-02,39,Female,Light Manual,Accepted,523041.55981915235,Musculoskeletal,Arthritis,,3 months,To Age 60,Any Occupation
+TPD-000419,POL-015173,2018-02-28,39,Male,Heavy Manual,Accepted,559845.4236451737,Musculoskeletal,Back Disorder,,3 months,2 Years,Activities of Daily Living
+TPD-000420,POL-016038,2016-03-26,46,Male,Light Manual,Accepted,442439.24787725677,Cancer,Other Cancer,,6 months,To Age 65,Own Occupation
+TPD-000421,POL-006711,2015-01-02,51,Female,Homemaker,Accepted,1039254.2429119105,Cancer,Prostate Cancer,,12 months,5 Years,Activities of Daily Living
+TPD-000422,POL-021438,2023-03-26,34,Female,White Collar,Accepted,765158.7782895466,Neurological,Motor Neurone Disease,,6 months,2 Years,Any Occupation
+TPD-000423,POL-010655,2020-04-21,29,Male,Light Manual,Accepted,316626.98739453615,Mental Health,Depression,,3 months,To Age 70,Any Occupation
+TPD-000424,POL-020110,2015-02-13,48,Male,Light Manual,Accepted,450531.28013965103,Musculoskeletal,Joint Disorder,,6 months,To Age 60,Own Occupation
+TPD-000425,POL-006865,2022-01-05,45,Female,Heavy Manual,Accepted,127076.79191221851,Other,Infectious Disease,,12 months,5 Years,Activities of Daily Living
+TPD-000426,POL-002933,2018-09-19,43,Female,Heavy Manual,Accepted,146007.7138793333,Cancer,Other Cancer,,3 months,5 Years,Own Occupation
+TPD-000427,POL-023386,2020-01-16,51,Male,Blue Collar,Accepted,242438.302931655,Mental Health,Adjustment Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000428,POL-014778,2023-12-27,30,Female,White Collar,Accepted,517490.5674572046,Musculoskeletal,Neck Disorder,,12 months,To Age 65,Own Occupation
+TPD-000429,POL-012845,2022-11-28,44,Male,Blue Collar,Accepted,380094.23536961945,Musculoskeletal,Back Disorder,,12 months,5 Years,Own Occupation
+TPD-000430,POL-016041,2024-03-17,59,Female,Blue Collar,Accepted,359695.1084483251,Other,Endocrine,,3 months,To Age 65,Any Occupation
+TPD-000431,POL-000106,2021-05-11,23,Male,Light Manual,Accepted,389458.4404889397,Mental Health,Depression,,12 months,5 Years,Any Occupation
+TPD-000432,POL-015264,2016-08-09,55,Male,Light Manual,Accepted,1330958.9287216996,Musculoskeletal,Neck Disorder,,3 months,2 Years,Own Occupation
+TPD-000433,POL-013594,2020-12-14,55,Female,Heavy Manual,Accepted,252603.30237832028,Musculoskeletal,Joint Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000434,POL-025818,2020-06-10,53,Female,Light Manual,Accepted,320116.5903755304,Cancer,Other Cancer,,6 months,2 Years,Activities of Daily Living
+TPD-000435,POL-013433,2018-08-29,36,Male,Homemaker,Withdrawn,542918.619475136,Cancer,Prostate Cancer,,12 months,2 Years,Own Occupation
+TPD-000436,POL-010132,2019-10-26,35,Male,Heavy Manual,Accepted,566199.7939383438,Musculoskeletal,Spinal Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000437,POL-018710,2024-10-01,33,Male,Blue Collar,Accepted,387150.1760069255,Musculoskeletal,Neck Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000438,POL-006699,2024-08-30,41,Male,Homemaker,Declined,169484.64479867765,Musculoskeletal,Arthritis,Not Under Definition,6 months,5 Years,Activities of Daily Living
+TPD-000439,POL-019662,2023-10-17,58,Female,Professional,Declined,342167.78217975947,Mental Health,PTSD,Not Permanently Disabled,6 months,To Age 70,Own Occupation
+TPD-000440,POL-006144,2021-06-21,61,Male,Professional,Accepted,614670.160945752,Neurological,Epilepsy,,3 months,To Age 70,Any Occupation
+TPD-000441,POL-028054,2024-05-20,55,Female,Light Manual,Accepted,1201817.2395545417,Musculoskeletal,Back Disorder,,6 months,To Age 65,Own Occupation
+TPD-000442,POL-022728,2016-01-30,22,Female,White Collar,Withdrawn,455950.92495092726,Cardiovascular,Hypertension,,3 months,2 Years,Own Occupation
+TPD-000443,POL-006344,2022-08-14,44,Male,Homemaker,Accepted,398429.7047739709,Cancer,Other Cancer,,12 months,To Age 70,Own Occupation
+TPD-000444,POL-008226,2020-11-01,52,Male,Blue Collar,Declined,201050.76455352508,Cardiovascular,Hypertension,Insufficient Medical Evidence,6 months,2 Years,Any Occupation
+TPD-000445,POL-026217,2023-11-09,46,Male,Blue Collar,Pending,272887.6035976213,Musculoskeletal,Arthritis,,12 months,2 Years,Any Occupation
+TPD-000446,POL-006627,2021-07-30,52,Female,Heavy Manual,Pending,804508.4602059162,Musculoskeletal,Spinal Disorder,,3 months,To Age 60,Any Occupation
+TPD-000447,POL-011454,2023-03-21,20,Male,White Collar,Accepted,514219.73441009014,Mental Health,PTSD,,6 months,2 Years,Activities of Daily Living
+TPD-000448,POL-002464,2018-08-29,57,Female,Blue Collar,Declined,192072.46330453796,Musculoskeletal,Joint Disorder,Not Under Definition,3 months,2 Years,Own Occupation
+TPD-000449,POL-008926,2021-02-16,60,Female,Light Manual,Accepted,385232.71673266747,Musculoskeletal,Joint Disorder,,3 months,5 Years,Own Occupation
+TPD-000450,POL-003246,2018-08-15,57,Male,White Collar,Accepted,550217.1309284174,Cancer,Lung Cancer,,12 months,2 Years,Activities of Daily Living
+TPD-000451,POL-014892,2023-06-01,59,Male,Light Manual,Declined,528650.7028944811,Cardiovascular,Stroke,Not Permanently Disabled,12 months,To Age 65,Activities of Daily Living
+TPD-000452,POL-027966,2017-07-07,36,Male,White Collar,Accepted,459616.16810673586,Cardiovascular,Heart Disease,,3 months,To Age 65,Any Occupation
+TPD-000453,POL-020823,2023-10-26,59,Female,Heavy Manual,Accepted,188517.17511676002,Neurological,Parkinson's Disease,,6 months,2 Years,Any Occupation
+TPD-000454,POL-004852,2020-01-28,33,Male,Heavy Manual,Accepted,693694.3821489101,Mental Health,Anxiety,,6 months,To Age 60,Own Occupation
+TPD-000455,POL-003299,2020-07-28,40,Male,Heavy Manual,Accepted,285030.03522471606,Cancer,Breast Cancer,,12 months,To Age 70,Any Occupation
+TPD-000456,POL-009487,2022-02-05,50,Female,Light Manual,Accepted,343577.4054929356,Musculoskeletal,Back Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000457,POL-029699,2021-08-16,58,Female,Hazardous,Accepted,317166.909464981,Mental Health,Anxiety,,6 months,5 Years,Any Occupation
+TPD-000458,POL-019626,2024-08-06,62,Male,White Collar,Accepted,783939.4950311397,Other,Endocrine,,3 months,To Age 65,Any Occupation
+TPD-000459,POL-021755,2023-07-15,45,Female,Light Manual,Accepted,366433.34006198106,Neurological,Neuropathy,,12 months,To Age 70,Own Occupation
+TPD-000460,POL-010300,2022-03-31,63,Male,Homemaker,Accepted,417773.7368189935,Cancer,Lung Cancer,,6 months,5 Years,Any Occupation
+TPD-000461,POL-009893,2022-03-15,30,Female,Light Manual,Accepted,351619.0867888119,Musculoskeletal,Spinal Disorder,,3 months,2 Years,Any Occupation
+TPD-000462,POL-026990,2017-03-11,27,Female,Homemaker,Declined,358486.40451780154,Musculoskeletal,Spinal Disorder,Not Permanently Disabled,3 months,To Age 70,Activities of Daily Living
+TPD-000463,POL-002580,2017-11-09,51,Male,Blue Collar,Declined,450689.3623995323,Cardiovascular,Hypertension,Non-disclosure,3 months,2 Years,Activities of Daily Living
+TPD-000464,POL-027162,2022-05-04,36,Male,White Collar,Accepted,1033068.9575860368,Injury/Accident,Amputation,,12 months,2 Years,Own Occupation
+TPD-000465,POL-012953,2023-07-14,59,Male,Professional,Accepted,364874.81825647934,Cardiovascular,Stroke,,12 months,2 Years,Activities of Daily Living
+TPD-000466,POL-000692,2020-11-30,45,Female,Professional,Accepted,306732.2454151381,Cardiovascular,Heart Disease,,3 months,To Age 60,Any Occupation
+TPD-000467,POL-006418,2022-02-06,62,Female,Homemaker,Accepted,879289.6075461301,Musculoskeletal,Joint Disorder,,6 months,2 Years,Any Occupation
+TPD-000468,POL-025858,2021-11-29,50,Male,Light Manual,Withdrawn,350849.1408566606,Injury/Accident,Head Injury,,12 months,To Age 70,Own Occupation
+TPD-000469,POL-004986,2023-02-26,56,Male,Heavy Manual,Accepted,528658.0005631275,Injury/Accident,Soft Tissue Injury,,12 months,To Age 70,Own Occupation
+TPD-000470,POL-008994,2022-07-23,33,Male,Light Manual,Accepted,180943.85798336435,Cancer,Melanoma,,3 months,To Age 60,Activities of Daily Living
+TPD-000471,POL-010111,2022-06-08,55,Male,Professional,Accepted,549728.1925917241,Mental Health,PTSD,,6 months,To Age 60,Any Occupation
+TPD-000472,POL-023668,2017-05-07,46,Female,Blue Collar,Accepted,129172.53351688938,Injury/Accident,Burn,,12 months,5 Years,Activities of Daily Living
+TPD-000473,POL-029863,2021-03-07,62,Male,White Collar,Accepted,241013.20898740942,Cancer,Breast Cancer,,12 months,5 Years,Activities of Daily Living
+TPD-000474,POL-011507,2021-12-21,37,Male,White Collar,Accepted,661360.162271197,Musculoskeletal,Arthritis,,3 months,To Age 60,Any Occupation
+TPD-000475,POL-019231,2023-05-09,38,Male,Light Manual,Accepted,280491.4256487962,Musculoskeletal,Back Disorder,,6 months,5 Years,Activities of Daily Living
+TPD-000476,POL-010121,2021-10-26,52,Female,White Collar,Accepted,329741.12709788175,Mental Health,Anxiety,,6 months,5 Years,Activities of Daily Living
+TPD-000477,POL-025672,2022-07-16,48,Female,Heavy Manual,Accepted,585296.3728834534,Other,Respiratory,,12 months,To Age 65,Own Occupation
+TPD-000478,POL-003153,2020-08-31,56,Male,Professional,Accepted,428001.2645228637,Musculoskeletal,Back Disorder,,3 months,2 Years,Any Occupation
+TPD-000479,POL-025285,2018-03-24,49,Female,Heavy Manual,Accepted,100000.0,Mental Health,Adjustment Disorder,,6 months,2 Years,Own Occupation
+TPD-000480,POL-023525,2017-06-02,57,Male,Light Manual,Accepted,221063.9235889625,Musculoskeletal,Joint Disorder,,6 months,To Age 60,Any Occupation
+TPD-000481,POL-014340,2019-07-21,48,Male,Light Manual,Accepted,368050.9464616432,Musculoskeletal,Back Disorder,,6 months,2 Years,Own Occupation
+TPD-000482,POL-021835,2015-07-04,38,Male,Light Manual,Accepted,363547.2918420128,Musculoskeletal,Joint Disorder,,3 months,2 Years,Own Occupation
+TPD-000483,POL-015756,2017-05-14,42,Female,Blue Collar,Accepted,148641.81684331788,Musculoskeletal,Spinal Disorder,,12 months,5 Years,Own Occupation
+TPD-000484,POL-005257,2018-11-20,36,Male,Hazardous,Accepted,221539.7589072116,Cardiovascular,Cardiomyopathy,,6 months,To Age 65,Activities of Daily Living
+TPD-000485,POL-026151,2020-05-20,42,Female,Light Manual,Accepted,241534.37338809582,Musculoskeletal,Back Disorder,,12 months,2 Years,Own Occupation
+TPD-000486,POL-028339,2023-05-01,46,Female,Homemaker,Accepted,315179.9120809836,Cancer,Breast Cancer,,3 months,To Age 65,Own Occupation
+TPD-000487,POL-008737,2021-10-26,59,Female,Heavy Manual,Accepted,383544.685185701,Other,Endocrine,,6 months,To Age 65,Own Occupation
+TPD-000488,POL-017606,2018-07-24,50,Female,White Collar,Accepted,444905.6323279858,Cancer,Lung Cancer,,3 months,To Age 65,Activities of Daily Living
+TPD-000489,POL-023219,2023-05-12,51,Male,White Collar,Accepted,630327.2204522276,Cardiovascular,Heart Disease,,6 months,To Age 70,Activities of Daily Living
+TPD-000490,POL-000983,2018-06-11,48,Male,White Collar,Accepted,857778.0545058736,Mental Health,Adjustment Disorder,,6 months,5 Years,Own Occupation
+TPD-000491,POL-025477,2016-05-02,43,Male,Professional,Accepted,244187.69981939133,Cancer,Melanoma,,6 months,5 Years,Activities of Daily Living
+TPD-000492,POL-007702,2020-08-03,52,Female,White Collar,Withdrawn,326946.3528515141,Musculoskeletal,Spinal Disorder,,12 months,2 Years,Own Occupation
+TPD-000493,POL-017224,2017-05-09,57,Female,Blue Collar,Pending,239636.2471991611,Musculoskeletal,Neck Disorder,,6 months,5 Years,Any Occupation
+TPD-000494,POL-010815,2020-04-20,50,Female,White Collar,Accepted,1117195.3890710573,Musculoskeletal,Neck Disorder,,6 months,To Age 65,Any Occupation
+TPD-000495,POL-016914,2022-12-13,39,Male,Heavy Manual,Accepted,463511.9396695111,Mental Health,Stress-Related,,12 months,To Age 65,Own Occupation
+TPD-000496,POL-008785,2022-03-02,32,Male,White Collar,Accepted,417980.0814834415,Mental Health,Adjustment Disorder,,12 months,2 Years,Any Occupation
+TPD-000497,POL-018777,2017-05-06,33,Male,Light Manual,Accepted,704385.8101231738,Musculoskeletal,Back Disorder,,6 months,To Age 70,Activities of Daily Living
+TPD-000498,POL-022027,2024-06-23,58,Male,Blue Collar,Accepted,349184.8160462032,Musculoskeletal,Spinal Disorder,,3 months,To Age 70,Any Occupation
+TPD-000499,POL-007751,2018-10-16,49,Female,Blue Collar,Withdrawn,474713.2080687799,Cancer,Melanoma,,3 months,5 Years,Own Occupation
+TPD-000500,POL-013687,2020-07-11,60,Male,Light Manual,Withdrawn,325515.1735228299,Mental Health,PTSD,,6 months,To Age 65,Any Occupation
+TPD-000501,POL-024043,2022-12-20,33,Male,Light Manual,Accepted,494270.6512740403,Cardiovascular,Heart Disease,,12 months,To Age 70,Activities of Daily Living
+TPD-000502,POL-015381,2020-07-21,40,Male,Blue Collar,Accepted,499564.34205415455,Cardiovascular,Hypertension,,3 months,To Age 60,Activities of Daily Living
+TPD-000503,POL-010300,2015-12-27,56,Male,Homemaker,Accepted,417773.7368189935,Musculoskeletal,Back Disorder,,6 months,To Age 70,Any Occupation
+TPD-000504,POL-018906,2021-09-18,29,Female,White Collar,Accepted,695606.1682444464,Cancer,Breast Cancer,,3 months,To Age 65,Own Occupation
+TPD-000505,POL-003974,2017-04-18,53,Female,White Collar,Accepted,363011.09282821935,Cancer,Other Cancer,,12 months,To Age 60,Own Occupation
+TPD-000506,POL-013444,2022-07-16,41,Female,Homemaker,Accepted,324481.04453383654,Mental Health,Anxiety,,12 months,To Age 60,Own Occupation
+TPD-000507,POL-002113,2024-05-10,60,Male,White Collar,Accepted,381142.92322805076,Cancer,Breast Cancer,,3 months,5 Years,Activities of Daily Living
+TPD-000508,POL-000963,2019-12-28,41,Male,White Collar,Accepted,665183.7786560789,Mental Health,Stress-Related,,3 months,2 Years,Activities of Daily Living
+TPD-000509,POL-004697,2021-01-17,52,Male,Light Manual,Accepted,587644.3134595925,Injury/Accident,Burn,,6 months,2 Years,Activities of Daily Living
+TPD-000510,POL-004511,2020-12-02,53,Male,Light Manual,Declined,711598.4793124965,Mental Health,Stress-Related,Policy Lapsed,12 months,To Age 65,Own Occupation
+TPD-000511,POL-019033,2019-11-01,41,Female,White Collar,Accepted,465351.78416505957,Musculoskeletal,Neck Disorder,,12 months,To Age 65,Own Occupation
+TPD-000512,POL-012395,2023-01-12,50,Male,Blue Collar,Accepted,366508.869557628,Musculoskeletal,Arthritis,,6 months,To Age 65,Activities of Daily Living
+TPD-000513,POL-003574,2023-09-15,50,Male,Light Manual,Accepted,614342.0638000017,Mental Health,Stress-Related,,3 months,To Age 70,Activities of Daily Living
+TPD-000514,POL-001959,2020-09-16,45,Male,Blue Collar,Declined,864717.7584575588,Cancer,Colorectal Cancer,Exclusion Applied,6 months,To Age 70,Activities of Daily Living
+TPD-000515,POL-010635,2016-02-11,35,Female,Blue Collar,Accepted,208731.3125027939,Neurological,Parkinson's Disease,,3 months,To Age 60,Activities of Daily Living
+TPD-000516,POL-000169,2015-09-12,51,Male,Heavy Manual,Accepted,409523.27787500457,Musculoskeletal,Neck Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000517,POL-027568,2019-03-04,60,Female,Hazardous,Accepted,202556.11041763582,Musculoskeletal,Joint Disorder,,12 months,To Age 70,Any Occupation
+TPD-000518,POL-014636,2022-06-28,55,Male,Light Manual,Accepted,359917.8489564219,Musculoskeletal,Back Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000519,POL-001798,2015-12-31,54,Female,White Collar,Accepted,1034050.5705376699,Cancer,Breast Cancer,,3 months,5 Years,Own Occupation
+TPD-000520,POL-027654,2022-05-21,53,Female,Heavy Manual,Accepted,349774.54955818213,Musculoskeletal,Arthritis,,6 months,To Age 70,Any Occupation
+TPD-000521,POL-001143,2021-11-01,60,Male,Professional,Accepted,373411.83845666546,Mental Health,Anxiety,,6 months,To Age 65,Own Occupation
+TPD-000522,POL-012786,2023-12-05,60,Female,Heavy Manual,Accepted,250804.77226508255,Musculoskeletal,Spinal Disorder,,6 months,2 Years,Any Occupation
+TPD-000523,POL-002357,2023-03-21,61,Male,Hazardous,Accepted,587602.9366216062,Cancer,Breast Cancer,,3 months,2 Years,Any Occupation
+TPD-000524,POL-012955,2020-05-21,41,Female,Blue Collar,Accepted,383746.5493145905,Mental Health,Stress-Related,,3 months,2 Years,Activities of Daily Living
+TPD-000525,POL-017248,2021-01-10,43,Male,Light Manual,Accepted,191293.26283974404,Neurological,Parkinson's Disease,,3 months,To Age 70,Own Occupation
+TPD-000526,POL-021417,2023-03-15,62,Male,Heavy Manual,Accepted,422918.77295977285,Mental Health,Depression,,12 months,To Age 70,Any Occupation
+TPD-000527,POL-023196,2020-07-29,60,Female,Heavy Manual,Accepted,525837.1199502529,Musculoskeletal,Neck Disorder,,3 months,To Age 70,Activities of Daily Living
+TPD-000528,POL-024036,2020-12-30,41,Male,White Collar,Accepted,354469.3769079701,Cardiovascular,Valvular Disease,,6 months,2 Years,Activities of Daily Living
+TPD-000529,POL-003460,2020-12-29,62,Male,Professional,Accepted,308900.0933087989,Cardiovascular,Cardiomyopathy,,12 months,5 Years,Own Occupation
+TPD-000530,POL-026424,2023-08-10,59,Female,Homemaker,Accepted,449631.49600410834,Injury/Accident,Amputation,,12 months,To Age 65,Activities of Daily Living
+TPD-000531,POL-021464,2019-08-21,43,Female,White Collar,Accepted,975609.8631196712,Mental Health,Depression,,12 months,5 Years,Own Occupation
+TPD-000532,POL-011395,2017-05-07,52,Male,Professional,Accepted,265302.9420427821,Cancer,Colorectal Cancer,,6 months,To Age 65,Any Occupation
+TPD-000533,POL-014509,2022-07-05,40,Male,Light Manual,Accepted,371493.78932366107,Cancer,Melanoma,,6 months,To Age 65,Activities of Daily Living
+TPD-000534,POL-016984,2022-09-04,29,Male,Blue Collar,Accepted,738279.4736326027,Mental Health,Anxiety,,3 months,2 Years,Activities of Daily Living
+TPD-000535,POL-011394,2018-07-16,47,Female,White Collar,Accepted,2041085.980609778,Cancer,Colorectal Cancer,,12 months,To Age 70,Any Occupation
+TPD-000536,POL-014748,2022-04-22,43,Male,Light Manual,Pending,304760.41589114215,Cardiovascular,Hypertension,,3 months,To Age 65,Own Occupation
+TPD-000537,POL-014581,2019-05-24,36,Female,Light Manual,Accepted,492611.527439101,Mental Health,Anxiety,,12 months,To Age 65,Own Occupation
+TPD-000538,POL-029503,2020-09-12,60,Male,White Collar,Accepted,638395.1028516502,Other,Infectious Disease,,12 months,2 Years,Own Occupation
+TPD-000539,POL-009018,2024-08-21,59,Female,Blue Collar,Accepted,557892.0168115242,Mental Health,Adjustment Disorder,,12 months,To Age 60,Any Occupation
+TPD-000540,POL-011474,2016-09-01,53,Male,Blue Collar,Accepted,189069.39373086888,Cancer,Lung Cancer,,12 months,2 Years,Own Occupation
+TPD-000541,POL-029553,2022-05-16,52,Female,Professional,Accepted,448387.6540230419,Mental Health,Anxiety,,3 months,To Age 60,Any Occupation
+TPD-000542,POL-002475,2020-05-13,20,Female,White Collar,Accepted,400554.95079784404,Musculoskeletal,Arthritis,,12 months,To Age 60,Activities of Daily Living
+TPD-000543,POL-004437,2017-03-13,42,Female,Professional,Pending,601919.4114754082,Cardiovascular,Cardiomyopathy,,6 months,To Age 70,Any Occupation
+TPD-000544,POL-005754,2022-01-17,61,Male,Blue Collar,Declined,218763.39399998795,Other,Gastrointestinal,Not Under Definition,6 months,2 Years,Any Occupation
+TPD-000545,POL-017781,2015-10-02,31,Male,Hazardous,Accepted,157165.75393175858,Musculoskeletal,Spinal Disorder,,6 months,To Age 70,Own Occupation
+TPD-000546,POL-017857,2024-12-12,52,Female,White Collar,Accepted,916324.1396426143,Cardiovascular,Heart Disease,,12 months,5 Years,Activities of Daily Living
+TPD-000547,POL-021114,2017-05-22,56,Male,Hazardous,Accepted,252884.05383106996,Cardiovascular,Stroke,,6 months,To Age 70,Own Occupation
+TPD-000548,POL-022671,2020-02-01,42,Male,Heavy Manual,Accepted,414205.8348523726,Musculoskeletal,Back Disorder,,6 months,To Age 60,Own Occupation
+TPD-000549,POL-002140,2019-12-09,45,Male,White Collar,Accepted,974790.0030853569,Musculoskeletal,Arthritis,,6 months,To Age 70,Own Occupation
+TPD-000550,POL-015308,2023-05-21,55,Male,Blue Collar,Pending,322499.5092255506,Musculoskeletal,Spinal Disorder,,3 months,To Age 70,Own Occupation
+TPD-000551,POL-022741,2022-09-10,33,Female,White Collar,Declined,1185292.9078518904,Mental Health,PTSD,Not Totally Disabled,12 months,5 Years,Any Occupation
+TPD-000552,POL-024601,2023-05-30,48,Female,Hazardous,Accepted,307491.3253942841,Musculoskeletal,Arthritis,,6 months,5 Years,Own Occupation
+TPD-000553,POL-000876,2024-04-06,48,Male,Heavy Manual,Accepted,543635.0477107445,Musculoskeletal,Spinal Disorder,,12 months,To Age 60,Activities of Daily Living
+TPD-000554,POL-010690,2024-08-18,59,Male,White Collar,Accepted,295555.27097248717,Cancer,Prostate Cancer,,12 months,To Age 65,Any Occupation
+TPD-000555,POL-003168,2018-12-25,58,Male,Blue Collar,Accepted,328512.75185935415,Cardiovascular,Hypertension,,6 months,To Age 60,Activities of Daily Living
+TPD-000556,POL-025736,2023-01-24,59,Female,Light Manual,Accepted,370814.3266922858,Cardiovascular,Hypertension,,6 months,To Age 60,Activities of Daily Living
+TPD-000557,POL-004058,2024-04-17,56,Male,Blue Collar,Accepted,225997.27438508638,Cardiovascular,Cardiomyopathy,,6 months,To Age 60,Any Occupation
+TPD-000558,POL-025819,2023-08-03,64,Female,Blue Collar,Accepted,195634.0265169697,Cardiovascular,Heart Disease,,6 months,To Age 70,Own Occupation
+TPD-000559,POL-010126,2024-03-26,65,Female,Blue Collar,Accepted,539276.0406716232,Musculoskeletal,Joint Disorder,,12 months,To Age 60,Activities of Daily Living
+TPD-000560,POL-015933,2016-11-15,42,Male,White Collar,Accepted,160383.9816750087,Musculoskeletal,Joint Disorder,,3 months,To Age 70,Own Occupation
+TPD-000561,POL-025474,2018-09-02,56,Male,Blue Collar,Accepted,192255.2808070392,Cancer,Melanoma,,3 months,To Age 70,Activities of Daily Living
+TPD-000562,POL-027659,2015-11-18,48,Female,Blue Collar,Accepted,246823.58531758082,Cancer,Breast Cancer,,3 months,2 Years,Any Occupation
+TPD-000563,POL-002619,2024-01-07,58,Male,Blue Collar,Declined,309317.310105688,Cardiovascular,Hypertension,Waiting Period Not Met,3 months,To Age 60,Activities of Daily Living
+TPD-000564,POL-015926,2021-04-18,48,Male,Heavy Manual,Accepted,262673.8913131056,Cancer,Colorectal Cancer,,12 months,To Age 60,Activities of Daily Living
+TPD-000565,POL-024004,2022-07-18,52,Male,White Collar,Accepted,475586.9260944878,Injury/Accident,Burn,,12 months,To Age 65,Activities of Daily Living
+TPD-000566,POL-002706,2015-11-29,43,Female,Heavy Manual,Accepted,823329.6576717596,Cancer,Colorectal Cancer,,6 months,5 Years,Any Occupation
+TPD-000567,POL-004066,2018-03-20,26,Female,Blue Collar,Accepted,463239.25854373083,Musculoskeletal,Spinal Disorder,,3 months,To Age 65,Any Occupation
+TPD-000568,POL-000946,2023-05-21,48,Male,Heavy Manual,Accepted,1051741.6232492246,Musculoskeletal,Joint Disorder,,6 months,To Age 60,Any Occupation
+TPD-000569,POL-020635,2022-03-18,60,Female,Heavy Manual,Accepted,464585.18537564314,Neurological,Epilepsy,,3 months,To Age 65,Activities of Daily Living
+TPD-000570,POL-029810,2021-03-16,51,Female,Heavy Manual,Accepted,312781.5063449657,Musculoskeletal,Back Disorder,,6 months,5 Years,Any Occupation
+TPD-000571,POL-010959,2017-04-10,53,Male,White Collar,Declined,392043.94901807007,Musculoskeletal,Spinal Disorder,Exclusion Applied,12 months,5 Years,Own Occupation
+TPD-000572,POL-023035,2016-07-25,53,Male,Light Manual,Withdrawn,260043.51869402995,Musculoskeletal,Back Disorder,,6 months,5 Years,Own Occupation
+TPD-000573,POL-009993,2021-04-04,60,Male,White Collar,Accepted,964048.7235058501,Cardiovascular,Stroke,,6 months,To Age 60,Activities of Daily Living
+TPD-000574,POL-022634,2024-11-02,22,Female,Blue Collar,Accepted,412636.3927957351,Musculoskeletal,Neck Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000575,POL-018659,2017-04-03,54,Female,Light Manual,Accepted,138032.66481280822,Musculoskeletal,Arthritis,,3 months,To Age 70,Any Occupation
+TPD-000576,POL-018876,2022-03-26,42,Male,Blue Collar,Accepted,404083.4368377326,Musculoskeletal,Neck Disorder,,3 months,To Age 60,Activities of Daily Living
+TPD-000577,POL-022875,2017-06-29,52,Female,White Collar,Accepted,216660.09050659227,Mental Health,Stress-Related,,12 months,5 Years,Activities of Daily Living
+TPD-000578,POL-020827,2023-01-18,30,Female,Heavy Manual,Accepted,198381.79385861085,Cancer,Melanoma,,3 months,To Age 65,Any Occupation
+TPD-000579,POL-026765,2016-07-12,35,Female,White Collar,Accepted,249264.69351133634,Mental Health,Depression,,6 months,2 Years,Any Occupation
+TPD-000580,POL-016512,2022-04-10,52,Female,White Collar,Accepted,922752.6688222983,Cardiovascular,Hypertension,,12 months,To Age 65,Own Occupation
+TPD-000581,POL-007134,2023-02-07,56,Male,Light Manual,Accepted,323272.67234258156,Injury/Accident,Head Injury,,12 months,To Age 60,Activities of Daily Living
+TPD-000582,POL-029774,2022-12-18,37,Female,Homemaker,Accepted,518108.40749399376,Musculoskeletal,Spinal Disorder,,3 months,To Age 65,Own Occupation
+TPD-000583,POL-003162,2019-08-25,60,Male,Heavy Manual,Withdrawn,561441.0514522765,Other,Other,,3 months,To Age 70,Own Occupation
+TPD-000584,POL-010520,2021-08-03,46,Female,Homemaker,Accepted,463015.63985686906,Cancer,Colorectal Cancer,,12 months,2 Years,Own Occupation
+TPD-000585,POL-008924,2023-12-14,27,Male,White Collar,Accepted,1066552.4835406933,Injury/Accident,Soft Tissue Injury,,3 months,To Age 60,Activities of Daily Living
+TPD-000586,POL-029374,2020-07-07,48,Male,Heavy Manual,Accepted,148768.70844003616,Musculoskeletal,Spinal Disorder,,3 months,To Age 65,Any Occupation
+TPD-000587,POL-016449,2017-05-16,42,Male,Heavy Manual,Accepted,502504.32935995265,Cancer,Other Cancer,,12 months,5 Years,Activities of Daily Living
+TPD-000588,POL-020978,2015-11-21,21,Female,Light Manual,Accepted,107624.51345475874,Musculoskeletal,Spinal Disorder,,6 months,To Age 65,Any Occupation
+TPD-000589,POL-001689,2019-10-08,26,Male,Blue Collar,Accepted,111926.07880935661,Cardiovascular,Stroke,,6 months,To Age 60,Activities of Daily Living
+TPD-000590,POL-003499,2021-04-03,49,Male,Light Manual,Accepted,478745.96587420045,Injury/Accident,Fracture,,3 months,2 Years,Any Occupation
+TPD-000591,POL-008273,2024-06-22,31,Male,Light Manual,Accepted,449516.7646669687,Cardiovascular,Heart Disease,,12 months,5 Years,Own Occupation
+TPD-000592,POL-019719,2023-06-07,25,Female,White Collar,Accepted,183567.88271746342,Mental Health,Depression,,3 months,To Age 70,Activities of Daily Living
+TPD-000593,POL-013267,2016-03-24,44,Female,Homemaker,Accepted,480162.6520955602,Neurological,Parkinson's Disease,,12 months,To Age 60,Own Occupation
+TPD-000594,POL-020357,2015-02-09,30,Female,Blue Collar,Accepted,302973.1986967859,Cancer,Other Cancer,,12 months,2 Years,Own Occupation
+TPD-000595,POL-014529,2019-08-26,45,Male,White Collar,Declined,299980.9936598058,Cancer,Other Cancer,Insufficient Medical Evidence,12 months,2 Years,Any Occupation
+TPD-000596,POL-005031,2024-10-27,43,Male,White Collar,Withdrawn,421190.3641438228,Mental Health,Adjustment Disorder,,12 months,To Age 65,Own Occupation
+TPD-000597,POL-009390,2021-09-28,60,Female,Homemaker,Declined,331729.6398167413,Cancer,Breast Cancer,Not Under Definition,12 months,To Age 70,Own Occupation
+TPD-000598,POL-026238,2020-09-08,20,Male,Light Manual,Accepted,279288.60893930215,Cancer,Other Cancer,,3 months,To Age 70,Any Occupation
+TPD-000599,POL-023521,2019-04-27,50,Female,Light Manual,Accepted,509056.72235529893,Other,Gastrointestinal,,3 months,To Age 65,Own Occupation
+TPD-000600,POL-002418,2022-04-01,33,Female,Heavy Manual,Accepted,456123.29296041245,Cancer,Lung Cancer,,6 months,2 Years,Any Occupation
+TPD-000601,POL-025319,2019-10-20,24,Female,White Collar,Accepted,309895.8449229203,Neurological,Epilepsy,,3 months,To Age 65,Own Occupation
+TPD-000602,POL-026134,2022-02-28,56,Male,White Collar,Accepted,298894.0876199585,Cardiovascular,Hypertension,,6 months,5 Years,Own Occupation
+TPD-000603,POL-028605,2020-03-12,55,Male,Professional,Accepted,536046.5960057264,Mental Health,Adjustment Disorder,,3 months,To Age 65,Own Occupation
+TPD-000604,POL-001563,2019-05-12,38,Male,Blue Collar,Withdrawn,331998.9297801559,Neurological,Neuropathy,,12 months,To Age 65,Activities of Daily Living
+TPD-000605,POL-014272,2022-07-21,55,Male,Homemaker,Accepted,751917.8795734482,Cancer,Colorectal Cancer,,3 months,To Age 70,Any Occupation
+TPD-000606,POL-005183,2016-03-24,50,Female,Light Manual,Declined,354287.2201721984,Cardiovascular,Hypertension,Exclusion Applied,6 months,2 Years,Any Occupation
+TPD-000607,POL-005828,2015-01-04,42,Female,Professional,Accepted,389403.82669841097,Musculoskeletal,Spinal Disorder,,12 months,To Age 70,Own Occupation
+TPD-000608,POL-000826,2018-12-20,32,Male,Light Manual,Accepted,287976.9171280985,Musculoskeletal,Joint Disorder,,3 months,5 Years,Own Occupation
+TPD-000609,POL-021339,2023-07-10,60,Male,Hazardous,Accepted,296617.57869092777,Cardiovascular,Stroke,,3 months,To Age 65,Any Occupation
+TPD-000610,POL-006988,2020-04-23,48,Female,Light Manual,Accepted,169505.90179765632,Injury/Accident,Amputation,,12 months,To Age 60,Own Occupation
+TPD-000611,POL-004216,2023-09-26,63,Male,Light Manual,Accepted,208849.1959990666,Cardiovascular,Cardiomyopathy,,3 months,To Age 70,Activities of Daily Living
+TPD-000612,POL-012791,2023-02-03,62,Female,Homemaker,Accepted,628235.6430178152,Musculoskeletal,Back Disorder,,3 months,2 Years,Own Occupation
+TPD-000613,POL-022394,2024-10-25,46,Male,White Collar,Accepted,817961.8791104489,Injury/Accident,Fracture,,6 months,To Age 70,Own Occupation
+TPD-000614,POL-024511,2018-05-31,46,Male,White Collar,Withdrawn,351854.68742553773,Musculoskeletal,Spinal Disorder,,3 months,To Age 60,Any Occupation
+TPD-000615,POL-005366,2020-03-21,48,Female,Hazardous,Accepted,167951.50995458767,Cardiovascular,Heart Disease,,3 months,To Age 60,Any Occupation
+TPD-000616,POL-014414,2020-01-07,37,Female,Professional,Accepted,184557.86884541775,Mental Health,PTSD,,3 months,To Age 65,Any Occupation
+TPD-000617,POL-014607,2021-02-22,60,Male,Blue Collar,Accepted,476930.12931170786,Cardiovascular,Cardiomyopathy,,6 months,2 Years,Own Occupation
+TPD-000618,POL-002547,2023-06-07,36,Male,Light Manual,Accepted,262098.58141501798,Musculoskeletal,Back Disorder,,3 months,5 Years,Activities of Daily Living
+TPD-000619,POL-024895,2021-11-02,54,Female,Light Manual,Accepted,556108.714230288,Musculoskeletal,Spinal Disorder,,12 months,To Age 65,Own Occupation
+TPD-000620,POL-023293,2015-11-07,52,Female,Heavy Manual,Accepted,290313.2480626529,Other,Other,,6 months,To Age 60,Own Occupation
+TPD-000621,POL-004140,2016-07-24,52,Male,Professional,Accepted,1181070.6238746843,Cancer,Lung Cancer,,12 months,To Age 65,Any Occupation
+TPD-000622,POL-007937,2023-07-30,57,Female,Blue Collar,Accepted,267786.8599070214,Cancer,Breast Cancer,,6 months,2 Years,Any Occupation
+TPD-000623,POL-013996,2023-01-30,56,Male,White Collar,Accepted,999441.7752711591,Mental Health,PTSD,,6 months,To Age 65,Activities of Daily Living
+TPD-000624,POL-022142,2017-07-09,39,Female,Blue Collar,Withdrawn,604065.7209036382,Mental Health,PTSD,,12 months,To Age 60,Any Occupation
+TPD-000625,POL-010197,2021-11-05,61,Male,Homemaker,Accepted,606861.7465649657,Cardiovascular,Stroke,,3 months,To Age 60,Activities of Daily Living
+TPD-000626,POL-004207,2017-08-10,51,Female,White Collar,Accepted,325528.1052911122,Cancer,Melanoma,,6 months,To Age 70,Activities of Daily Living
+TPD-000627,POL-015297,2016-11-22,45,Male,Heavy Manual,Accepted,293249.6920694416,Musculoskeletal,Back Disorder,,12 months,To Age 70,Activities of Daily Living
+TPD-000628,POL-025049,2018-06-01,46,Male,Light Manual,Accepted,494294.5748857264,Cardiovascular,Stroke,,3 months,To Age 65,Own Occupation
+TPD-000629,POL-006755,2022-08-23,56,Male,Light Manual,Accepted,645274.899133912,Cardiovascular,Cardiomyopathy,,12 months,To Age 70,Own Occupation
+TPD-000630,POL-012501,2019-10-13,39,Male,Light Manual,Accepted,202451.67673140665,Cancer,Melanoma,,12 months,To Age 65,Any Occupation
+TPD-000631,POL-026747,2015-09-20,53,Male,Blue Collar,Accepted,232283.99407433125,Other,Gastrointestinal,,12 months,To Age 65,Own Occupation
+TPD-000632,POL-003555,2015-11-01,19,Male,Blue Collar,Accepted,378784.8978300438,Mental Health,Anxiety,,3 months,2 Years,Own Occupation
+TPD-000633,POL-000887,2024-01-18,54,Female,Homemaker,Accepted,335766.63465701503,Mental Health,Depression,,6 months,2 Years,Any Occupation
+TPD-000634,POL-001276,2019-05-19,46,Male,White Collar,Accepted,322283.5498129731,Mental Health,Anxiety,,12 months,2 Years,Any Occupation
+TPD-000635,POL-002547,2019-07-30,32,Male,Light Manual,Accepted,262098.58141501798,Cardiovascular,Cardiomyopathy,,3 months,To Age 60,Own Occupation
+TPD-000636,POL-024466,2022-01-09,54,Male,Blue Collar,Accepted,367227.834140455,Mental Health,Stress-Related,,12 months,To Age 65,Activities of Daily Living
+TPD-000637,POL-029726,2021-07-11,22,Female,Blue Collar,Declined,221877.91776894437,Mental Health,Anxiety,Exclusion Applied,6 months,5 Years,Activities of Daily Living
+TPD-000638,POL-012354,2022-05-01,54,Male,White Collar,Accepted,248426.2144132986,Injury/Accident,Amputation,,12 months,2 Years,Activities of Daily Living
+TPD-000639,POL-014128,2022-06-23,42,Male,Light Manual,Accepted,297540.37898765825,Musculoskeletal,Spinal Disorder,,3 months,To Age 60,Own Occupation
+TPD-000640,POL-025749,2023-05-31,54,Male,Heavy Manual,Accepted,285890.9359600597,Musculoskeletal,Arthritis,,6 months,To Age 70,Own Occupation
+TPD-000641,POL-008565,2018-08-19,44,Male,White Collar,Accepted,453339.08046378853,Cancer,Lung Cancer,,6 months,2 Years,Any Occupation
+TPD-000642,POL-007572,2020-11-02,55,Male,Light Manual,Accepted,132967.80361886142,Cardiovascular,Stroke,,6 months,To Age 70,Any Occupation
+TPD-000643,POL-016177,2016-08-15,33,Female,Professional,Withdrawn,363501.57972934766,Mental Health,Adjustment Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000644,POL-012742,2020-09-21,34,Male,White Collar,Accepted,586631.8657030219,Cancer,Other Cancer,,12 months,2 Years,Own Occupation
+TPD-000645,POL-014768,2022-09-23,44,Female,Homemaker,Accepted,153773.14514913122,Mental Health,PTSD,,6 months,5 Years,Own Occupation
+TPD-000646,POL-021200,2022-10-29,52,Male,Blue Collar,Accepted,564905.3101757499,Musculoskeletal,Arthritis,,6 months,2 Years,Any Occupation
+TPD-000647,POL-017308,2020-08-24,59,Male,Light Manual,Accepted,319211.492812151,Musculoskeletal,Spinal Disorder,,12 months,To Age 60,Own Occupation
+TPD-000648,POL-015299,2016-11-23,57,Male,Light Manual,Accepted,514207.819582284,Mental Health,Depression,,6 months,To Age 70,Own Occupation
+TPD-000649,POL-007058,2023-10-12,39,Male,Blue Collar,Accepted,190403.60567615042,Mental Health,Anxiety,,6 months,To Age 60,Any Occupation
+TPD-000650,POL-002029,2024-05-15,48,Male,Light Manual,Accepted,235635.1921756254,Injury/Accident,Amputation,,12 months,2 Years,Any Occupation
+TPD-000651,POL-021214,2022-04-22,38,Male,Professional,Accepted,448131.41288404615,Musculoskeletal,Spinal Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000652,POL-009274,2021-12-09,61,Female,Blue Collar,Accepted,319879.09806553216,Cardiovascular,Valvular Disease,,12 months,5 Years,Own Occupation
+TPD-000653,POL-001514,2022-02-01,22,Female,Light Manual,Accepted,467910.86362101854,Cardiovascular,Valvular Disease,,6 months,To Age 60,Activities of Daily Living
+TPD-000654,POL-020020,2022-01-13,59,Male,White Collar,Withdrawn,724745.2009325497,Cancer,Other Cancer,,6 months,To Age 65,Own Occupation
+TPD-000655,POL-005880,2022-09-07,50,Male,Blue Collar,Accepted,376797.54670176056,Cancer,Other Cancer,,6 months,To Age 60,Own Occupation
+TPD-000656,POL-028419,2017-07-09,38,Male,White Collar,Accepted,150809.65291673978,Mental Health,Depression,,12 months,5 Years,Own Occupation
+TPD-000657,POL-001094,2021-08-09,37,Female,White Collar,Declined,307838.39971850463,Mental Health,Anxiety,Not Under Definition,6 months,To Age 60,Any Occupation
+TPD-000658,POL-015339,2024-09-10,28,Female,Homemaker,Accepted,137559.68266909802,Cancer,Colorectal Cancer,,12 months,To Age 70,Activities of Daily Living
+TPD-000659,POL-003706,2020-04-05,52,Male,Professional,Accepted,261338.11815867102,Musculoskeletal,Back Disorder,,3 months,5 Years,Any Occupation
+TPD-000660,POL-007393,2019-02-07,31,Male,Light Manual,Accepted,414540.92157840944,Cancer,Colorectal Cancer,,6 months,To Age 70,Own Occupation
+TPD-000661,POL-009035,2019-06-06,52,Female,Heavy Manual,Accepted,296331.368201811,Cancer,Other Cancer,,12 months,5 Years,Own Occupation
+TPD-000662,POL-021386,2015-12-29,53,Male,Light Manual,Accepted,362166.68772518396,Cancer,Prostate Cancer,,3 months,To Age 65,Any Occupation
+TPD-000663,POL-027301,2019-10-31,60,Female,Professional,Accepted,396370.59369730623,Mental Health,Adjustment Disorder,,6 months,2 Years,Any Occupation
+TPD-000664,POL-022156,2022-10-26,36,Male,Blue Collar,Accepted,165673.29338366038,Mental Health,Depression,,3 months,To Age 70,Any Occupation
+TPD-000665,POL-012735,2024-01-29,34,Male,White Collar,Accepted,2489188.32918156,Mental Health,Anxiety,,6 months,To Age 60,Activities of Daily Living
+TPD-000666,POL-000364,2019-05-02,42,Male,Heavy Manual,Pending,494512.7911910021,Cancer,Other Cancer,,6 months,2 Years,Activities of Daily Living
+TPD-000667,POL-003732,2021-11-22,61,Male,White Collar,Accepted,173974.38072552765,Musculoskeletal,Back Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000668,POL-014914,2019-08-17,50,Male,Heavy Manual,Accepted,865270.9254466727,Mental Health,Stress-Related,,12 months,To Age 65,Activities of Daily Living
+TPD-000669,POL-022812,2019-06-30,49,Female,Blue Collar,Accepted,234521.10113016685,Cancer,Prostate Cancer,,3 months,2 Years,Any Occupation
+TPD-000670,POL-027705,2021-01-10,53,Male,Light Manual,Accepted,824799.8216635698,Neurological,Epilepsy,,12 months,To Age 65,Activities of Daily Living
+TPD-000671,POL-008637,2023-02-05,58,Female,Blue Collar,Accepted,210531.10526835293,Musculoskeletal,Arthritis,,3 months,5 Years,Own Occupation
+TPD-000672,POL-012098,2022-06-28,43,Male,Light Manual,Withdrawn,280782.5100555386,Mental Health,Adjustment Disorder,,6 months,5 Years,Own Occupation
+TPD-000673,POL-021741,2021-11-15,42,Male,Professional,Accepted,279133.9884283074,Neurological,Epilepsy,,12 months,To Age 65,Activities of Daily Living
+TPD-000674,POL-009678,2024-12-27,61,Male,Light Manual,Accepted,342754.81343024125,Cardiovascular,Hypertension,,6 months,5 Years,Any Occupation
+TPD-000675,POL-000481,2018-07-06,52,Male,Heavy Manual,Accepted,280059.0138080852,Mental Health,Depression,,6 months,To Age 60,Own Occupation
+TPD-000676,POL-025317,2021-10-13,59,Male,Light Manual,Accepted,232593.1647030889,Cardiovascular,Heart Disease,,3 months,To Age 65,Own Occupation
+TPD-000677,POL-020689,2023-10-09,63,Male,Professional,Accepted,338427.6119905258,Mental Health,Anxiety,,12 months,To Age 60,Activities of Daily Living
+TPD-000678,POL-005660,2023-01-17,49,Male,Heavy Manual,Accepted,697967.1865547239,Cancer,Prostate Cancer,,3 months,5 Years,Any Occupation
+TPD-000679,POL-020017,2022-08-27,47,Male,White Collar,Withdrawn,1086107.1589731018,Cancer,Prostate Cancer,,3 months,5 Years,Any Occupation
+TPD-000680,POL-027826,2024-07-14,48,Female,Heavy Manual,Accepted,300873.46265878173,Cancer,Melanoma,,6 months,To Age 70,Activities of Daily Living
+TPD-000681,POL-021552,2020-01-05,47,Male,Blue Collar,Accepted,405065.8497153971,Mental Health,Stress-Related,,3 months,5 Years,Any Occupation
+TPD-000682,POL-029975,2018-09-19,55,Male,Blue Collar,Accepted,661870.8487364523,Mental Health,Stress-Related,,12 months,To Age 60,Own Occupation
+TPD-000683,POL-015192,2024-01-04,64,Female,Blue Collar,Accepted,568149.6428773018,Mental Health,Stress-Related,,3 months,2 Years,Activities of Daily Living
+TPD-000684,POL-012068,2023-08-05,33,Male,Heavy Manual,Accepted,281159.3254941788,Neurological,Parkinson's Disease,,12 months,To Age 60,Any Occupation
+TPD-000685,POL-024074,2018-01-11,41,Female,White Collar,Accepted,450511.17414230027,Cancer,Breast Cancer,,12 months,To Age 65,Any Occupation
+TPD-000686,POL-026314,2022-04-01,62,Male,Professional,Accepted,300866.5705907211,Injury/Accident,Fracture,,12 months,5 Years,Activities of Daily Living
+TPD-000687,POL-021194,2023-10-09,52,Male,Light Manual,Declined,453423.226877654,Musculoskeletal,Joint Disorder,Insufficient Medical Evidence,3 months,To Age 60,Any Occupation
+TPD-000688,POL-006690,2024-04-28,52,Male,White Collar,Accepted,429464.15150612214,Injury/Accident,Burn,,12 months,To Age 70,Any Occupation
+TPD-000689,POL-009764,2023-09-29,36,Male,Blue Collar,Accepted,876895.8761468574,Neurological,Multiple Sclerosis,,3 months,2 Years,Own Occupation
+TPD-000690,POL-015182,2023-01-15,44,Female,Light Manual,Accepted,252927.9620274332,Mental Health,Depression,,3 months,To Age 60,Any Occupation
+TPD-000691,POL-021502,2024-01-05,49,Female,Heavy Manual,Withdrawn,467931.601026491,Musculoskeletal,Neck Disorder,,3 months,To Age 60,Any Occupation
+TPD-000692,POL-007310,2023-11-21,45,Male,White Collar,Accepted,249069.38768171694,Musculoskeletal,Spinal Disorder,,12 months,To Age 70,Any Occupation
+TPD-000693,POL-025069,2022-12-05,45,Female,Professional,Accepted,313040.0203298644,Mental Health,Stress-Related,,12 months,To Age 60,Activities of Daily Living
+TPD-000694,POL-010388,2019-11-24,29,Female,Hazardous,Accepted,453381.3436880315,Cardiovascular,Hypertension,,3 months,To Age 60,Own Occupation
+TPD-000695,POL-011570,2016-01-02,49,Male,White Collar,Withdrawn,368959.87460154085,Musculoskeletal,Back Disorder,,3 months,5 Years,Own Occupation
+TPD-000696,POL-009305,2021-11-20,61,Female,White Collar,Accepted,211734.78898974037,Musculoskeletal,Neck Disorder,,3 months,To Age 65,Activities of Daily Living
+TPD-000697,POL-019852,2017-01-28,53,Female,Light Manual,Accepted,505069.8844563748,Neurological,Multiple Sclerosis,,12 months,To Age 60,Any Occupation
+TPD-000698,POL-012395,2020-08-07,47,Male,Blue Collar,Accepted,366508.869557628,Neurological,Parkinson's Disease,,3 months,5 Years,Activities of Daily Living
+TPD-000699,POL-024701,2022-09-18,41,Female,White Collar,Accepted,257809.799226284,Musculoskeletal,Back Disorder,,12 months,To Age 65,Any Occupation
+TPD-000700,POL-018190,2017-01-31,52,Female,White Collar,Accepted,301766.19825705275,Neurological,Motor Neurone Disease,,6 months,2 Years,Activities of Daily Living
+TPD-000701,POL-007476,2024-08-18,51,Male,Blue Collar,Declined,400623.46363723924,Cardiovascular,Cardiomyopathy,Fraud,6 months,To Age 60,Any Occupation
+TPD-000702,POL-002511,2020-01-29,53,Male,White Collar,Withdrawn,770532.6233942102,Mental Health,Depression,,6 months,To Age 65,Own Occupation
+TPD-000703,POL-024092,2024-06-06,53,Male,Homemaker,Accepted,502364.1125274854,Musculoskeletal,Spinal Disorder,,12 months,5 Years,Any Occupation
+TPD-000704,POL-000170,2015-06-02,44,Female,Heavy Manual,Accepted,345092.83520488907,Musculoskeletal,Back Disorder,,6 months,2 Years,Any Occupation
+TPD-000705,POL-013505,2022-08-13,62,Male,Heavy Manual,Accepted,206229.10459887862,Mental Health,PTSD,,12 months,To Age 70,Own Occupation
+TPD-000706,POL-017646,2019-05-14,58,Female,Light Manual,Accepted,382108.967617851,Cancer,Prostate Cancer,,6 months,2 Years,Any Occupation
+TPD-000707,POL-003403,2017-03-04,54,Male,Hazardous,Accepted,311469.58145757706,Cancer,Lung Cancer,,12 months,2 Years,Own Occupation
+TPD-000708,POL-000359,2023-07-25,53,Male,Blue Collar,Accepted,414617.8939459702,Cardiovascular,Hypertension,,6 months,To Age 65,Own Occupation
+TPD-000709,POL-016859,2020-03-16,57,Female,White Collar,Accepted,317054.90391519415,Injury/Accident,Fracture,,3 months,5 Years,Any Occupation
+TPD-000710,POL-028825,2020-10-14,35,Male,Light Manual,Accepted,350691.96579364786,Cancer,Melanoma,,6 months,To Age 70,Activities of Daily Living
+TPD-000711,POL-007467,2020-06-13,57,Female,Blue Collar,Accepted,256140.94629957242,Mental Health,Adjustment Disorder,,6 months,To Age 70,Own Occupation
+TPD-000712,POL-007447,2017-02-07,41,Male,Homemaker,Accepted,180250.90183904528,Musculoskeletal,Arthritis,,12 months,To Age 60,Any Occupation
+TPD-000713,POL-019481,2016-09-21,23,Female,Heavy Manual,Accepted,349184.21926752414,Cancer,Lung Cancer,,3 months,To Age 65,Activities of Daily Living
+TPD-000714,POL-022435,2018-06-14,51,Male,Light Manual,Accepted,444373.47519335983,Injury/Accident,Fracture,,6 months,To Age 70,Own Occupation
+TPD-000715,POL-002698,2021-10-07,62,Female,White Collar,Accepted,227408.27528819587,Injury/Accident,Soft Tissue Injury,,3 months,To Age 60,Any Occupation
+TPD-000716,POL-010148,2023-08-01,64,Male,Heavy Manual,Accepted,100000.0,Musculoskeletal,Arthritis,,3 months,2 Years,Any Occupation
+TPD-000717,POL-008465,2023-12-01,60,Male,Blue Collar,Accepted,256313.34693739508,Cancer,Breast Cancer,,3 months,2 Years,Own Occupation
+TPD-000718,POL-024113,2021-04-24,58,Female,Heavy Manual,Accepted,370814.98017321824,Injury/Accident,Burn,,12 months,To Age 70,Own Occupation
+TPD-000719,POL-019817,2018-10-24,22,Female,Heavy Manual,Accepted,152939.8888469929,Mental Health,Adjustment Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000720,POL-026516,2019-12-25,42,Male,Hazardous,Accepted,146818.55739884975,Cancer,Prostate Cancer,,12 months,To Age 70,Activities of Daily Living
+TPD-000721,POL-011562,2024-02-12,37,Female,White Collar,Accepted,264557.3855592482,Cancer,Other Cancer,,3 months,To Age 70,Any Occupation
+TPD-000722,POL-021556,2022-11-10,46,Male,Blue Collar,Accepted,282003.6094503518,Injury/Accident,Burn,,6 months,5 Years,Any Occupation
+TPD-000723,POL-013058,2024-03-22,48,Female,White Collar,Accepted,805558.1355528762,Mental Health,Stress-Related,,12 months,2 Years,Activities of Daily Living
+TPD-000724,POL-014487,2016-09-07,41,Male,Heavy Manual,Accepted,110422.99742981498,Cardiovascular,Stroke,,6 months,5 Years,Activities of Daily Living
+TPD-000725,POL-024466,2023-05-16,55,Male,Blue Collar,Accepted,367227.834140455,Cancer,Colorectal Cancer,,3 months,2 Years,Any Occupation
+TPD-000726,POL-011166,2015-06-05,42,Female,Light Manual,Accepted,592090.4584514558,Cancer,Melanoma,,6 months,To Age 70,Own Occupation
+TPD-000727,POL-000594,2021-02-16,39,Male,Blue Collar,Accepted,159844.26333799673,Cancer,Breast Cancer,,3 months,To Age 70,Activities of Daily Living
+TPD-000728,POL-023076,2020-03-19,48,Male,White Collar,Declined,440198.22009135305,Musculoskeletal,Neck Disorder,Fraud,3 months,To Age 60,Own Occupation
+TPD-000729,POL-003884,2017-11-21,50,Male,White Collar,Accepted,394539.273535217,Mental Health,PTSD,,3 months,To Age 70,Activities of Daily Living
+TPD-000730,POL-024249,2016-05-22,55,Female,Light Manual,Accepted,542157.0861055928,Mental Health,Depression,,3 months,5 Years,Activities of Daily Living
+TPD-000731,POL-025188,2021-03-02,50,Male,Blue Collar,Declined,807882.569304453,Cancer,Other Cancer,Pre-existing Condition,3 months,To Age 70,Activities of Daily Living
+TPD-000732,POL-026391,2019-12-08,44,Male,Light Manual,Accepted,366462.84179924545,Cancer,Other Cancer,,6 months,To Age 60,Any Occupation
+TPD-000733,POL-009721,2021-06-18,48,Female,Heavy Manual,Withdrawn,205679.83992230907,Neurological,Neuropathy,,3 months,5 Years,Activities of Daily Living
+TPD-000734,POL-019516,2020-05-04,29,Female,Light Manual,Accepted,226778.85555080467,Musculoskeletal,Arthritis,,3 months,To Age 60,Activities of Daily Living
+TPD-000735,POL-010644,2018-08-27,38,Male,Homemaker,Accepted,159666.74187132542,Cancer,Prostate Cancer,,6 months,To Age 65,Own Occupation
+TPD-000736,POL-024078,2018-02-01,42,Male,White Collar,Accepted,1011557.3779051297,Injury/Accident,Head Injury,,6 months,2 Years,Activities of Daily Living
+TPD-000737,POL-012786,2022-04-13,59,Female,Heavy Manual,Accepted,250804.77226508255,Musculoskeletal,Joint Disorder,,6 months,To Age 70,Own Occupation
+TPD-000738,POL-012362,2017-08-31,28,Female,Heavy Manual,Accepted,593912.9693585593,Musculoskeletal,Joint Disorder,,12 months,To Age 60,Own Occupation
+TPD-000739,POL-018530,2021-08-10,48,Male,White Collar,Accepted,903088.0724837505,Musculoskeletal,Arthritis,,3 months,To Age 70,Any Occupation
+TPD-000740,POL-011045,2015-05-30,37,Female,Light Manual,Accepted,907244.6327399111,Cardiovascular,Hypertension,,12 months,5 Years,Activities of Daily Living
+TPD-000741,POL-021584,2024-07-29,62,Female,Homemaker,Accepted,266948.17111957003,Musculoskeletal,Neck Disorder,,3 months,2 Years,Activities of Daily Living
+TPD-000742,POL-015857,2021-01-03,54,Male,Blue Collar,Pending,247152.9997865312,Musculoskeletal,Joint Disorder,,12 months,5 Years,Own Occupation
+TPD-000743,POL-019708,2023-02-06,52,Male,Heavy Manual,Accepted,181963.4224094051,Cancer,Prostate Cancer,,12 months,2 Years,Activities of Daily Living
+TPD-000744,POL-013982,2023-11-13,58,Male,Light Manual,Accepted,337145.2189735636,Injury/Accident,Soft Tissue Injury,,12 months,2 Years,Activities of Daily Living
+TPD-000745,POL-005251,2019-11-27,42,Male,Blue Collar,Accepted,197193.60050844122,Musculoskeletal,Joint Disorder,,6 months,To Age 70,Own Occupation
+TPD-000746,POL-015682,2018-10-17,55,Male,Blue Collar,Accepted,672850.2683045067,Cancer,Colorectal Cancer,,12 months,To Age 65,Activities of Daily Living
+TPD-000747,POL-007189,2022-09-02,55,Male,Blue Collar,Accepted,435544.4532972203,Musculoskeletal,Spinal Disorder,,12 months,To Age 65,Any Occupation
+TPD-000748,POL-000906,2022-01-03,62,Male,Hazardous,Accepted,421393.1520431525,Cancer,Prostate Cancer,,6 months,To Age 65,Any Occupation
+TPD-000749,POL-019958,2018-08-20,45,Female,White Collar,Accepted,585190.9470810283,Mental Health,Stress-Related,,6 months,To Age 60,Any Occupation
+TPD-000750,POL-007478,2022-05-10,34,Male,Heavy Manual,Accepted,152920.86767896885,Cancer,Breast Cancer,,12 months,To Age 60,Activities of Daily Living
+TPD-000751,POL-007938,2015-10-07,55,Male,Heavy Manual,Accepted,234074.35720847087,Cancer,Lung Cancer,,6 months,To Age 70,Own Occupation
+TPD-000752,POL-025385,2023-09-30,57,Female,Light Manual,Accepted,340116.7376319648,Injury/Accident,Burn,,12 months,To Age 65,Any Occupation
+TPD-000753,POL-028308,2021-05-31,54,Female,Heavy Manual,Accepted,201452.30820329755,Cancer,Lung Cancer,,6 months,2 Years,Own Occupation
+TPD-000754,POL-025273,2019-11-22,55,Male,Light Manual,Accepted,356766.0167056373,Mental Health,Adjustment Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000755,POL-006826,2023-10-08,32,Male,White Collar,Accepted,617985.1638782696,Cancer,Lung Cancer,,3 months,To Age 60,Activities of Daily Living
+TPD-000756,POL-027620,2022-11-02,61,Male,Light Manual,Accepted,319401.5523743493,Cancer,Melanoma,,3 months,5 Years,Activities of Daily Living
+TPD-000757,POL-014788,2021-01-25,52,Male,Blue Collar,Accepted,162932.0281580679,Musculoskeletal,Neck Disorder,,3 months,To Age 70,Any Occupation
+TPD-000758,POL-004307,2018-02-03,36,Male,Professional,Accepted,1231609.3012685785,Musculoskeletal,Back Disorder,,3 months,5 Years,Any Occupation
+TPD-000759,POL-006232,2016-08-23,44,Female,Heavy Manual,Accepted,140264.04277791776,Cancer,Prostate Cancer,,3 months,To Age 65,Activities of Daily Living
+TPD-000760,POL-020382,2020-08-02,40,Female,Professional,Accepted,366358.84710472554,Cancer,Melanoma,,3 months,To Age 60,Activities of Daily Living
+TPD-000761,POL-024528,2020-11-17,55,Female,White Collar,Accepted,955932.7291107823,Mental Health,Anxiety,,3 months,5 Years,Activities of Daily Living
+TPD-000762,POL-028935,2018-10-23,43,Male,White Collar,Accepted,450438.47109878575,Mental Health,Anxiety,,12 months,To Age 60,Own Occupation
+TPD-000763,POL-010744,2020-10-24,31,Male,White Collar,Declined,773053.6426499103,Cancer,Colorectal Cancer,Pre-existing Condition,12 months,2 Years,Any Occupation
+TPD-000764,POL-023762,2023-12-23,34,Male,White Collar,Accepted,392402.91946408205,Cancer,Prostate Cancer,,3 months,To Age 70,Any Occupation
+TPD-000765,POL-014480,2024-02-12,53,Female,White Collar,Accepted,591086.4029310677,Mental Health,Stress-Related,,6 months,To Age 60,Own Occupation
+TPD-000766,POL-020307,2024-08-10,45,Female,Homemaker,Accepted,292954.82755727315,Neurological,Multiple Sclerosis,,6 months,To Age 60,Activities of Daily Living
+TPD-000767,POL-020982,2017-11-06,42,Male,Blue Collar,Declined,205431.63395822066,Injury/Accident,Amputation,Pre-existing Condition,3 months,To Age 65,Any Occupation
+TPD-000768,POL-028886,2023-12-19,38,Female,Heavy Manual,Accepted,194852.8629231435,Cancer,Other Cancer,,6 months,2 Years,Any Occupation
+TPD-000769,POL-006953,2023-02-25,45,Male,Heavy Manual,Declined,952712.7593383441,Cancer,Colorectal Cancer,Not Permanently Disabled,6 months,To Age 60,Own Occupation
+TPD-000770,POL-007158,2021-12-05,43,Male,White Collar,Accepted,167656.65174421848,Cardiovascular,Cardiomyopathy,,12 months,2 Years,Activities of Daily Living
+TPD-000771,POL-020635,2015-06-29,53,Female,Heavy Manual,Accepted,464585.18537564314,Musculoskeletal,Back Disorder,,12 months,To Age 70,Any Occupation
+TPD-000772,POL-014788,2015-05-08,46,Male,Blue Collar,Accepted,162932.0281580679,Mental Health,Anxiety,,12 months,To Age 70,Any Occupation
+TPD-000773,POL-002393,2018-10-15,35,Male,Professional,Accepted,347514.1805514805,Mental Health,Depression,,12 months,5 Years,Any Occupation
+TPD-000774,POL-014429,2023-01-11,38,Male,White Collar,Declined,388916.0153412283,Musculoskeletal,Back Disorder,Fraud,6 months,To Age 70,Any Occupation
+TPD-000775,POL-029374,2024-09-05,52,Male,Heavy Manual,Accepted,148768.70844003616,Cardiovascular,Valvular Disease,,12 months,2 Years,Activities of Daily Living
+TPD-000776,POL-002276,2024-12-06,46,Female,Light Manual,Withdrawn,300427.2326149758,Musculoskeletal,Back Disorder,,6 months,5 Years,Activities of Daily Living
+TPD-000777,POL-014580,2023-04-03,41,Female,White Collar,Accepted,469554.5809084983,Musculoskeletal,Arthritis,,6 months,To Age 60,Any Occupation
+TPD-000778,POL-008242,2018-05-24,45,Female,Homemaker,Accepted,128980.29812555191,Mental Health,Depression,,6 months,To Age 60,Any Occupation
+TPD-000779,POL-009550,2016-05-14,19,Female,Blue Collar,Accepted,169262.8764648747,Mental Health,Stress-Related,,12 months,To Age 65,Any Occupation
+TPD-000780,POL-016804,2023-02-28,31,Male,Blue Collar,Accepted,330772.1302519267,Cancer,Breast Cancer,,6 months,To Age 65,Own Occupation
+TPD-000781,POL-012491,2019-04-09,51,Female,White Collar,Accepted,226559.18938835038,Musculoskeletal,Arthritis,,6 months,2 Years,Own Occupation
+TPD-000782,POL-010685,2024-03-28,38,Female,White Collar,Accepted,646429.2215194529,Cancer,Prostate Cancer,,3 months,2 Years,Activities of Daily Living
+TPD-000783,POL-004758,2024-06-30,29,Male,Blue Collar,Accepted,281500.3664982165,Mental Health,Anxiety,,3 months,To Age 65,Activities of Daily Living
+TPD-000784,POL-022592,2015-03-24,49,Male,Blue Collar,Accepted,542766.4583212496,Mental Health,Adjustment Disorder,,12 months,2 Years,Own Occupation
+TPD-000785,POL-022241,2024-09-14,53,Male,White Collar,Accepted,512086.9507181264,Cancer,Breast Cancer,,3 months,To Age 70,Any Occupation
+TPD-000786,POL-019623,2021-10-21,56,Female,Blue Collar,Accepted,315861.18391159124,Cancer,Colorectal Cancer,,6 months,To Age 65,Activities of Daily Living
+TPD-000787,POL-007145,2018-03-01,54,Male,Blue Collar,Accepted,208447.11084466006,Cancer,Colorectal Cancer,,6 months,5 Years,Activities of Daily Living
+TPD-000788,POL-021400,2024-12-13,53,Male,Heavy Manual,Accepted,188983.53999428177,Mental Health,Stress-Related,,12 months,To Age 60,Activities of Daily Living
+TPD-000789,POL-028188,2023-07-23,59,Male,White Collar,Accepted,355304.097647431,Mental Health,Depression,,3 months,To Age 60,Own Occupation
+TPD-000790,POL-019390,2015-09-11,42,Male,White Collar,Accepted,378316.0903346992,Cardiovascular,Stroke,,3 months,2 Years,Activities of Daily Living
+TPD-000791,POL-016976,2022-08-08,56,Female,Blue Collar,Accepted,294212.93687032827,Neurological,Multiple Sclerosis,,3 months,To Age 70,Any Occupation
+TPD-000792,POL-028181,2018-03-13,28,Male,Blue Collar,Accepted,870197.2701366496,Musculoskeletal,Joint Disorder,,6 months,5 Years,Any Occupation
+TPD-000793,POL-001251,2020-09-06,45,Male,Blue Collar,Accepted,832535.1498975756,Mental Health,Anxiety,,3 months,To Age 65,Any Occupation
+TPD-000794,POL-003667,2024-02-07,49,Female,Light Manual,Accepted,313883.4223391908,Injury/Accident,Burn,,6 months,2 Years,Any Occupation
+TPD-000795,POL-014017,2015-05-29,42,Female,White Collar,Accepted,256816.26914453323,Mental Health,Depression,,3 months,To Age 70,Own Occupation
+TPD-000796,POL-008599,2017-06-20,43,Male,Heavy Manual,Accepted,182437.78317384562,Musculoskeletal,Neck Disorder,,6 months,To Age 70,Activities of Daily Living
+TPD-000797,POL-009592,2020-04-14,46,Male,White Collar,Accepted,157000.88756200008,Mental Health,Depression,,12 months,2 Years,Any Occupation
+TPD-000798,POL-016860,2018-10-05,51,Female,Blue Collar,Accepted,462131.2184868334,Mental Health,PTSD,,6 months,5 Years,Activities of Daily Living
+TPD-000799,POL-017461,2023-04-20,27,Female,Blue Collar,Accepted,676554.0187621667,Musculoskeletal,Joint Disorder,,6 months,2 Years,Any Occupation
+TPD-000800,POL-022057,2018-05-07,52,Male,Blue Collar,Accepted,281186.16691154765,Mental Health,Depression,,6 months,To Age 60,Activities of Daily Living
+TPD-000801,POL-016830,2017-11-23,26,Male,Light Manual,Accepted,284982.5810456202,Musculoskeletal,Arthritis,,12 months,To Age 65,Own Occupation
+TPD-000802,POL-007634,2024-01-08,40,Female,Blue Collar,Accepted,212738.71145187496,Musculoskeletal,Neck Disorder,,3 months,To Age 70,Own Occupation
+TPD-000803,POL-023859,2024-02-06,32,Male,Blue Collar,Accepted,313565.63230489014,Other,Infectious Disease,,12 months,5 Years,Any Occupation
+TPD-000804,POL-026908,2023-06-02,44,Male,Blue Collar,Accepted,380161.9256038843,Cardiovascular,Hypertension,,6 months,5 Years,Own Occupation
+TPD-000805,POL-020711,2019-06-17,50,Male,White Collar,Accepted,956430.511693984,Other,Gastrointestinal,,3 months,To Age 60,Activities of Daily Living
+TPD-000806,POL-003078,2023-06-15,55,Female,Light Manual,Accepted,190680.2900342776,Musculoskeletal,Back Disorder,,3 months,2 Years,Own Occupation
+TPD-000807,POL-018199,2016-12-23,48,Male,White Collar,Accepted,511748.7024229667,Musculoskeletal,Spinal Disorder,,3 months,To Age 70,Activities of Daily Living
+TPD-000808,POL-002117,2016-08-07,32,Female,Light Manual,Accepted,192254.54067297536,Mental Health,Anxiety,,6 months,To Age 65,Own Occupation
+TPD-000809,POL-008697,2017-02-06,50,Female,Professional,Accepted,584889.0922089145,Cardiovascular,Heart Disease,,6 months,To Age 70,Activities of Daily Living
+TPD-000810,POL-023160,2023-12-19,57,Female,White Collar,Accepted,401783.010988425,Musculoskeletal,Joint Disorder,,12 months,5 Years,Activities of Daily Living
+TPD-000811,POL-008169,2024-07-15,37,Male,Light Manual,Accepted,276778.3587918789,Injury/Accident,Burn,,12 months,2 Years,Activities of Daily Living
+TPD-000812,POL-003199,2023-02-17,43,Male,Heavy Manual,Accepted,283274.5762493845,Mental Health,Adjustment Disorder,,6 months,5 Years,Any Occupation
+TPD-000813,POL-022683,2020-02-20,32,Male,Blue Collar,Accepted,633526.3402306631,Cardiovascular,Valvular Disease,,6 months,2 Years,Own Occupation
+TPD-000814,POL-028136,2024-11-13,62,Female,Light Manual,Accepted,367556.63506820204,Cardiovascular,Stroke,,3 months,5 Years,Activities of Daily Living
+TPD-000815,POL-024444,2021-08-25,62,Male,Light Manual,Accepted,1068482.7995864728,Mental Health,Anxiety,,6 months,2 Years,Own Occupation
+TPD-000816,POL-028364,2024-08-08,60,Female,Light Manual,Accepted,162930.22765124927,Cancer,Colorectal Cancer,,3 months,2 Years,Any Occupation
+TPD-000817,POL-021988,2021-09-21,28,Male,White Collar,Accepted,449770.0065666698,Cancer,Prostate Cancer,,6 months,To Age 60,Any Occupation
+TPD-000818,POL-007606,2021-06-05,28,Female,White Collar,Accepted,141663.14225925526,Musculoskeletal,Joint Disorder,,6 months,5 Years,Any Occupation
+TPD-000819,POL-029385,2021-02-09,56,Female,Homemaker,Accepted,487231.5057859707,Musculoskeletal,Joint Disorder,,6 months,To Age 60,Activities of Daily Living
+TPD-000820,POL-010661,2023-01-12,54,Male,Light Manual,Accepted,588244.8781017817,Cancer,Prostate Cancer,,3 months,2 Years,Own Occupation
+TPD-000821,POL-004276,2022-06-12,30,Male,Heavy Manual,Accepted,425707.24491419113,Mental Health,Depression,,12 months,5 Years,Activities of Daily Living
+TPD-000822,POL-006786,2017-03-06,56,Male,Light Manual,Accepted,1058485.6974469991,Injury/Accident,Soft Tissue Injury,,6 months,5 Years,Own Occupation
+TPD-000823,POL-015745,2017-05-15,48,Male,Light Manual,Accepted,775848.7992713017,Cancer,Prostate Cancer,,6 months,5 Years,Any Occupation
+TPD-000824,POL-024085,2016-05-31,55,Male,White Collar,Accepted,504371.5099972307,Injury/Accident,Soft Tissue Injury,,3 months,To Age 60,Any Occupation
+TPD-000825,POL-001516,2024-03-10,46,Male,Professional,Accepted,851064.2356470814,Neurological,Multiple Sclerosis,,3 months,To Age 60,Any Occupation
+TPD-000826,POL-021877,2019-02-19,46,Male,Light Manual,Accepted,461458.2349594811,Injury/Accident,Head Injury,,6 months,To Age 65,Own Occupation
+TPD-000827,POL-019398,2018-08-03,45,Female,White Collar,Accepted,176044.55315232227,Other,Respiratory,,12 months,To Age 65,Own Occupation
+TPD-000828,POL-024141,2023-04-20,36,Female,Professional,Accepted,204572.92697983966,Neurological,Multiple Sclerosis,,6 months,To Age 60,Own Occupation
+TPD-000829,POL-024071,2016-06-11,55,Female,White Collar,Accepted,744673.7677831464,Musculoskeletal,Back Disorder,,3 months,To Age 65,Any Occupation
+TPD-000830,POL-016685,2022-09-10,62,Female,Light Manual,Accepted,208724.30846607607,Cardiovascular,Heart Disease,,6 months,To Age 65,Own Occupation
+TPD-000831,POL-003797,2022-06-14,41,Female,Professional,Accepted,716452.4514688975,Mental Health,Stress-Related,,3 months,2 Years,Own Occupation
+TPD-000832,POL-004529,2023-10-31,52,Female,Heavy Manual,Accepted,339058.47860706487,Other,Other,,3 months,2 Years,Own Occupation
+TPD-000833,POL-013245,2020-08-16,61,Male,Professional,Accepted,413207.3715412355,Cancer,Melanoma,,6 months,To Age 70,Own Occupation
+TPD-000834,POL-011997,2019-11-14,55,Male,White Collar,Declined,1118528.9708373295,Musculoskeletal,Spinal Disorder,Insufficient Medical Evidence,6 months,5 Years,Any Occupation
+TPD-000835,POL-020186,2018-06-25,41,Female,Homemaker,Accepted,614691.4166295127,Other,Endocrine,,6 months,5 Years,Own Occupation
+TPD-000836,POL-003784,2023-08-24,60,Female,Blue Collar,Accepted,523344.2777342607,Mental Health,Stress-Related,,12 months,2 Years,Own Occupation
+TPD-000837,POL-001304,2024-05-26,55,Male,Professional,Declined,2524456.185115836,Musculoskeletal,Back Disorder,Not Under Definition,6 months,2 Years,Any Occupation
+TPD-000838,POL-014101,2020-10-09,20,Female,Homemaker,Accepted,219081.34331970732,Musculoskeletal,Back Disorder,,3 months,5 Years,Own Occupation
+TPD-000839,POL-003071,2016-10-22,57,Male,White Collar,Declined,192940.90023049247,Cancer,Other Cancer,Not Totally Disabled,6 months,To Age 65,Any Occupation
+TPD-000840,POL-021411,2017-07-26,55,Male,Blue Collar,Accepted,518797.80994474405,Mental Health,Adjustment Disorder,,6 months,To Age 65,Own Occupation
+TPD-000841,POL-005043,2016-01-30,51,Male,Light Manual,Accepted,256165.96835956525,Cancer,Breast Cancer,,3 months,2 Years,Activities of Daily Living
+TPD-000842,POL-024644,2023-12-17,57,Female,Blue Collar,Accepted,215325.65971793595,Musculoskeletal,Spinal Disorder,,12 months,To Age 60,Own Occupation
+TPD-000843,POL-001262,2024-03-30,57,Female,Hazardous,Accepted,524762.2935201345,Musculoskeletal,Neck Disorder,,6 months,2 Years,Any Occupation
+TPD-000844,POL-016644,2020-12-24,52,Male,White Collar,Accepted,903735.0719355769,Other,Endocrine,,12 months,To Age 65,Own Occupation
+TPD-000845,POL-013222,2017-11-10,39,Female,Light Manual,Withdrawn,236185.0419482289,Musculoskeletal,Back Disorder,,6 months,To Age 60,Any Occupation
+TPD-000846,POL-016765,2016-12-26,53,Male,Professional,Accepted,562177.3504126327,Cancer,Melanoma,,3 months,To Age 65,Activities of Daily Living
+TPD-000847,POL-027022,2024-08-13,53,Female,Hazardous,Accepted,304651.8222390819,Mental Health,Depression,,12 months,5 Years,Own Occupation
+TPD-000848,POL-014009,2020-06-24,50,Male,Professional,Accepted,614327.1428686085,Cardiovascular,Cardiomyopathy,,12 months,To Age 60,Any Occupation
+TPD-000849,POL-006114,2024-04-24,43,Male,White Collar,Accepted,274729.00671468046,Musculoskeletal,Joint Disorder,,12 months,To Age 70,Activities of Daily Living
+TPD-000850,POL-008240,2015-05-07,35,Female,White Collar,Accepted,615687.7647226182,Cancer,Melanoma,,12 months,To Age 60,Activities of Daily Living
+TPD-000851,POL-005801,2024-04-29,35,Male,Blue Collar,Accepted,412947.0368629592,Neurological,Epilepsy,,3 months,To Age 70,Activities of Daily Living
+TPD-000852,POL-024698,2022-06-22,34,Male,Heavy Manual,Accepted,269270.43590192404,Musculoskeletal,Joint Disorder,,6 months,To Age 70,Own Occupation
+TPD-000853,POL-012211,2017-10-08,50,Male,White Collar,Accepted,100000.0,Mental Health,PTSD,,6 months,To Age 60,Activities of Daily Living
+TPD-000854,POL-021336,2021-09-04,62,Female,Blue Collar,Pending,450826.2333115656,Mental Health,Stress-Related,,12 months,2 Years,Activities of Daily Living
+TPD-000855,POL-020102,2015-07-27,53,Male,Homemaker,Accepted,218964.5397638289,Musculoskeletal,Neck Disorder,,3 months,To Age 65,Activities of Daily Living
+TPD-000856,POL-002284,2023-04-23,48,Female,Heavy Manual,Withdrawn,307237.8152673802,Cancer,Melanoma,,3 months,To Age 70,Activities of Daily Living
+TPD-000857,POL-026501,2019-09-26,60,Male,White Collar,Accepted,1097485.618184681,Mental Health,PTSD,,12 months,To Age 70,Activities of Daily Living
+TPD-000858,POL-005955,2020-07-15,45,Male,White Collar,Accepted,759645.2060233393,Cardiovascular,Hypertension,,3 months,2 Years,Own Occupation
+TPD-000859,POL-026991,2022-12-25,62,Female,Professional,Accepted,496767.76047306793,Cardiovascular,Hypertension,,3 months,2 Years,Own Occupation
+TPD-000860,POL-009311,2020-05-23,51,Female,Professional,Accepted,194331.6403168017,Mental Health,PTSD,,12 months,To Age 70,Any Occupation
+TPD-000861,POL-019130,2024-12-28,51,Male,White Collar,Accepted,756420.1150410887,Mental Health,Anxiety,,12 months,5 Years,Activities of Daily Living
+TPD-000862,POL-000617,2019-02-15,49,Male,Blue Collar,Accepted,460617.6576881317,Mental Health,PTSD,,6 months,To Age 60,Any Occupation
+TPD-000863,POL-017028,2021-06-21,44,Male,White Collar,Withdrawn,317548.5019808937,Cardiovascular,Stroke,,3 months,5 Years,Activities of Daily Living
+TPD-000864,POL-010634,2021-11-18,47,Male,Homemaker,Accepted,598964.3827095656,Other,Infectious Disease,,12 months,To Age 65,Activities of Daily Living
+TPD-000865,POL-015753,2018-10-23,34,Male,Light Manual,Declined,290203.5571428389,Mental Health,PTSD,Insufficient Medical Evidence,12 months,To Age 65,Any Occupation
+TPD-000866,POL-018318,2018-12-08,27,Female,Heavy Manual,Accepted,309107.3519218541,Other,Infectious Disease,,3 months,To Age 60,Any Occupation
+TPD-000867,POL-002343,2022-08-31,46,Female,White Collar,Accepted,1442072.5049604976,Musculoskeletal,Neck Disorder,,3 months,To Age 70,Own Occupation
+TPD-000868,POL-002559,2015-08-17,54,Female,Heavy Manual,Pending,333559.71074648714,Mental Health,Anxiety,,12 months,To Age 65,Any Occupation
+TPD-000869,POL-016088,2015-05-06,33,Female,Blue Collar,Accepted,413497.9519472977,Cancer,Other Cancer,,12 months,2 Years,Own Occupation
+TPD-000870,POL-016944,2021-11-22,50,Male,Heavy Manual,Accepted,230376.1987972962,Mental Health,PTSD,,6 months,5 Years,Any Occupation
+TPD-000871,POL-008838,2020-11-19,60,Female,White Collar,Withdrawn,181686.15280490307,Cardiovascular,Cardiomyopathy,,6 months,2 Years,Activities of Daily Living
+TPD-000872,POL-000826,2015-06-12,29,Male,Light Manual,Accepted,287976.9171280985,Mental Health,Anxiety,,3 months,To Age 65,Any Occupation
+TPD-000873,POL-016430,2024-06-05,61,Female,White Collar,Declined,100000.0,Cancer,Prostate Cancer,Fraud,3 months,To Age 65,Own Occupation
+TPD-000874,POL-004005,2022-03-30,61,Female,Heavy Manual,Accepted,918302.9977157314,Cancer,Melanoma,,6 months,5 Years,Any Occupation
+TPD-000875,POL-019675,2024-10-22,59,Female,Light Manual,Declined,416834.9779558672,Musculoskeletal,Joint Disorder,Not Permanently Disabled,12 months,To Age 65,Any Occupation
+TPD-000876,POL-023671,2024-04-29,52,Female,Blue Collar,Withdrawn,117432.94873450999,Mental Health,Stress-Related,,12 months,To Age 70,Own Occupation
+TPD-000877,POL-025228,2017-04-20,31,Male,White Collar,Withdrawn,239458.44151871945,Mental Health,Adjustment Disorder,,12 months,5 Years,Own Occupation
+TPD-000878,POL-004728,2021-11-24,58,Female,Heavy Manual,Declined,284399.83290835464,Cardiovascular,Valvular Disease,Non-disclosure,3 months,To Age 60,Activities of Daily Living
+TPD-000879,POL-003665,2024-03-18,57,Male,White Collar,Accepted,282355.9099680294,Other,Other,,3 months,To Age 65,Activities of Daily Living
+TPD-000880,POL-017237,2020-10-22,55,Female,Homemaker,Pending,153186.82338974372,Musculoskeletal,Arthritis,,3 months,To Age 65,Any Occupation
+TPD-000881,POL-004201,2019-10-03,32,Female,Light Manual,Accepted,595187.2763217954,Other,Other,,3 months,5 Years,Own Occupation
+TPD-000882,POL-011454,2023-08-26,20,Male,White Collar,Declined,514219.73441009014,Cardiovascular,Cardiomyopathy,Non-disclosure,12 months,2 Years,Own Occupation
+TPD-000883,POL-024023,2017-09-24,53,Male,Blue Collar,Accepted,276032.2142285605,Mental Health,Adjustment Disorder,,3 months,To Age 65,Activities of Daily Living
+TPD-000884,POL-027389,2016-12-28,40,Male,Professional,Pending,483963.42896398937,Mental Health,PTSD,,3 months,2 Years,Own Occupation
+TPD-000885,POL-002312,2021-03-22,41,Male,Light Manual,Declined,405554.32878658915,Mental Health,Adjustment Disorder,Exclusion Applied,6 months,5 Years,Activities of Daily Living
+TPD-000886,POL-011725,2018-07-16,20,Male,Light Manual,Accepted,290786.12060743995,Musculoskeletal,Joint Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000887,POL-010270,2016-09-27,51,Male,Blue Collar,Accepted,246951.24477477954,Musculoskeletal,Joint Disorder,,3 months,To Age 70,Any Occupation
+TPD-000888,POL-025703,2015-11-20,47,Female,Light Manual,Accepted,496348.6859193131,Musculoskeletal,Arthritis,,3 months,To Age 70,Any Occupation
+TPD-000889,POL-008661,2021-02-15,49,Male,White Collar,Accepted,292724.6439429552,Mental Health,Depression,,3 months,To Age 60,Activities of Daily Living
+TPD-000890,POL-007915,2023-12-19,62,Male,White Collar,Accepted,426846.02559634135,Musculoskeletal,Arthritis,,12 months,To Age 70,Own Occupation
+TPD-000891,POL-009383,2021-07-27,26,Female,Light Manual,Accepted,187782.62539196614,Injury/Accident,Head Injury,,12 months,To Age 60,Own Occupation
+TPD-000892,POL-023171,2017-05-23,45,Male,Light Manual,Accepted,366044.6301886654,Musculoskeletal,Joint Disorder,,6 months,To Age 60,Own Occupation
+TPD-000893,POL-028883,2019-07-08,36,Female,Heavy Manual,Declined,327962.5502864085,Mental Health,Anxiety,Waiting Period Not Met,3 months,2 Years,Activities of Daily Living
+TPD-000894,POL-019239,2024-06-19,57,Female,Hazardous,Accepted,717056.2743504061,Injury/Accident,Soft Tissue Injury,,6 months,To Age 70,Activities of Daily Living
+TPD-000895,POL-010277,2022-08-04,49,Male,Homemaker,Accepted,474738.79582797765,Musculoskeletal,Spinal Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000896,POL-016379,2020-08-31,28,Female,White Collar,Accepted,509514.7255716296,Musculoskeletal,Joint Disorder,,6 months,To Age 70,Any Occupation
+TPD-000897,POL-012328,2016-08-22,53,Female,Light Manual,Accepted,307437.6971587313,Cancer,Prostate Cancer,,12 months,To Age 70,Any Occupation
+TPD-000898,POL-025878,2023-03-21,56,Male,Heavy Manual,Accepted,256359.52242316463,Musculoskeletal,Joint Disorder,,12 months,To Age 70,Own Occupation
+TPD-000899,POL-016961,2015-05-08,47,Female,Light Manual,Accepted,288012.41437676706,Cardiovascular,Cardiomyopathy,,3 months,To Age 60,Own Occupation
+TPD-000900,POL-011813,2022-01-07,47,Female,White Collar,Accepted,364527.8602839763,Injury/Accident,Fracture,,6 months,To Age 70,Any Occupation
+TPD-000901,POL-009620,2024-04-01,34,Male,Professional,Accepted,511536.774767019,Cardiovascular,Cardiomyopathy,,3 months,5 Years,Activities of Daily Living
+TPD-000902,POL-003942,2018-04-19,34,Male,Homemaker,Accepted,310433.5957586671,Mental Health,PTSD,,3 months,5 Years,Own Occupation
+TPD-000903,POL-000219,2022-02-27,60,Male,Blue Collar,Accepted,1357054.7837677212,Cardiovascular,Hypertension,,6 months,To Age 60,Own Occupation
+TPD-000904,POL-002857,2015-08-01,37,Female,White Collar,Accepted,234803.41024893936,Musculoskeletal,Back Disorder,,12 months,To Age 70,Any Occupation
+TPD-000905,POL-025351,2016-12-18,53,Male,White Collar,Declined,292655.7439775493,Musculoskeletal,Spinal Disorder,Policy Lapsed,3 months,To Age 60,Any Occupation
+TPD-000906,POL-006241,2017-12-23,39,Female,Blue Collar,Accepted,290585.1869242611,Cardiovascular,Valvular Disease,,3 months,To Age 70,Own Occupation
+TPD-000907,POL-005708,2018-10-05,55,Female,Hazardous,Accepted,194194.25922599292,Mental Health,PTSD,,3 months,To Age 60,Activities of Daily Living
+TPD-000908,POL-008372,2024-02-23,60,Male,White Collar,Accepted,100000.0,Musculoskeletal,Spinal Disorder,,3 months,To Age 70,Any Occupation
+TPD-000909,POL-024718,2020-03-09,27,Male,White Collar,Accepted,428621.15581509477,Mental Health,Stress-Related,,6 months,2 Years,Any Occupation
+TPD-000910,POL-020652,2023-11-18,36,Female,White Collar,Accepted,799869.0557559094,Neurological,Motor Neurone Disease,,3 months,5 Years,Any Occupation
+TPD-000911,POL-016381,2019-08-15,55,Female,Blue Collar,Accepted,441791.0606064124,Cancer,Breast Cancer,,12 months,2 Years,Activities of Daily Living
+TPD-000912,POL-019850,2019-04-23,40,Female,White Collar,Accepted,709789.5902748649,Musculoskeletal,Neck Disorder,,12 months,To Age 65,Any Occupation
+TPD-000913,POL-008541,2022-03-03,29,Male,Professional,Accepted,364810.024964436,Cardiovascular,Valvular Disease,,6 months,5 Years,Any Occupation
+TPD-000914,POL-009435,2022-09-20,48,Male,Homemaker,Accepted,393524.52160011587,Musculoskeletal,Joint Disorder,,12 months,To Age 65,Activities of Daily Living
+TPD-000915,POL-018035,2022-09-05,50,Male,Professional,Declined,289414.45236829825,Cancer,Melanoma,Waiting Period Not Met,6 months,5 Years,Any Occupation
+TPD-000916,POL-012939,2024-12-10,61,Female,Light Manual,Accepted,174712.20036938207,Mental Health,Stress-Related,,3 months,To Age 70,Any Occupation
+TPD-000917,POL-005008,2021-03-25,55,Female,Blue Collar,Accepted,436734.3456184396,Other,Infectious Disease,,12 months,2 Years,Any Occupation
+TPD-000918,POL-021853,2022-04-18,42,Female,Professional,Accepted,224655.16133278617,Cancer,Prostate Cancer,,12 months,To Age 70,Activities of Daily Living
+TPD-000919,POL-002560,2022-02-16,42,Female,Light Manual,Declined,160452.14700391382,Mental Health,Adjustment Disorder,Not Permanently Disabled,12 months,2 Years,Any Occupation
+TPD-000920,POL-021223,2016-03-16,34,Female,Heavy Manual,Declined,168380.61473808726,Musculoskeletal,Spinal Disorder,Policy Lapsed,3 months,2 Years,Any Occupation
+TPD-000921,POL-022469,2020-11-29,49,Female,Blue Collar,Accepted,362152.072318316,Cancer,Other Cancer,,12 months,To Age 70,Activities of Daily Living
+TPD-000922,POL-021496,2024-09-10,39,Female,Homemaker,Accepted,283108.93887398514,Mental Health,Adjustment Disorder,,6 months,To Age 70,Own Occupation
+TPD-000923,POL-015887,2018-11-27,43,Female,Professional,Pending,301534.1046536835,Mental Health,Depression,,3 months,To Age 60,Any Occupation
+TPD-000924,POL-001533,2019-04-13,46,Male,Homemaker,Accepted,546522.9020576882,Mental Health,Anxiety,,6 months,2 Years,Activities of Daily Living
+TPD-000925,POL-001898,2020-12-19,28,Female,White Collar,Accepted,411482.0684259456,Cancer,Breast Cancer,,3 months,To Age 60,Any Occupation
+TPD-000926,POL-013910,2020-07-18,59,Male,Homemaker,Declined,309307.55316128914,Cancer,Lung Cancer,Not Permanently Disabled,12 months,2 Years,Activities of Daily Living
+TPD-000927,POL-014839,2019-08-19,50,Male,Homemaker,Accepted,494424.1643903796,Musculoskeletal,Spinal Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000928,POL-024504,2024-08-10,49,Female,Blue Collar,Accepted,339860.8494009664,Mental Health,PTSD,,3 months,To Age 65,Any Occupation
+TPD-000929,POL-000112,2018-09-12,20,Female,Blue Collar,Accepted,224625.66638692474,Cancer,Colorectal Cancer,,3 months,5 Years,Activities of Daily Living
+TPD-000930,POL-007284,2016-05-16,40,Male,Heavy Manual,Accepted,941822.06889713,Musculoskeletal,Joint Disorder,,6 months,2 Years,Any Occupation
+TPD-000931,POL-022762,2016-07-18,44,Male,Light Manual,Accepted,144552.0606319505,Other,Respiratory,,6 months,To Age 60,Own Occupation
+TPD-000932,POL-011886,2024-09-13,34,Male,White Collar,Accepted,364355.38151126046,Musculoskeletal,Back Disorder,,12 months,2 Years,Own Occupation
+TPD-000933,POL-008518,2021-10-22,38,Female,Heavy Manual,Declined,326160.5860750499,Mental Health,Depression,Exclusion Applied,12 months,To Age 60,Own Occupation
+TPD-000934,POL-020755,2020-06-05,50,Male,Blue Collar,Accepted,139783.49112969724,Musculoskeletal,Back Disorder,,3 months,2 Years,Any Occupation
+TPD-000935,POL-026606,2018-10-20,59,Male,Blue Collar,Accepted,231646.5588906414,Musculoskeletal,Neck Disorder,,12 months,2 Years,Own Occupation
+TPD-000936,POL-025727,2021-11-24,50,Female,White Collar,Accepted,1481805.5581458663,Cancer,Breast Cancer,,12 months,To Age 65,Activities of Daily Living
+TPD-000937,POL-023568,2020-06-21,45,Male,White Collar,Accepted,235833.33919340442,Cardiovascular,Valvular Disease,,12 months,2 Years,Own Occupation
+TPD-000938,POL-019230,2023-08-11,50,Male,Heavy Manual,Accepted,513121.9054705421,Cancer,Other Cancer,,3 months,To Age 70,Activities of Daily Living
+TPD-000939,POL-025189,2024-03-28,51,Female,Professional,Accepted,1283121.458788309,Mental Health,Anxiety,,6 months,2 Years,Activities of Daily Living
+TPD-000940,POL-029364,2023-03-24,30,Female,Homemaker,Accepted,388882.67537370964,Mental Health,Stress-Related,,12 months,5 Years,Activities of Daily Living
+TPD-000941,POL-022548,2017-10-30,49,Male,White Collar,Accepted,205813.3780395838,Cancer,Lung Cancer,,12 months,5 Years,Own Occupation
+TPD-000942,POL-026778,2016-09-05,42,Male,White Collar,Accepted,415071.47190864134,Musculoskeletal,Joint Disorder,,6 months,To Age 65,Activities of Daily Living
+TPD-000943,POL-003933,2024-12-13,49,Male,Light Manual,Accepted,281215.6932177129,Neurological,Epilepsy,,12 months,To Age 65,Activities of Daily Living
+TPD-000944,POL-004489,2024-03-09,31,Female,Blue Collar,Accepted,231520.81162614367,Cancer,Breast Cancer,,12 months,To Age 70,Any Occupation
+TPD-000945,POL-000290,2023-10-22,62,Male,Heavy Manual,Accepted,453650.55014239694,Injury/Accident,Head Injury,,12 months,To Age 65,Any Occupation
+TPD-000946,POL-027577,2016-10-31,36,Male,Blue Collar,Accepted,244977.4149191093,Mental Health,Stress-Related,,6 months,To Age 60,Any Occupation
+TPD-000947,POL-029113,2019-09-28,57,Female,Hazardous,Accepted,269127.6202297073,Mental Health,Stress-Related,,12 months,To Age 60,Any Occupation
+TPD-000948,POL-001116,2022-03-14,57,Male,White Collar,Accepted,167148.70605066788,Musculoskeletal,Spinal Disorder,,3 months,To Age 60,Any Occupation
+TPD-000949,POL-024638,2023-10-13,60,Female,Heavy Manual,Accepted,380764.4308727282,Musculoskeletal,Back Disorder,,3 months,5 Years,Own Occupation
+TPD-000950,POL-028203,2017-01-17,53,Female,Homemaker,Declined,227641.66108931933,Mental Health,Depression,Non-disclosure,6 months,To Age 70,Own Occupation
+TPD-000951,POL-025191,2016-12-03,53,Female,White Collar,Withdrawn,382556.67006747646,Cancer,Prostate Cancer,,6 months,5 Years,Activities of Daily Living
+TPD-000952,POL-017671,2023-12-22,56,Male,Light Manual,Accepted,103354.394479395,Musculoskeletal,Back Disorder,,12 months,To Age 70,Any Occupation
+TPD-000953,POL-020444,2017-06-26,34,Male,Light Manual,Accepted,549999.1947560579,Mental Health,Adjustment Disorder,,6 months,2 Years,Activities of Daily Living
+TPD-000954,POL-021717,2017-10-20,57,Male,Heavy Manual,Accepted,376263.52273477335,Injury/Accident,Soft Tissue Injury,,3 months,2 Years,Own Occupation
+TPD-000955,POL-007497,2022-07-04,39,Male,Light Manual,Withdrawn,658391.5422395527,Neurological,Neuropathy,,3 months,To Age 60,Activities of Daily Living

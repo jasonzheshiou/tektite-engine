@@ -11,6 +11,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BUILD = path.join(HERE, "build");
 const OUTDIR = path.resolve(HERE, "../../docs/ae_app_guide/tabs");
 mkdirSync(OUTDIR, { recursive: true });
+// sidecars live in a captions/ subfolder: every mp4 here carries burned-in captions,
+// and a same-stem .srt/.vtt lying BESIDE the file makes players load a second set of
+// subtitles on top of the burned ones. A folder over cannot be auto-loaded.
+const SIDEDIR = path.join(OUTDIR, "captions");
+mkdirSync(SIDEDIR, { recursive: true });
 const { webm, timeline } = JSON.parse(readFileSync(path.join(BUILD, "timeline.json"), "utf8"));
 // VP8 webm has sparse keyframes and no usable index: input-seek into it lands on the wrong
 // scene. Transcode once to h264 (dense GOP, indexed), then fast input seeks are frame-accurate.
@@ -44,7 +49,7 @@ for (const id of ids) {
   const parts = inRange.map((r, k) => `[${k + 1}:a]aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=${Math.round(secs(r.actEndMs) * 1000)}|${Math.round(secs(r.actEndMs) * 1000)}[s${k}]`).join(";");
   const mix = `anullsrc=r=48000:cl=stereo:d=${(endMs - startMs) / 1000}[base];[base]${inRange.map((_, k) => `[s${k}]`).join("")}amix=inputs=${inRange.length + 1}:duration=longest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]`;
   const srt = inRange.map((r, k) => `${k + 1}\n${tms(secs(r.actEndMs))} --> ${tms(secs(r.actEndMs) + r.durMs / 1000)}\n${r.vo}\n`).join("\n");
-  const srtPath = path.join(OUTDIR, `${id}-en.srt`);
+  const srtPath = path.join(SIDEDIR, `${id}-en.srt`);
   writeFileSync(srtPath, srt + "\n");
   // burn from an ASS script (not the SRT): libass scales SRT defaults from PlayRes 384 and has
   // no BorderStyle 4 — this carries the exact house chip: Arial 30 at 1080p, opaque navy box.
@@ -56,7 +61,7 @@ for (const id of ids) {
   const assPath = path.join(BUILD, `${id}.ass`);
   writeFileSync(assPath, ass);
   const vtt = "WEBVTT\n\n" + inRange.map((r) => `${tsv(secs(r.actEndMs))} --> ${tsv(secs(r.actEndMs) + r.durMs / 1000)}\n${r.vo}`).join("\n\n") + "\n";
-  writeFileSync(path.join(OUTDIR, `${id}-en.vtt`), vtt);
+  writeFileSync(path.join(SIDEDIR, `${id}-en.vtt`), vtt);
   const out = path.join(OUTDIR, `${id}.mp4`);
   const args = ["-y", "-v", "error",
     "-ss", (startMs / 1000).toFixed(3), "-t", ((endMs - startMs) / 1000).toFixed(3), "-i", keyed,

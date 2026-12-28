@@ -1,0 +1,54 @@
+{
+  "seed": 1213,
+  "n_policies": 30000,
+  "generated_on": "2026-12-13",
+  "targets": {
+    "Death": 600,
+    "CI": 1440,
+    "TPD": 960,
+    "IP": 1800
+  },
+  "generator_overall_ae": {
+    "Death": {
+      "claims": 593,
+      "overall_ae": 0.9883
+    },
+    "CI": {
+      "claims": 1394,
+      "overall_ae": 0.9681
+    },
+    "TPD": {
+      "claims": 955,
+      "overall_ae": 0.9948
+    },
+    "IP": {
+      "claims": 1768,
+      "overall_ae": 0.9822,
+      "overall_termination_ae": 1.0258
+    }
+  },
+  "min_py_cut": 1000.0,
+  "bands": [
+    "18-29",
+    "30-39",
+    "40-44",
+    "45-49",
+    "50-54",
+    "55-59",
+    "60-64",
+    "65-69",
+    "70-up"
+  ],
+  "claims_rows": {
+    "Death": 593,
+    "CI": 1394,
+    "TPD": 955,
+    "IP": 1768
+  },
+  "total_py": {
+    "Death": 130423.0,
+    "CI": 95481.0,
+    "TPD": 107141.8,
+    "IP": 81338.5
+  }
+}

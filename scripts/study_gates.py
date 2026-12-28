@@ -41,6 +41,7 @@ GATES = [
     ["scripts/candidate_check.py"],
     # — the physical lock and the served artifact's honesty
     ["scripts/hooks_check.py"],
+    ["scripts/two_repos_check.py"],
     ["scripts/browser_math_ratchet.py"],
     ["scripts/dist_bundle_check.py"],
     ["scripts/record_engine_check.py"],

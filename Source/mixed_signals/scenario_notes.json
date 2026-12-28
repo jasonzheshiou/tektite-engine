@@ -1,0 +1,76 @@
+{
+  "scenario": "mixed_signals",
+  "intent": {
+    "Death": "no control -> by-year A/E flat around 1.0",
+    "CI": "volatility sigma 0.20 across 2015-2024 -> by-year A/E scatters, mean ~1",
+    "TPD": "drift +0.10/yr across 2015-2024 -> by-year A/E rises monotonically",
+    "IP": "shock x1.5 over 2020-2022; shoulders stay at 1.0 because the actual claim count was raised to 17250 rather than redistributing 15000",
+    "IP_termination": "Mental Health recovery rate x0.70 of the assumed curve"
+  },
+  "expected_basis_note": "actuarial_assumptions in the saved YAML are the generator defaults multiplied by a per-benefit scalar k_b, with calibrate_to_target set to false. That is a re-parameterisation, not a change of assumption: per-cell Expected reproduces the default calibrated basis (totals 5000/12000/8000/15000). Turning calibration off is what lets targets[IP]=17250 lift actuals above that basis without pulling the expected denominator up with it.",
+  "layer_b_scalars": {
+    "Death": 4.82014,
+    "CI": 1.799191,
+    "TPD": 0.735567,
+    "IP": 0.834706
+  },
+  "scalars_valid_for": {
+    "n_policies": 250000,
+    "seed": 42,
+    "study_start": "2015-01-01",
+    "study_end": "2024-12-31"
+  },
+  "controls": {
+    "tpd_drift_slope_per_year": 0.1,
+    "ci_volatility_sigma": 0.2,
+    "ip_shock_factor": 1.5,
+    "ip_actual_target": 17250,
+    "mental_health_recovery_factor": 0.7
+  },
+  "fingerprint": "eb4122913c2c5339",
+  "measured": {
+    "incidence": {
+      "Death": {
+        "overall_ae": 1.001,
+        "claims": 5005,
+        "expected_total": 5000.0
+      },
+      "CI": {
+        "overall_ae": 1.0193,
+        "claims": 12232,
+        "expected_total": 12000.0
+      },
+      "TPD": {
+        "overall_ae": 1.0051,
+        "claims": 8041,
+        "expected_total": 8000.0
+      },
+      "IP": {
+        "overall_ae": 1.1495,
+        "claims": 17243,
+        "expected_total": 15000.0
+      }
+    },
+    "checks": {
+      "ip_shock_window_mean_ae": 1.4744,
+      "ip_shoulder_mean_ae": 0.9897,
+      "ip_shoulder_max_abs_dev": 0.0476,
+      "tpd_first_year_ae": 0.6715,
+      "tpd_last_year_ae": 1.3012,
+      "tpd_monotonic_increasing": true,
+      "ci_year_ae_stdev": 0.1838,
+      "ci_overall_ae": 1.0193,
+      "death_overall_ae": 1.001,
+      "death_year_ae_stdev": 0.0601,
+      "termination_overall_ae": 0.8841,
+      "termination_ae_by_diagnosis": {
+        "Cancer": 0.9929,
+        "Cardiovascular": 1.0153,
+        "Injury/Accident": 1.008,
+        "Mental Health": 0.7067,
+        "Musculoskeletal": 0.9969,
+        "Other": 1.0509
+      }
+    }
+  }
+}
