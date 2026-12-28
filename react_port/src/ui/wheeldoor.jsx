@@ -118,23 +118,26 @@ export function WheelDoor({ bundle, runApi }) {
 // Owner 2026-12-27 goal: how this works carries the two new films too — the AI-built clean
 // engine (staged, real cards) and the human tour of the real app. Data literals, no arithmetic.
 const FILMS = [
-  [11, "11-build", "build it with an AI agent", "1:33", "a clean engine, card by card — real cards, real python"],
-  [12, "12-use", "use it, as a human", "2:18", "findings, pivot, assistant, diagram trace, sign-off"],
+  [11, "11-build", "build it with an AI agent", "1:32", "a clean engine, card by card — real cards, real python"],
+  [12, "12-use", "use it, as a human", "2:21", "findings, pivot, assistant, diagram trace, sign-off"],
 ];
 const TOUR = [
-  [1, "inputs", "01-inputs", "0:52", "the seven input files and their hashes"],
-  [2, "assumptions", "02-assumptions", "0:35", "the seven assumption cards and their baselines"],
-  [3, "run", "03-run", "1:39", "a real run, start to 1168/1168 passed"],
+  [1, "inputs", "01-inputs", "1:04", "the seven input files and their hashes"],
+  [2, "assumptions", "02-assumptions", "0:44", "the seven assumption cards and their baselines"],
+  [3, "run", "03-run", "0:51", "a real run, start to 1168/1168 passed"],
   [4, "findings", "04-findings", "0:37", "the five benefit cards and the engine drawings"],
-  [5, "graphs", "05-pivot", "0:28", "actual ÷ expected by any cut you choose"],
+  [5, "graphs", "05-pivot", "0:29", "actual ÷ expected by any cut you choose"],
   [6, "output", "06-output", "0:26", "what this run publishes, block by block"],
-  [7, "signoff", "07-signoff", "0:33", "all four approvals, actually clicked"],
+  [7, "signoff", "07-signoff", "1:08", "all four approvals, actually clicked"],
   [8, "engine", "08-calc", "0:29", "the whole engine, step by step"],
   [9, "inference", "09-inference", "0:34", "the engine’s own findings, with evidence charts"],
-  [10, "recommend", "10-ai", "0:34", "claims that count their own samplings"],
+  [10, "recommend", "10-ai", "0:36", "claims that count their own samplings"],
 ];
 
-function TourDrawer({ n, name, dur, why, file, poster, track, onWatched }) {
+// Owner 2026-12-28: the clips carry their captions BURNED into the picture (house navy chip),
+// so the players must not load a second set — no <track> elements here, and the sidecar .vtt
+// files live under tabs/captions/ where no player auto-loads them.
+function TourDrawer({ n, name, dur, why, file, poster, onWatched }) {
   const el = React.useRef(null);
   React.useEffect(() => { if (n === 0 && el.current) el.current.open = true; }, [n]);
   return (
@@ -149,9 +152,7 @@ function TourDrawer({ n, name, dur, why, file, poster, track, onWatched }) {
         <span className="stx-tour-dur">{dur} · {why}</span>
       </summary>
       <div className="stx-tour-body">
-        <video controls preload="none" poster={poster} src={`/guide/${file}.mp4`} playsInline>
-          <track kind="subtitles" src={track} label="English" default></track>
-        </video>
+        <video controls preload="none" poster={poster} src={`/guide/${file}.mp4`} playsInline></video>
       </div>
     </details>
   );
@@ -175,17 +176,17 @@ export function GuideDoor({ bundle }) {
           {FILMS.map(([n]) => <span key={n} className={`stx-tour-dot${seen.has(n) ? " hit" : ""}`} />)}
         </div>
         <TourDrawer n={0} name="Introduction to the Tektite Engine — Update anywhere. Prove every number" dur="2:05" why="the story, start to finish"
-          file="engine-promotion-full" poster="/guide/posters-full2.jpg" track="/guide/engine-promotion-full-en.vtt"
+          file="engine-promotion-full" poster="/guide/posters-full2.jpg"
           onWatched={watched} />
         {TOUR.map(([n, k, file, dur, why]) => (
           <TourDrawer key={k} n={n} name={fname(k, k)} dur={dur} why={why}
-            file={`tabs/${file}`} poster={`/guide/tabs/posters/${file}.jpg`} track={`/guide/tabs/${file}-en.vtt`}
+            file={`tabs/${file}`} poster={`/guide/tabs/posters/${file}.jpg`}
             onWatched={watched} />
         ))}
         {/* owner 2026-12-28: the two build/use films close the list — numbers ascend 01…12 */}
         {FILMS.map(([n, stem, name, dur, why]) => (
           <TourDrawer key={stem} n={n} name={name} dur={dur} why={why}
-            file={`tabs/${stem}`} poster={`/guide/tabs/posters/${stem}.jpg`} track={`/guide/tabs/${stem}-en.vtt`}
+            file={`tabs/${stem}`} poster={`/guide/tabs/posters/${stem}.jpg`}
             onWatched={watched} />
         ))}
         <p className="stx-help">Prefer it in writing? <a className="stx-ghostbtn"
