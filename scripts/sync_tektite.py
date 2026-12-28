@@ -20,7 +20,7 @@ ORIGIN = "git@github.com:jasonzheshiou/tektite-engine.git"
 RS = ["rsync", "-a", "--delete", "--exclude", "__pycache__", "--exclude", "*.pyc", "--exclude", "node_modules"]
 DIRS = ["engine", "py_mortality", "py_ae", "scripts", "tests", "react_port/src", "react_port/dist",
         "benchmarks", "Source/mixed_signals"]
-FILES = ["requirements.txt", "LICENSE", "AE_excel_process.xlsx", "data/digests.json"]
+FILES = ["requirements.txt", "data/digests.json"]  # LICENSE and the workbook belong to the twin, not the study body
 
 
 def sh(*args, cwd=None):

@@ -24,7 +24,7 @@ SIBLING = Path(os.environ.get("TEKTITE_SIBLING", "/run/media/jason/New Volume/te
 # (README.md differs on purpose; film media, Source docs and mortality benchmarks stay out)
 DIRS = ["engine", "py_mortality", "py_ae", "scripts", "tests", "react_port/src", "react_port/dist",
         "benchmarks", "Source/mixed_signals"]
-FILES = ["requirements.txt", "LICENSE", "AE_excel_process.xlsx", "data/digests.json"]
+FILES = ["requirements.txt", "data/digests.json"]  # LICENSE and the workbook are the twin's own, not study-body
 SKIP_NAMES = {"__pycache__", ".ombuild", "node_modules", ".git"}
 
 
@@ -42,8 +42,15 @@ def walk(base: Path, rel: str):
             yield Path(dirpath, f).relative_to(base)
 
 
+def is_twin() -> bool:
+    import subprocess
+    url = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"],
+                         text=True, capture_output=True).stdout
+    return "tektite-engine" in url
+
+
 def main() -> int:
-    if not (ROOT / "docs").is_dir():
+    if is_twin():
         print("two_repos_check: this IS the canonical twin — nothing to compare against. OK")
         return 0
     if not (SIBLING / ".git").exists():
