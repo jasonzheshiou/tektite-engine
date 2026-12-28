@@ -1,0 +1,37 @@
+[
+ {
+  "nth": 0,
+  "label": "choose your own file for Calibration to claim targets — the flag",
+  "file": "calibration_to_claim_targets_baseline.csv"
+ },
+ {
+  "nth": 1,
+  "label": "choose your own file for Default rates outside the table ages",
+  "file": "default_rates_outside_the_table_ages_baseline.csv"
+ },
+ {
+  "nth": 2,
+  "label": "choose your own file for Gender factors — female adjustment per benefit",
+  "file": "gender_factors_baseline.csv"
+ },
+ {
+  "nth": 3,
+  "label": "choose your own file for Incidence curves by attained age — per 1,000",
+  "file": "incidence_curves_by_attained_age_baseline.csv"
+ },
+ {
+  "nth": 4,
+  "label": "choose your own file for Occupation multipliers — seven classes by benefit",
+  "file": "occupation_multipliers_baseline.csv"
+ },
+ {
+  "nth": 5,
+  "label": "choose your own file for Assumed IP recovery curves — monthly by diagnosis",
+  "file": "assumed_ip_recovery_curves_baseline.csv"
+ },
+ {
+  "nth": 6,
+  "label": "choose your own file for Assumption curves — Layer B",
+  "file": "assumption_curves_baseline.csv"
+ }
+]

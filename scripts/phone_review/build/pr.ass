@@ -11,22 +11,23 @@ Style: Default,Arial,40,&H00FFFFFF,&H00FFFFFF,&H002F2314,&H002F2314,-1,0,0,0,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:01.65,0:00:08.93,Default,,0,0,0,,Phone review, round two: the fixes are in. Same phone, same process, verified by eye.
-Dialogue: 0,0:00:09.16,0:00:13.16,Default,,0,0,0,,Start at Inputs. The door and the entry still work as they did.
-Dialogue: 0,0:00:14.17,0:00:22.09,Default,,0,0,0,,Tab control, fixed. The eleven nameless dots are now named chips you can scroll and tap. One tap jumps to Findings.
-Dialogue: 0,0:00:26.05,0:00:31.57,Default,,0,0,0,,Scroll to the bottom of Assumptions: the page now ends clear of the footer. Nothing hides behind it.
-Dialogue: 0,0:00:32.86,0:00:37.34,Default,,0,0,0,,Run everything. The python engine sweeps the whole book on this phone.
-Dialogue: 0,0:00:40.28,0:00:43.80,Default,,0,0,0,,The green summary sits above the footer, fully readable.
-Dialogue: 0,0:00:45.44,0:00:51.20,Default,,0,0,0,,Findings with a live run: five cards, and the IP card opens its evidence.
-Dialogue: 0,0:00:50.60,0:00:56.12,Default,,0,0,0,,Its A/E chart now draws on the phone, from the same exported bytes the desktop draws.
-Dialogue: 0,0:00:57.41,0:01:01.41,Default,,0,0,0,,Pivot bench on a phone: fields, shapes, live cuts.
-Dialogue: 0,0:01:01.72,0:01:05.23,Default,,0,0,0,,Put the table into the report, exactly as before.
-Dialogue: 0,0:01:07.77,0:01:15.85,Default,,0,0,0,,Output draws the real graph right in the block. Full screen: the whole chart. Defect two, fixed.
-Dialogue: 0,0:01:16.87,0:01:20.95,Default,,0,0,0,,Save this report and comments as its own immutable review record.
-Dialogue: 0,0:01:22.57,0:01:27.53,Default,,0,0,0,,Open the door again and choose a saved run. The picker is one row per record.
-Dialogue: 0,0:01:27.72,0:01:33.48,Default,,0,0,0,,Open it: the banner says viewing recorded run, and every figure is the record's own.
-Dialogue: 0,0:01:34.99,0:01:40.99,Default,,0,0,0,,Sign off keeps its four sections on the record. Expand Inputs and the section is ready to sign.
-Dialogue: 0,0:01:41.11,0:01:45.83,Default,,0,0,0,,The AI Assistant opens from its chip, now clear of the footer buttons.
-Dialogue: 0,0:01:45.54,0:01:47.78,Default,,0,0,0,,Type a question, straight into the drawer.
-Dialogue: 0,0:01:53.50,0:01:56.94,Default,,0,0,0,,It answers from the exported facts, same as before.
-Dialogue: 0,0:01:57.85,0:02:08.33,Default,,0,0,0,,Three defects, three fixes, verified on a 390-pixel phone: named tabs, a footer that keeps clear, and the graphs that were hidden now draw everywhere.
+Dialogue: 0,0:00:01.64,0:00:09.40,Default,,0,0,0,,Phone review, round two: the fixes are in. Same phone, same process, verified by eye.
+Dialogue: 0,0:00:09.64,0:00:14.12,Default,,0,0,0,,Start at Inputs. The door and the entry still work as they did.
+Dialogue: 0,0:01:16.78,0:01:35.82,Default,,0,0,0,,Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.
+Dialogue: 0,0:01:36.83,0:01:44.75,Default,,0,0,0,,Tab control, fixed. The eleven nameless dots are now named chips you can scroll and tap. One tap jumps to Findings.
+Dialogue: 0,0:02:53.26,0:03:03.82,Default,,0,0,0,,Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.
+Dialogue: 0,0:03:12.79,0:03:17.35,Default,,0,0,0,,Run everything. The python engine sweeps the whole book on this phone.
+Dialogue: 0,0:03:20.31,0:03:23.75,Default,,0,0,0,,The green summary sits above the footer, fully readable.
+Dialogue: 0,0:03:25.38,0:03:30.18,Default,,0,0,0,,Findings with a live run: five cards, and the IP card opens its evidence.
+Dialogue: 0,0:03:31.49,0:03:37.17,Default,,0,0,0,,Its A/E chart now draws on the phone, from the same exported bytes the desktop draws.
+Dialogue: 0,0:03:38.38,0:03:42.62,Default,,0,0,0,,Pivot bench on a phone: fields, shapes, live cuts.
+Dialogue: 0,0:03:42.95,0:03:46.23,Default,,0,0,0,,Put the table into the report, exactly as before.
+Dialogue: 0,0:03:48.77,0:03:55.65,Default,,0,0,0,,Output draws the real graph right in the block. Full screen: the whole chart. Defect two, fixed.
+Dialogue: 0,0:03:57.78,0:04:01.70,Default,,0,0,0,,Save this report and comments as its own immutable review record.
+Dialogue: 0,0:04:03.33,0:04:08.53,Default,,0,0,0,,Open the door again and choose a saved run. The picker is one row per record.
+Dialogue: 0,0:04:08.73,0:04:14.01,Default,,0,0,0,,Open it: the banner says viewing recorded run, and every figure is the record's own.
+Dialogue: 0,0:04:15.53,0:04:21.85,Default,,0,0,0,,Sign off keeps its four sections on the record. Expand Inputs and the section is ready to sign.
+Dialogue: 0,0:04:21.97,0:04:26.69,Default,,0,0,0,,The AI Assistant opens from its chip, now clear of the footer buttons.
+Dialogue: 0,0:04:26.39,0:04:28.79,Default,,0,0,0,,Type a question, straight into the drawer.
+Dialogue: 0,0:04:34.52,0:04:38.36,Default,,0,0,0,,It answers from the exported facts, same as before.
+Dialogue: 0,0:04:39.26,0:04:50.94,Default,,0,0,0,,Three defects, three fixes, verified on a 390-pixel phone: named tabs, a footer that keeps clear, and the graphs that were hidden now draw everywhere.

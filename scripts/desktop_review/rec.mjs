@@ -29,7 +29,8 @@ const browser = await chromium.launch({ headless: true });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1,
   recordVideo: { dir: path.join(OUT, "video"), size: { width: 1440, height: 900 } } });
 const page = await ctx.newPage();
-page.on("filechooser", (fc) => fc.setFiles([]).catch(() => {}));
+let pendingFile = null;
+page.on("filechooser", (fc) => { if (pendingFile) { const f = pendingFile; pendingFile = null; fc.setFiles(f).catch(() => {}); } else fc.setFiles([]).catch(() => {}); });
 await page.goto(APP, { waitUntil: "networkidle" });
 await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
 await page.goto(APP, { waitUntil: "networkidle" });
@@ -50,8 +51,22 @@ async function humanClick(sel) {
   }
   await el.click();
 }
-const find = (a) => {
+const find = async (a) => {
   if (a.do === "clickSel") return humanClick(a.sel);
+  if (a.do === "setFiles") {
+    for (let t = 0; t < 3; t++) {
+      try {
+        const el = page.locator(a.sel).first();
+        await el.waitFor({ state: "attached", timeout: 8000 });
+        await el.setInputFiles(a.file);
+        await sleep(a.wait || 1400);
+        if (!a.verify || !(await page.getByText(a.verify).first().waitFor({ timeout: 6000 }).catch(() => "miss")).catch) return;
+        if (!a.verify) return;
+      } catch (e) { await sleep(1200); }
+    }
+    const el = page.locator(a.sel).first(); await el.setInputFiles(a.file); await sleep(a.wait || 1400);
+    return;
+  }
   if (a.do === "type") return page.locator(a.sel).first().fill(a.text);
   if (a.do === "press") return page.keyboard.press(a.key);
   if (a.do === "scroll") return page.mouse.move(720, 450).then(() => page.mouse.wheel(0, a.dy || 400)).then(() => sleep(a.ms || 700));

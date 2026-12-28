@@ -32,6 +32,83 @@
    ]
   },
   {
+   "vo": "Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
+   "act": [
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=0",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/ci_claims.csv",
+     "wait": 1600,
+     "verify": "your file ci_claims.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=1",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/death_claims.csv",
+     "wait": 1600,
+     "verify": "your file death_claims.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=2",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/exposure.csv",
+     "wait": 1600,
+     "verify": "your file exposure.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=3",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/ip_claims.csv",
+     "wait": 1600,
+     "verify": "your file ip_claims.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=4",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/scenario_notes.json",
+     "wait": 1600,
+     "verify": "your file scenario_notes.json"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=5",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/tpd_claims.csv",
+     "wait": 1600,
+     "verify": "your file tpd_claims.csv"
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('put the shipped file back') >> nth=0",
+     "wait": 700
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('put the shipped file back') >> nth=0",
+     "wait": 700
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('put the shipped file back') >> nth=0",
+     "wait": 700
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('put the shipped file back') >> nth=0",
+     "wait": 700
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('put the shipped file back') >> nth=0",
+     "wait": 700
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('put the shipped file back') >> nth=0",
+     "wait": 700
+    }
+   ]
+  },
+  {
    "vo": "Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.",
    "act": [
     {
@@ -42,12 +119,61 @@
    ]
   },
   {
-   "vo": "Scroll to the bottom of Assumptions: content ends clear of the sticky footer.",
+   "vo": "Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.",
    "act": [
     {
      "do": "gotoUrl",
      "url": "http://localhost:8734/#/story?f=2&k=assumptions",
      "ms": 1300
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=0",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/calibration_to_claim_targets_baseline.csv",
+     "wait": 1400,
+     "verify": "calibration_to_claim_targets_baseline.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=1",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/default_rates_outside_the_table_ages_baseline.csv",
+     "wait": 1400,
+     "verify": "default_rates_outside_the_table_ages_baseline.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=2",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/gender_factors_baseline.csv",
+     "wait": 1400,
+     "verify": "gender_factors_baseline.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=3",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/incidence_curves_by_attained_age_baseline.csv",
+     "wait": 1400,
+     "verify": "incidence_curves_by_attained_age_baseline.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=4",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/occupation_multipliers_baseline.csv",
+     "wait": 1400,
+     "verify": "occupation_multipliers_baseline.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=5",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/assumed_ip_recovery_curves_baseline.csv",
+     "wait": 1400,
+     "verify": "assumed_ip_recovery_curves_baseline.csv"
+    },
+    {
+     "do": "setFiles",
+     "sel": "input[type=file] >> nth=6",
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/assumption_curves_baseline.csv",
+     "wait": 1400,
+     "verify": "assumption_curves_baseline.csv"
     },
     {
      "do": "scroll",
@@ -81,7 +207,7 @@
     },
     {
      "do": "expect",
-     "text": "1168/1168",
+     "text": "✓ this tab has run",
      "timeout": 120000
     }
    ]

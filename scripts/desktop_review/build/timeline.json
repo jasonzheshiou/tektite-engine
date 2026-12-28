@@ -1,21 +1,21 @@
 {
- "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/desktop_review/build/video/page@bc565d4bae6a3b4db45e4b628c5d1530.webm",
- "endMs": 166855,
+ "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/desktop_review/build/video/page@5f5b5866db41cb20225330fd7c58c0d8.webm",
+ "endMs": 323516,
  "timeline": [
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 1,
    "vo": "Desktop review: the same route as the phone, from the door to the AI assistant, every control live.",
-   "actEndMs": 1654,
+   "actEndMs": 1651,
    "durMs": 6720
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 2,
-   "vo": "The door: three ways in \u2014 open a saved report, start a new process, or see how it works.",
-   "actEndMs": 8653,
+   "vo": "The door: three ways in — open a saved report, start a new process, or see how it works.",
+   "actEndMs": 8610,
    "durMs": 6720
   },
   {
@@ -23,152 +23,160 @@
    "title": "desktop review",
    "step": 3,
    "vo": "Inputs: seven study files, every one hashed by the engine and shown with its digest.",
-   "actEndMs": 16277,
+   "actEndMs": 16232,
    "durMs": 5760
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 4,
-   "vo": "Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.",
-   "actEndMs": 22167,
-   "durMs": 7600
+   "vo": "Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
+   "actEndMs": 84569,
+   "durMs": 18960
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 5,
-   "vo": "Scroll to the bottom of Assumptions: content ends clear of the sticky footer.",
-   "actEndMs": 33628,
+   "vo": "Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.",
+   "actEndMs": 103653,
    "durMs": 4960
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 6,
-   "vo": "Run everything. The python engine sweeps the whole book, every check on this page.",
-   "actEndMs": 39704,
+   "vo": "Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.",
+   "actEndMs": 177194,
    "durMs": 5760
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 7,
-   "vo": "The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.",
-   "actEndMs": 48310,
+   "vo": "Run everything. The python engine sweeps the whole book, every check on this page.",
+   "actEndMs": 191966,
    "durMs": 6720
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 8,
-   "vo": "Findings: five cards \u2014 Death, CI, TPD, IP and IP Termination. Open the IP card.",
-   "actEndMs": 56548,
+   "vo": "The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.",
+   "actEndMs": 201527,
    "durMs": 8320
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 9,
-   "vo": "Inside the card: the A/E by year chart, and one layer deeper the exported factor bars \u2014 full size on desktop.",
-   "actEndMs": 66394,
+   "vo": "Findings: five cards — Death, CI, TPD, IP and IP Termination. Open the IP card.",
+   "actEndMs": 211381,
    "durMs": 7680
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 10,
-   "vo": "Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.",
-   "actEndMs": 75284,
+   "vo": "Inside the card: the A/E by year chart, and one layer deeper the exported factor bars — full size on desktop.",
+   "actEndMs": 220584,
    "durMs": 5760
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 11,
-   "vo": "Put the table into the report.",
-   "actEndMs": 81369,
+   "vo": "Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.",
+   "actEndMs": 227552,
    "durMs": 2400
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 12,
-   "vo": "Output: every block draws the real graph right here, with its provenance beside it.",
-   "actEndMs": 86100,
+   "vo": "Put the table into the report.",
+   "actEndMs": 230232,
    "durMs": 5440
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 13,
-   "vo": "Click a block and it opens where it came from \u2014 straight to the frame that drew it, with the graph on screen.",
-   "actEndMs": 92900,
+   "vo": "Output: every block draws the real graph right here, with its provenance beside it.",
+   "actEndMs": 237997,
    "durMs": 5840
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 14,
-   "vo": "Take it out: the block leaves the report at once \u2014 the toggle says so on the bench it came from.",
-   "actEndMs": 100315,
+   "vo": "Click a block and it opens where it came from — straight to the frame that drew it, with the graph on screen.",
+   "actEndMs": 245149,
    "durMs": 4480
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 15,
-   "vo": "And put it back: one click either way, and the report is exactly what you save.",
-   "actEndMs": 106310,
+   "vo": "Take it out: the block leaves the report at once — the toggle says so on the bench it came from.",
+   "actEndMs": 251213,
    "durMs": 4960
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 16,
-   "vo": "Save this report and comments as its own immutable review record.",
-   "actEndMs": 114439,
+   "vo": "And put it back: one click either way, and the report is exactly what you save.",
+   "actEndMs": 257690,
    "durMs": 4320
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 17,
-   "vo": "Back to the door: choose a saved run. One row per record, newest first.",
-   "actEndMs": 120433,
+   "vo": "Save this report and comments as its own immutable review record.",
+   "actEndMs": 265149,
    "durMs": 5600
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 18,
-   "vo": "Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.",
-   "actEndMs": 126231,
+   "vo": "Back to the door: choose a saved run. One row per record, newest first.",
+   "actEndMs": 272381,
    "durMs": 7440
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 19,
-   "vo": "Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.",
-   "actEndMs": 135198,
+   "vo": "Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.",
+   "actEndMs": 280012,
    "durMs": 8000
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 20,
-   "vo": "The AI Assistant opens as a drawer and answers from the exported facts alone.",
-   "actEndMs": 150355,
+   "vo": "Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.",
+   "actEndMs": 289529,
    "durMs": 4800
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 21,
-   "vo": "Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.",
-   "actEndMs": 156160,
+   "vo": "The AI Assistant opens as a drawer and answers from the exported facts alone.",
+   "actEndMs": 301497,
    "durMs": 9760
+  },
+  {
+   "tab": "dr",
+   "title": "desktop review",
+   "step": 22,
+   "vo": "Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.",
+   "actEndMs": 312260,
+   "durMs": 10320
   }
  ]
 }
