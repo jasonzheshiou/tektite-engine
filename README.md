@@ -46,6 +46,8 @@ through the existing foundation, and the gates refuse any change that breaks pro
   single-file bundle in `react_port/dist/`. A study change flows through
   `scripts/export_control.py` → `scripts/export_react_snapshot.py` → the build, and
   `.venv/bin/python scripts/study_gates.py` must run all-green before anything is claimed.
+  Once per clone run `bash scripts/install_hooks.sh` — the commit hook re-runs the whole
+  suite, and the `hooks_check` gate insists it is installed.
 - The Python packages (`engine/`, `py_ae/`, `scripts/`, `tests/`) are the calculator:
   the card graph, the A/E derivations and the gate suite. `pytest` exercises the engine;
   `tests/` and `react_port/dist/parity/` hold the committed ground truth.
