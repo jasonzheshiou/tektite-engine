@@ -1,0 +1,320 @@
+{
+ "id": "dr",
+ "title": "desktop review",
+ "steps": [
+  {
+   "vo": "Desktop review: the same route as the phone, from the door to the AI assistant, every control live.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/",
+     "ms": 1500
+    }
+   ]
+  },
+  {
+   "vo": "The door: three ways in — open a saved report, start a new process, or see how it works.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "text=/start at Inputs/",
+     "wait": 1300
+    }
+   ]
+  },
+  {
+   "vo": "Inputs: seven study files, every one hashed by the engine and shown with its digest.",
+   "act": [
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "vo": "Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": ".stx-step:has-text('Findings')",
+     "wait": 1300
+    }
+   ]
+  },
+  {
+   "vo": "Scroll to the bottom of Assumptions: content ends clear of the sticky footer.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=2&k=assumptions",
+     "ms": 1300
+    },
+    {
+     "do": "scroll",
+     "dy": 4000,
+     "ms": 800
+    },
+    {
+     "do": "scroll",
+     "dy": 4000,
+     "ms": 800
+    },
+    {
+     "do": "scroll",
+     "dy": 4000,
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "vo": "Run everything. The python engine sweeps the whole book, every check on this page.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=3&k=run",
+     "ms": 1000
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('run everything')",
+     "wait": 900
+    },
+    {
+     "do": "expect",
+     "text": "1168/1168",
+     "timeout": 120000
+    }
+   ]
+  },
+  {
+   "vo": "The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.",
+   "act": [
+    {
+     "do": "scroll",
+     "dy": 3200,
+     "ms": 800
+    },
+    {
+     "do": "scroll",
+     "dy": 3200,
+     "ms": 800
+    },
+    {
+     "do": "scroll",
+     "dy": 3200,
+     "ms": 1500
+    }
+   ]
+  },
+  {
+   "vo": "Findings: five cards — Death, CI, TPD, IP and IP Termination. Open the IP card.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=4&k=findings",
+     "ms": 1400
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('IP1.1495') >> nth=0",
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "vo": "Inside the card: the A/E by year chart, and one layer deeper the exported factor bars — full size on desktop.",
+   "act": [
+    {
+     "do": "scroll",
+     "dy": 900,
+     "ms": 1800
+    }
+   ]
+  },
+  {
+   "vo": "Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=5&k=graphs",
+     "ms": 1500
+    }
+   ]
+  },
+  {
+   "vo": "Put the table into the report.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "text=/put the TABLE in the report/",
+     "wait": 1200
+    }
+   ]
+  },
+  {
+   "vo": "Output: every block draws the real graph right here, with its provenance beside it.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=6&k=output",
+     "ms": 1400
+    },
+    {
+     "do": "scroll",
+     "dy": 400,
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "vo": "Click a block and it opens where it came from — straight to the frame that drew it, with the graph on screen.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": ".stx-cardclick",
+     "wait": 1800
+    },
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=6&k=output",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "vo": "Take it out: the block leaves the report at once — the toggle says so on the bench it came from.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=5&k=graphs",
+     "ms": 1300
+    },
+    {
+     "do": "clickSel",
+     "sel": "text=/table is in the report/",
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "vo": "And put it back: one click either way, and the report is exactly what you save.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "text=/put the TABLE in the report/",
+     "wait": 1400
+    },
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=6&k=output",
+     "ms": 1200
+    }
+   ]
+  },
+  {
+   "vo": "Save this report and comments as its own immutable review record.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=6&k=output",
+     "ms": 1200
+    },
+    {
+     "do": "scroll",
+     "dy": 2400,
+     "ms": 800
+    },
+    {
+     "do": "scroll",
+     "dy": 2400,
+     "ms": 800
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('save this report and comments for review') >> nth=0",
+     "wait": 2600
+    }
+   ]
+  },
+  {
+   "vo": "Back to the door: choose a saved run. One row per record, newest first.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/",
+     "ms": 1300
+    },
+    {
+     "do": "clickSel",
+     "sel": "text=/choose a saved run/",
+     "wait": 1300
+    }
+   ]
+  },
+  {
+   "vo": "Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('open') >> nth=1",
+     "wait": 1900
+    },
+    {
+     "do": "expect",
+     "text": "viewing recorded run"
+    }
+   ]
+  },
+  {
+   "vo": "Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.",
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://localhost:8734/#/story?f=7&k=signoff",
+     "ms": 1400
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('not signed') >> nth=0",
+     "wait": 1600
+    }
+   ]
+  },
+  {
+   "vo": "The AI Assistant opens as a drawer and answers from the exported facts alone.",
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('AI Assistant') >> nth=0",
+     "wait": 1500
+    },
+    {
+     "do": "type",
+     "sel": "textarea, input[type=text]",
+     "text": "What am I looking at?"
+    },
+    {
+     "do": "press",
+     "key": "Enter"
+    },
+    {
+     "do": "wait",
+     "ms": 7000
+    }
+   ]
+  },
+  {
+   "vo": "Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.",
+   "act": [
+    {
+     "do": "press",
+     "key": "Escape"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

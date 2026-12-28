@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1200
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,36,&H00FFFFFF,&H00FFFFFF,&H002F2314,&H002F2314,-1,0,0,0,100,100,0,0,3,10,0,2,40,40,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.65,0:00:08.37,Default,,0,0,0,,Desktop review: the same route as the phone, from the door to the AI assistant, every control live.
+Dialogue: 0,0:00:08.65,0:00:15.37,Default,,0,0,0,,The door: three ways in — open a saved report, start a new process, or see how it works.
+Dialogue: 0,0:00:16.28,0:00:22.04,Default,,0,0,0,,Inputs: seven study files, every one hashed by the engine and shown with its digest.
+Dialogue: 0,0:00:22.17,0:00:29.77,Default,,0,0,0,,Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.
+Dialogue: 0,0:00:33.63,0:00:38.59,Default,,0,0,0,,Scroll to the bottom of Assumptions: content ends clear of the sticky footer.
+Dialogue: 0,0:00:39.70,0:00:45.46,Default,,0,0,0,,Run everything. The python engine sweeps the whole book, every check on this page.
+Dialogue: 0,0:00:48.31,0:00:55.03,Default,,0,0,0,,The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.
+Dialogue: 0,0:00:56.55,0:01:04.87,Default,,0,0,0,,Findings: five cards — Death, CI, TPD, IP and IP Termination. Open the IP card.
+Dialogue: 0,0:01:06.39,0:01:14.07,Default,,0,0,0,,Inside the card: the A/E by year chart, and one layer deeper the exported factor bars — full size on desktop.
+Dialogue: 0,0:01:15.28,0:01:21.04,Default,,0,0,0,,Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.
+Dialogue: 0,0:01:21.37,0:01:23.77,Default,,0,0,0,,Put the table into the report.
+Dialogue: 0,0:01:26.10,0:01:31.54,Default,,0,0,0,,Output: every block draws the real graph right here, with its provenance beside it.
+Dialogue: 0,0:01:32.90,0:01:38.74,Default,,0,0,0,,Click a block and it opens where it came from — straight to the frame that drew it, with the graph on screen.
+Dialogue: 0,0:01:40.31,0:01:44.80,Default,,0,0,0,,Take it out: the block leaves the report at once — the toggle says so on the bench it came from.
+Dialogue: 0,0:01:46.31,0:01:51.27,Default,,0,0,0,,And put it back: one click either way, and the report is exactly what you save.
+Dialogue: 0,0:01:54.44,0:01:58.76,Default,,0,0,0,,Save this report and comments as its own immutable review record.
+Dialogue: 0,0:02:00.43,0:02:06.03,Default,,0,0,0,,Back to the door: choose a saved run. One row per record, newest first.
+Dialogue: 0,0:02:06.23,0:02:13.67,Default,,0,0,0,,Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.
+Dialogue: 0,0:02:15.20,0:02:23.20,Default,,0,0,0,,Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.
+Dialogue: 0,0:02:30.35,0:02:35.16,Default,,0,0,0,,The AI Assistant opens as a drawer and answers from the exported facts alone.
+Dialogue: 0,0:02:36.16,0:02:45.92,Default,,0,0,0,,Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.
