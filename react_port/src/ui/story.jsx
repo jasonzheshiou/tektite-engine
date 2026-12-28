@@ -2665,6 +2665,13 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
         </div>
       </header>
 
+      {/* Owner 2026-12-28 phone review: the dots gave no names and sat below the frame where the
+          header overlapped them, so tab control on a phone was guesswork. The switcher is now a
+          single scrolling strip of labelled chips, directly under the header — the thumb's row. */}
+      {phone && <nav className="stx-frame-tabs" aria-label="frames">{FRAMES.map((f) => (
+        <button key={f.n} className={"stx-dottab" + (f.n === frame ? " on" : "")} onClick={() => go(f.n)}
+          ref={f.n === frame ? (el) => el && el.scrollIntoView({ inline: "center", block: "nearest" }) : null}>{f.label}</button>))}</nav>}
+
       {/* the dev-mode workspace strip is gone (2026-12-17): it only held the Engine jump,
           which now sits in the tools row as ⚙ Engine. */}
       {/* the viewing-recorded-run band was removed here (owner 2026-12-17): the App bar above
@@ -2673,9 +2680,7 @@ export function Story({ bundle, hash, setHash, runView, setRunView, liveBundle }
       {gated ? <FrameEmptyRun bundle={bundle} set={set} loadSaved={loadSaved} title={viewOf.label || "this frame"} />
         : view ? view() : viewOf.blocks ? <FrameBlocks blocks={viewOf.blocks} /> : <p className="stx-help">this study routes frame {frame} to “{viewOf.key}”, and this
         shipped page has no view for it — the frame is on the study’s card, not in the page it was built for.</p>}
-      {phone && <div className="stx-dots">{FRAMES.map((f) => (
-        <button key={f.n} className={"stx-dot" + (f.n === frame ? " on" : "")} onClick={() => go(f.n)} aria-label={f.label} />))}
-        <span className="stx-dotlabel">{FRAMES[frame - 1].label}</span></div>}
+      {/* the phone frame switcher moved up under the header (owner 2026-12-28 phone review). */}
 
       {/* Both counts must follow the bytes this tab still holds, not the metadata left in sessionStorage:
           after a reload the list survives but the bytes are gone, and "held in this tab" was still printed. */}

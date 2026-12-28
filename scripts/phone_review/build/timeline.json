@@ -1,158 +1,158 @@
 {
- "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/phone_review/build/video/page@e30170106769bc572816f23c3673be81.webm",
- "endMs": 108759,
+ "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/phone_review/build/video/page@8df9f075f85fb185c93c0f7f3a4fe984.webm",
+ "endMs": 129261,
  "timeline": [
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 1,
-   "vo": "Phone review of the whole app, as a person, at three ninety by eight forty-four.",
-   "actEndMs": 1308,
-   "durMs": 4720
+   "vo": "Phone review, round two: the fixes are in. Same phone, same process, verified by eye.",
+   "actEndMs": 1647,
+   "durMs": 7280
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 2,
-   "vo": "The door is fine. In through Inputs.",
-   "actEndMs": 7378,
-   "durMs": 2480
+   "vo": "Start at Inputs. The door and the entry still work as they did.",
+   "actEndMs": 9159,
+   "durMs": 4000
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 3,
-   "vo": "Defect one: the tab switcher collapsed into eleven unnamed dots.",
-   "actEndMs": 11760,
-   "durMs": 4560
+   "vo": "Tab control, fixed. The eleven nameless dots are now named chips you can scroll and tap. One tap jumps to Findings.",
+   "actEndMs": 14172,
+   "durMs": 7920
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 4,
-   "vo": "And the fixed back-and-next footer lies on top of page content.",
-   "actEndMs": 16935,
-   "durMs": 4160
+   "vo": "Scroll to the bottom of Assumptions: the page now ends clear of the footer. Nothing hides behind it.",
+   "actEndMs": 26051,
+   "durMs": 5520
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 5,
-   "vo": "Run everything. A real run to eleven sixty-eight of eleven sixty-eight.",
-   "actEndMs": 23331,
-   "durMs": 4640
-  },
-  {
-   "tab": "pr",
-   "title": "phone review",
-   "step": 6,
-   "vo": "The green summary lands behind that footer.",
-   "actEndMs": 28585,
-   "durMs": 2720
-  },
-  {
-   "tab": "pr",
-   "title": "phone review",
-   "step": 7,
-   "vo": "Findings cards hold up. Open the IP card.",
-   "actEndMs": 33857,
-   "durMs": 3680
-  },
-  {
-   "tab": "pr",
-   "title": "phone review",
-   "step": 8,
-   "vo": "Its A over E chart sits below the fold, partly hidden by the footer.",
-   "actEndMs": 38151,
-   "durMs": 4240
-  },
-  {
-   "tab": "pr",
-   "title": "phone review",
-   "step": 9,
-   "vo": "The pivot bench works on a phone.",
-   "actEndMs": 43198,
-   "durMs": 2160
-  },
-  {
-   "tab": "pr",
-   "title": "phone review",
-   "step": 10,
-   "vo": "Put the table into the report. That block should carry a graph.",
-   "actEndMs": 46657,
+   "vo": "Run everything. The python engine sweeps the whole book on this phone.",
+   "actEndMs": 32863,
    "durMs": 4480
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
+   "step": 6,
+   "vo": "The green summary sits above the footer, fully readable.",
+   "actEndMs": 40283,
+   "durMs": 3520
+  },
+  {
+   "tab": "pr",
+   "title": "phone review round 2 \u2014 the fixes",
+   "step": 7,
+   "vo": "Findings with a live run: five cards, and the IP card opens its evidence.",
+   "actEndMs": 45437,
+   "durMs": 5760
+  },
+  {
+   "tab": "pr",
+   "title": "phone review round 2 \u2014 the fixes",
+   "step": 8,
+   "vo": "Its A/E chart now draws on the phone, from the same exported bytes the desktop draws.",
+   "actEndMs": 50601,
+   "durMs": 5520
+  },
+  {
+   "tab": "pr",
+   "title": "phone review round 2 \u2014 the fixes",
+   "step": 9,
+   "vo": "Pivot bench on a phone: fields, shapes, live cuts.",
+   "actEndMs": 57409,
+   "durMs": 4000
+  },
+  {
+   "tab": "pr",
+   "title": "phone review round 2 \u2014 the fixes",
+   "step": 10,
+   "vo": "Put the table into the report, exactly as before.",
+   "actEndMs": 61715,
+   "durMs": 3520
+  },
+  {
+   "tab": "pr",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 11,
-   "vo": "Defect two: Output shows only titles and provenance. No graph is drawn, not even full screen.",
-   "actEndMs": 52849,
-   "durMs": 6640
+   "vo": "Output draws the real graph right in the block. Full screen: the whole chart. Defect two, fixed.",
+   "actEndMs": 67767,
+   "durMs": 8080
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 12,
-   "vo": "Saved as its own immutable review record.",
-   "actEndMs": 62926,
-   "durMs": 2480
+   "vo": "Save this report and comments as its own immutable review record.",
+   "actEndMs": 76866,
+   "durMs": 4080
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 13,
-   "vo": "Back at the door, open a saved record.",
-   "actEndMs": 68078,
-   "durMs": 3120
+   "vo": "Open the door again and choose a saved run. The picker is one row per record.",
+   "actEndMs": 82573,
+   "durMs": 4960
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 14,
-   "vo": "The banner says: viewing recorded run. That works well.",
-   "actEndMs": 72908,
-   "durMs": 4240
+   "vo": "Open it: the banner says viewing recorded run, and every figure is the record's own.",
+   "actEndMs": 87720,
+   "durMs": 5760
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 15,
-   "vo": "Sign-off keeps its four collapsed cards. Expand Inputs; the section signs right here.",
-   "actEndMs": 79275,
-   "durMs": 6960
+   "vo": "Sign off keeps its four sections on the record. Expand Inputs and the section is ready to sign.",
+   "actEndMs": 94988,
+   "durMs": 6000
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 16,
-   "vo": "The AI assistant opens over the frame.",
-   "actEndMs": 87263,
-   "durMs": 2960
+   "vo": "The AI Assistant opens from its chip, now clear of the footer buttons.",
+   "actEndMs": 101112,
+   "durMs": 4720
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 17,
-   "vo": "Ask it: what am I looking at?",
-   "actEndMs": 90131,
-   "durMs": 2640
+   "vo": "Type a question, straight into the drawer.",
+   "actEndMs": 105540,
+   "durMs": 2240
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 18,
-   "vo": "And it answers from the frame's own exported facts.",
-   "actEndMs": 98495,
-   "durMs": 3360
+   "vo": "It answers from the exported facts, same as before.",
+   "actEndMs": 113503,
+   "durMs": 3440
   },
   {
    "tab": "pr",
-   "title": "phone review",
+   "title": "phone review round 2 \u2014 the fixes",
    "step": 19,
-   "vo": "Three fixes to make: name the tabs, lift the footer, draw the graphs.",
-   "actEndMs": 102460,
-   "durMs": 5360
+   "vo": "Three defects, three fixes, verified on a 390-pixel phone: named tabs, a footer that keeps clear, and the graphs that were hidden now draw everywhere.",
+   "actEndMs": 117848,
+   "durMs": 10480
   }
  ]
 }

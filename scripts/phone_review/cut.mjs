@@ -41,7 +41,8 @@ const ass = `[Script Info]\nScriptType: v4.00+\nPlayResX: 780\nPlayResY: 1688\nW
 const assPath = path.join(BUILD, "pr.ass");
 writeFileSync(assPath, ass);
 
-const out = path.join(OUTDIR, "phone-review.mp4");
+const NAME = process.env.NAME || "phone-review";
+const out = path.join(OUTDIR, NAME + ".mp4");
 // argv array (no shell); run from BUILD so the subtitles filter path has no spaces or colons
 const { spawnSync } = await import("node:child_process");
 const vchain = `[0:v]crop=390:844:0:0,scale=780:1688:flags=lanczos,pad=780:1688:color=0x101f2e,subtitles=pr.ass[v]`;
@@ -55,6 +56,6 @@ const rr = spawnSync("ffmpeg", args, { cwd: BUILD, stdio: "inherit" });
 if (rr.status !== 0) process.exit(1);
 
 const srt = rows.map((r, k) => `${k + 1}\n${tms(secs(r.actEndMs))} --> ${tms(secs(r.actEndMs) + r.durMs / 1000)}\n${r.vo}\n`).join("\n");
-writeFileSync(path.join(CAPDIR, "phone-review-en.srt"), srt + "\n");
-writeFileSync(path.join(CAPDIR, "phone-review-en.vtt"), "WEBVTT\n\n" + rows.map((r) => `${ts(secs(r.actEndMs))} --> ${ts(secs(r.actEndMs) + r.durMs / 1000)}\n${r.vo}`).join("\n\n") + "\n");
+writeFileSync(path.join(CAPDIR, NAME + "-en.srt"), srt + "\n");
+writeFileSync(path.join(CAPDIR, NAME + "-en.vtt"), "WEBVTT\n\n" + rows.map((r) => `${ts(secs(r.actEndMs))} --> ${ts(secs(r.actEndMs) + r.durMs / 1000)}\n${r.vo}`).join("\n\n") + "\n");
 console.log("film:", out, execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${out}"`).toString().trim() + "s");
