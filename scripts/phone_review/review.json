@@ -1,0 +1,271 @@
+{
+ "id": "pr",
+ "title": "phone review",
+ "steps": [
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/",
+     "ms": 1200
+    }
+   ],
+   "vo": "Phone review of the whole app, as a person, at three ninety by eight forty-four."
+  },
+  {
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "text=/start at Inputs/"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "vo": "The door is fine. In through Inputs."
+  },
+  {
+   "act": [
+    {
+     "do": "wait",
+     "ms": 2200
+    }
+   ],
+   "vo": "Defect one: the tab switcher collapsed into eleven unnamed dots."
+  },
+  {
+   "act": [
+    {
+     "do": "scroll",
+     "dy": 620,
+     "ms": 900
+    }
+   ],
+   "vo": "And the fixed back-and-next footer lies on top of page content."
+  },
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/#/story?f=3&k=run",
+     "ms": 900
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('run everything')"
+    },
+    {
+     "do": "expect",
+     "text": "1168/1168",
+     "timeout": 90000
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "vo": "Run everything. A real run to eleven sixty-eight of eleven sixty-eight."
+  },
+  {
+   "act": [
+    {
+     "do": "scroll",
+     "dy": 560,
+     "ms": 900
+    }
+   ],
+   "vo": "The green summary lands behind that footer."
+  },
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/#/story?f=4&k=findings",
+     "ms": 1100
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('IP1.1495') >> nth=0"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "vo": "Findings cards hold up. Open the IP card."
+  },
+  {
+   "act": [
+    {
+     "do": "scroll",
+     "dy": 700,
+     "ms": 900
+    }
+   ],
+   "vo": "Its A over E chart sits below the fold, partly hidden by the footer."
+  },
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/#/story?f=5&k=graphs",
+     "ms": 1100
+    }
+   ],
+   "vo": "The pivot bench works on a phone."
+  },
+  {
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "text=/put the TABLE in the report/"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "vo": "Put the table into the report. That block should carry a graph."
+  },
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/#/story?f=6&k=output",
+     "ms": 1200
+    },
+    {
+     "do": "scroll",
+     "dy": 350,
+     "ms": 800
+    }
+   ],
+   "vo": "Defect two: Output shows only titles and provenance. No graph is drawn, not even full screen."
+  },
+  {
+   "act": [
+    {
+     "do": "scroll",
+     "dy": -350,
+     "ms": 600
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('save this report and comments for review') >> nth=0"
+    },
+    {
+     "do": "wait",
+     "ms": 2600
+    }
+   ],
+   "vo": "Saved as its own immutable review record."
+  },
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/",
+     "ms": 1100
+    },
+    {
+     "do": "clickSel",
+     "sel": "text=/choose a saved run/"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "vo": "Back at the door, open a saved record."
+  },
+  {
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('open') >> nth=1"
+    },
+    {
+     "do": "wait",
+     "ms": 1600
+    },
+    {
+     "do": "expect",
+     "text": "viewing recorded run"
+    }
+   ],
+   "vo": "The banner says: viewing recorded run. That works well."
+  },
+  {
+   "act": [
+    {
+     "do": "gotoUrl",
+     "url": "http://127.0.0.1:8734/#/story?f=7&k=signoff",
+     "ms": 1100
+    },
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('the files that') >> nth=0"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "vo": "Sign-off keeps its four collapsed cards. Expand Inputs; the section signs right here."
+  },
+  {
+   "act": [
+    {
+     "do": "clickSel",
+     "sel": "button:has-text('AI Assistant') >> nth=0"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "vo": "The AI assistant opens over the frame."
+  },
+  {
+   "act": [
+    {
+     "do": "type",
+     "sel": "textarea, input[type=text]",
+     "text": "What am I looking at?"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "vo": "Ask it: what am I looking at?"
+  },
+  {
+   "act": [
+    {
+     "do": "press",
+     "key": "Enter"
+    },
+    {
+     "do": "wait",
+     "ms": 6000
+    }
+   ],
+   "vo": "And it answers from the frame's own exported facts."
+  },
+  {
+   "act": [
+    {
+     "do": "press",
+     "key": "Escape"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "vo": "Three fixes to make: name the tabs, lift the footer, draw the graphs."
+  }
+ ]
+}

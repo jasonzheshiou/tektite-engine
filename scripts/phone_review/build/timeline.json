@@ -1,0 +1,158 @@
+{
+ "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/phone_review/build/video/page@e30170106769bc572816f23c3673be81.webm",
+ "endMs": 108759,
+ "timeline": [
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 1,
+   "vo": "Phone review of the whole app, as a person, at three ninety by eight forty-four.",
+   "actEndMs": 1308,
+   "durMs": 4720
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 2,
+   "vo": "The door is fine. In through Inputs.",
+   "actEndMs": 7378,
+   "durMs": 2480
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 3,
+   "vo": "Defect one: the tab switcher collapsed into eleven unnamed dots.",
+   "actEndMs": 11760,
+   "durMs": 4560
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 4,
+   "vo": "And the fixed back-and-next footer lies on top of page content.",
+   "actEndMs": 16935,
+   "durMs": 4160
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 5,
+   "vo": "Run everything. A real run to eleven sixty-eight of eleven sixty-eight.",
+   "actEndMs": 23331,
+   "durMs": 4640
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 6,
+   "vo": "The green summary lands behind that footer.",
+   "actEndMs": 28585,
+   "durMs": 2720
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 7,
+   "vo": "Findings cards hold up. Open the IP card.",
+   "actEndMs": 33857,
+   "durMs": 3680
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 8,
+   "vo": "Its A over E chart sits below the fold, partly hidden by the footer.",
+   "actEndMs": 38151,
+   "durMs": 4240
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 9,
+   "vo": "The pivot bench works on a phone.",
+   "actEndMs": 43198,
+   "durMs": 2160
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 10,
+   "vo": "Put the table into the report. That block should carry a graph.",
+   "actEndMs": 46657,
+   "durMs": 4480
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 11,
+   "vo": "Defect two: Output shows only titles and provenance. No graph is drawn, not even full screen.",
+   "actEndMs": 52849,
+   "durMs": 6640
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 12,
+   "vo": "Saved as its own immutable review record.",
+   "actEndMs": 62926,
+   "durMs": 2480
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 13,
+   "vo": "Back at the door, open a saved record.",
+   "actEndMs": 68078,
+   "durMs": 3120
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 14,
+   "vo": "The banner says: viewing recorded run. That works well.",
+   "actEndMs": 72908,
+   "durMs": 4240
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 15,
+   "vo": "Sign-off keeps its four collapsed cards. Expand Inputs; the section signs right here.",
+   "actEndMs": 79275,
+   "durMs": 6960
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 16,
+   "vo": "The AI assistant opens over the frame.",
+   "actEndMs": 87263,
+   "durMs": 2960
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 17,
+   "vo": "Ask it: what am I looking at?",
+   "actEndMs": 90131,
+   "durMs": 2640
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 18,
+   "vo": "And it answers from the frame's own exported facts.",
+   "actEndMs": 98495,
+   "durMs": 3360
+  },
+  {
+   "tab": "pr",
+   "title": "phone review",
+   "step": 19,
+   "vo": "Three fixes to make: name the tabs, lift the footer, draw the graphs.",
+   "actEndMs": 102460,
+   "durMs": 5360
+  }
+ ]
+}

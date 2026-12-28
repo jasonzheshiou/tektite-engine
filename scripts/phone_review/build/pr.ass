@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 780
+PlayResY: 1688
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,40,&H00FFFFFF,&H00FFFFFF,&H002F2314,&H002F2314,-1,0,0,0,100,100,0,0,3,10,0,2,40,40,38,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.31,0:00:06.03,Default,,0,0,0,,Phone review of the whole app, as a person, at three ninety by eight forty-four.
+Dialogue: 0,0:00:07.38,0:00:09.86,Default,,0,0,0,,The door is fine. In through Inputs.
+Dialogue: 0,0:00:11.76,0:00:16.32,Default,,0,0,0,,Defect one: the tab switcher collapsed into eleven unnamed dots.
+Dialogue: 0,0:00:16.93,0:00:21.09,Default,,0,0,0,,And the fixed back-and-next footer lies on top of page content.
+Dialogue: 0,0:00:23.33,0:00:27.97,Default,,0,0,0,,Run everything. A real run to eleven sixty-eight of eleven sixty-eight.
+Dialogue: 0,0:00:28.59,0:00:31.30,Default,,0,0,0,,The green summary lands behind that footer.
+Dialogue: 0,0:00:33.86,0:00:37.54,Default,,0,0,0,,Findings cards hold up. Open the IP card.
+Dialogue: 0,0:00:38.15,0:00:42.39,Default,,0,0,0,,Its A over E chart sits below the fold, partly hidden by the footer.
+Dialogue: 0,0:00:43.20,0:00:45.36,Default,,0,0,0,,The pivot bench works on a phone.
+Dialogue: 0,0:00:46.66,0:00:51.14,Default,,0,0,0,,Put the table into the report. That block should carry a graph.
+Dialogue: 0,0:00:52.85,0:00:59.49,Default,,0,0,0,,Defect two: Output shows only titles and provenance. No graph is drawn, not even full screen.
+Dialogue: 0,0:01:02.93,0:01:05.41,Default,,0,0,0,,Saved as its own immutable review record.
+Dialogue: 0,0:01:08.08,0:01:11.20,Default,,0,0,0,,Back at the door, open a saved record.
+Dialogue: 0,0:01:12.91,0:01:17.15,Default,,0,0,0,,The banner says: viewing recorded run. That works well.
+Dialogue: 0,0:01:19.28,0:01:26.23,Default,,0,0,0,,Sign-off keeps its four collapsed cards. Expand Inputs; the section signs right here.
+Dialogue: 0,0:01:27.26,0:01:30.22,Default,,0,0,0,,The AI assistant opens over the frame.
+Dialogue: 0,0:01:30.13,0:01:32.77,Default,,0,0,0,,Ask it: what am I looking at?
+Dialogue: 0,0:01:38.50,0:01:41.86,Default,,0,0,0,,And it answers from the frame's own exported facts.
+Dialogue: 0,0:01:42.46,0:01:47.82,Default,,0,0,0,,Three fixes to make: name the tabs, lift the footer, draw the graphs.
