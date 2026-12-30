@@ -1,0 +1,9 @@
+{
+ "calibration_to_claim_targets_baseline.csv": "calibration_targets_2026.csv",
+ "default_rates_outside_the_table_ages_baseline.csv": "rate_defaults_2026.csv",
+ "gender_factors_baseline.csv": "gender_uplifts_v3.csv",
+ "incidence_curves_by_attained_age_baseline.csv": "incidence_select_2026.csv",
+ "occupation_multipliers_baseline.csv": "occupation_classes.csv",
+ "assumed_ip_recovery_curves_baseline.csv": "ip_recovery_select.csv",
+ "assumption_curves_baseline.csv": "benefit_basis_curves.csv"
+}

@@ -11,25 +11,25 @@ Style: Default,Arial,36,&H00FFFFFF,&H00FFFFFF,&H002F2314,&H002F2314,-1,0,0,0,100
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:01.65,0:00:08.37,Default,,0,0,0,,Desktop review: the same route as the phone, from the door to the AI assistant, every control live.
-Dialogue: 0,0:00:08.61,0:00:15.33,Default,,0,0,0,,The door: three ways in — open a saved report, start a new process, or see how it works.
-Dialogue: 0,0:00:16.23,0:00:21.99,Default,,0,0,0,,Inputs: seven study files, every one hashed by the engine and shown with its digest.
-Dialogue: 0,0:01:24.57,0:01:43.53,Default,,0,0,0,,Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.
-Dialogue: 0,0:01:43.65,0:01:48.61,Default,,0,0,0,,Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.
-Dialogue: 0,0:02:57.19,0:03:02.95,Default,,0,0,0,,Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.
-Dialogue: 0,0:03:11.97,0:03:18.69,Default,,0,0,0,,Run everything. The python engine sweeps the whole book, every check on this page.
-Dialogue: 0,0:03:21.53,0:03:29.85,Default,,0,0,0,,The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.
-Dialogue: 0,0:03:31.38,0:03:39.06,Default,,0,0,0,,Findings: five cards — Death, CI, TPD, IP and IP Termination. Open the IP card.
-Dialogue: 0,0:03:40.58,0:03:46.34,Default,,0,0,0,,Inside the card: the A/E by year chart, and one layer deeper the exported factor bars — full size on desktop.
-Dialogue: 0,0:03:47.55,0:03:49.95,Default,,0,0,0,,Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.
-Dialogue: 0,0:03:50.23,0:03:55.67,Default,,0,0,0,,Put the table into the report.
-Dialogue: 0,0:03:57.100,0:04:03.84,Default,,0,0,0,,Output: every block draws the real graph right here, with its provenance beside it.
-Dialogue: 0,0:04:05.15,0:04:09.63,Default,,0,0,0,,Click a block and it opens where it came from — straight to the frame that drew it, with the graph on screen.
-Dialogue: 0,0:04:11.21,0:04:16.17,Default,,0,0,0,,Take it out: the block leaves the report at once — the toggle says so on the bench it came from.
-Dialogue: 0,0:04:17.69,0:04:22.01,Default,,0,0,0,,And put it back: one click either way, and the report is exactly what you save.
-Dialogue: 0,0:04:25.15,0:04:30.75,Default,,0,0,0,,Save this report and comments as its own immutable review record.
-Dialogue: 0,0:04:32.38,0:04:39.82,Default,,0,0,0,,Back to the door: choose a saved run. One row per record, newest first.
-Dialogue: 0,0:04:40.01,0:04:48.01,Default,,0,0,0,,Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.
-Dialogue: 0,0:04:49.53,0:04:54.33,Default,,0,0,0,,Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.
-Dialogue: 0,0:05:01.50,0:05:11.26,Default,,0,0,0,,The AI Assistant opens as a drawer and answers from the exported facts alone.
-Dialogue: 0,0:05:12.26,0:05:22.58,Default,,0,0,0,,Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.
+Dialogue: 0,0:00:01.63,0:00:11.07,Default,,0,0,0,,Desktop review: the same route as the phone, on the downloadable Tektite Engine repo — cloned fresh and opened from its own folder, the way a new user opens it.
+Dialogue: 0,0:00:11.42,0:00:18.14,Default,,0,0,0,,The door: three ways in — open a saved report, start a new process, or see how it works.
+Dialogue: 0,0:00:19.04,0:00:24.80,Default,,0,0,0,,Inputs: seven study files, every one hashed by the engine and shown with its digest.
+Dialogue: 0,0:01:49.08,0:02:12.84,Default,,0,0,0,,Now update the study the way a human does, from the downloaded repo: click load your own file on every input and pick the six study files from the Source folder, one at a time — the app hashes each one right here. The EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.
+Dialogue: 0,0:02:12.96,0:02:17.92,Default,,0,0,0,,Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.
+Dialogue: 0,0:03:51.73,0:04:03.97,Default,,0,0,0,,Same on Assumptions: seven of your own curve files, each picked from your own folder with your own filename — the app accepts any bytes you hand it. Then scroll to the bottom — content ends clear of the footer.
+Dialogue: 0,0:04:21.22,0:04:27.94,Default,,0,0,0,,Run everything. The python engine sweeps the whole book, every check on this page.
+Dialogue: 0,0:04:30.80,0:04:39.12,Default,,0,0,0,,The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.
+Dialogue: 0,0:04:40.65,0:04:48.33,Default,,0,0,0,,Findings: five cards — Death, CI, TPD, IP and IP Termination. Open the IP card.
+Dialogue: 0,0:04:49.86,0:04:55.62,Default,,0,0,0,,Inside the card: the A/E by year chart, and one layer deeper the exported factor bars — full size on desktop.
+Dialogue: 0,0:04:56.83,0:04:59.23,Default,,0,0,0,,Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.
+Dialogue: 0,0:04:59.56,0:05:04.100,Default,,0,0,0,,Put the table into the report.
+Dialogue: 0,0:05:07.32,0:05:13.16,Default,,0,0,0,,Output: every block draws the real graph right here, with its provenance beside it.
+Dialogue: 0,0:05:14.54,0:05:19.02,Default,,0,0,0,,Click a block and it opens where it came from — straight to the frame that drew it, with the graph on screen.
+Dialogue: 0,0:05:20.62,0:05:25.58,Default,,0,0,0,,Take it out: the block leaves the report at once — the toggle says so on the bench it came from.
+Dialogue: 0,0:05:27.11,0:05:31.43,Default,,0,0,0,,And put it back: one click either way, and the report is exactly what you save.
+Dialogue: 0,0:05:34.63,0:05:40.23,Default,,0,0,0,,Save this report and comments as its own immutable review record.
+Dialogue: 0,0:05:41.92,0:05:49.36,Default,,0,0,0,,Back to the door: choose a saved run. One row per record, newest first.
+Dialogue: 0,0:05:49.55,0:05:57.55,Default,,0,0,0,,Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.
+Dialogue: 0,0:05:59.07,0:06:03.87,Default,,0,0,0,,Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.
+Dialogue: 0,0:06:11.02,0:06:20.78,Default,,0,0,0,,The AI Assistant opens as a drawer and answers from the exported facts alone.
+Dialogue: 0,0:06:21.79,0:06:32.11,Default,,0,0,0,,Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.

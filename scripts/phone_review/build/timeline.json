@@ -1,53 +1,53 @@
 {
- "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/phone_review/build/video/page@a2746813bd3e00d3f0ad524ad849107d.webm",
- "endMs": 291883,
+ "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/phone_review/build/video/page@735da2df7340773067490d89f3e8c625.webm",
+ "endMs": 351009,
  "timeline": [
   {
    "tab": "pr",
    "title": "phone review round 2 — the fixes",
    "step": 1,
-   "vo": "Phone review, round two: the fixes are in. Same phone, same process, verified by eye.",
-   "actEndMs": 1639,
-   "durMs": 7760
+   "vo": "Phone review, round three: this time the app is the one anyone can download — a fresh clone of the Tektite Engine repo on GitHub, run straight from its own folder. Same phone, same process, verified by eye.",
+   "actEndMs": 1602,
+   "durMs": 10000
   },
   {
    "tab": "pr",
    "title": "phone review round 2 — the fixes",
    "step": 2,
    "vo": "Start at Inputs. The door and the entry still work as they did.",
-   "actEndMs": 9637,
+   "actEndMs": 11920,
    "durMs": 4480
   },
   {
    "tab": "pr",
    "title": "phone review round 2 — the fixes",
    "step": 3,
-   "vo": "Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
-   "actEndMs": 76780,
-   "durMs": 19040
+   "vo": "Now update the study the way a human does, from the downloaded repo: click load your own file on every input and pick the six study files from the Source folder, one at a time — the app hashes each one right here. The EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
+   "actEndMs": 100740,
+   "durMs": 23040
   },
   {
    "tab": "pr",
    "title": "phone review round 2 — the fixes",
    "step": 4,
    "vo": "Tab control, fixed. The eleven nameless dots are now named chips you can scroll and tap. One tap jumps to Findings.",
-   "actEndMs": 96830,
+   "actEndMs": 124789,
    "durMs": 7920
   },
   {
    "tab": "pr",
    "title": "phone review round 2 — the fixes",
    "step": 5,
-   "vo": "Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.",
-   "actEndMs": 173256,
-   "durMs": 10560
+   "vo": "Same on Assumptions: seven of your own curve files, each picked from your own folder with your own filename — the app accepts any bytes you hand it. Then scroll to the bottom — content ends clear of the footer.",
+   "actEndMs": 226447,
+   "durMs": 12240
   },
   {
    "tab": "pr",
    "title": "phone review round 2 — the fixes",
    "step": 6,
    "vo": "Run everything. The python engine sweeps the whole book on this phone.",
-   "actEndMs": 192792,
+   "actEndMs": 251795,
    "durMs": 4560
   },
   {
@@ -55,7 +55,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 7,
    "vo": "The green summary sits above the footer, fully readable.",
-   "actEndMs": 200305,
+   "actEndMs": 259297,
    "durMs": 3440
   },
   {
@@ -63,7 +63,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 8,
    "vo": "Findings with a live run: five cards, and the IP card opens its evidence.",
-   "actEndMs": 205375,
+   "actEndMs": 264371,
    "durMs": 4800
   },
   {
@@ -71,7 +71,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 9,
    "vo": "Its A/E chart now draws on the phone, from the same exported bytes the desktop draws.",
-   "actEndMs": 211489,
+   "actEndMs": 270495,
    "durMs": 5680
   },
   {
@@ -79,7 +79,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 10,
    "vo": "Pivot bench on a phone: fields, shapes, live cuts.",
-   "actEndMs": 218377,
+   "actEndMs": 277383,
    "durMs": 4240
   },
   {
@@ -87,7 +87,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 11,
    "vo": "Put the table into the report, exactly as before.",
-   "actEndMs": 222951,
+   "actEndMs": 281939,
    "durMs": 3280
   },
   {
@@ -95,7 +95,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 12,
    "vo": "Output draws the real graph right in the block. Full screen: the whole chart. Defect two, fixed.",
-   "actEndMs": 228769,
+   "actEndMs": 287745,
    "durMs": 6880
   },
   {
@@ -103,7 +103,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 13,
    "vo": "Save this report and comments as its own immutable review record.",
-   "actEndMs": 237777,
+   "actEndMs": 296821,
    "durMs": 3920
   },
   {
@@ -111,7 +111,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 14,
    "vo": "Open the door again and choose a saved run. The picker is one row per record.",
-   "actEndMs": 243328,
+   "actEndMs": 302420,
    "durMs": 5200
   },
   {
@@ -119,7 +119,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 15,
    "vo": "Open it: the banner says viewing recorded run, and every figure is the record's own.",
-   "actEndMs": 248726,
+   "actEndMs": 307835,
    "durMs": 5280
   },
   {
@@ -127,7 +127,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 16,
    "vo": "Sign off keeps its four sections on the record. Expand Inputs and the section is ready to sign.",
-   "actEndMs": 255527,
+   "actEndMs": 314634,
    "durMs": 6320
   },
   {
@@ -135,7 +135,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 17,
    "vo": "The AI Assistant opens from its chip, now clear of the footer buttons.",
-   "actEndMs": 261966,
+   "actEndMs": 321087,
    "durMs": 4720
   },
   {
@@ -143,7 +143,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 18,
    "vo": "Type a question, straight into the drawer.",
-   "actEndMs": 266393,
+   "actEndMs": 325515,
    "durMs": 2400
   },
   {
@@ -151,7 +151,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 19,
    "vo": "It answers from the exported facts, same as before.",
-   "actEndMs": 274518,
+   "actEndMs": 333639,
    "durMs": 3840
   },
   {
@@ -159,7 +159,7 @@
    "title": "phone review round 2 — the fixes",
    "step": 20,
    "vo": "Three defects, three fixes, verified on a 390-pixel phone: named tabs, a footer that keeps clear, and the graphs that were hidden now draw everywhere.",
-   "actEndMs": 279265,
+   "actEndMs": 338385,
    "durMs": 11680
   }
  ]

@@ -3,11 +3,11 @@
  "title": "phone review round 2 — the fixes",
  "steps": [
   {
-   "vo": "Phone review, round two: the fixes are in. Same phone, same process, verified by eye.",
+   "vo": "Phone review, round three: this time the app is the one anyone can download — a fresh clone of the Tektite Engine repo on GitHub, run straight from its own folder. Same phone, same process, verified by eye.",
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/",
+     "url": "http://127.0.0.1:8735/",
      "ms": 1500
     }
    ]
@@ -23,79 +23,79 @@
    ]
   },
   {
-   "vo": "Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
+   "vo": "Now update the study the way a human does, from the downloaded repo: click load your own file on every input and pick the six study files from the Source folder, one at a time — the app hashes each one right here. The EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
    "act": [
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=0",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/ci_claims.csv",
-     "wait": 1600,
+     "file": "/home/jason/tektite-engine-download/Source/mixed_signals/ci_claims.csv",
+     "wait": 2500,
      "verify": "your file ci_claims.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=1",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/death_claims.csv",
-     "wait": 1600,
+     "file": "/home/jason/tektite-engine-download/Source/mixed_signals/death_claims.csv",
+     "wait": 2500,
      "verify": "your file death_claims.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=2",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/exposure.csv",
-     "wait": 1600,
+     "file": "/home/jason/tektite-engine-download/Source/mixed_signals/exposure.csv",
+     "wait": 2500,
      "verify": "your file exposure.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=3",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/ip_claims.csv",
-     "wait": 1600,
+     "file": "/home/jason/tektite-engine-download/Source/mixed_signals/ip_claims.csv",
+     "wait": 2500,
      "verify": "your file ip_claims.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=4",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/scenario_notes.json",
-     "wait": 1600,
+     "file": "/home/jason/tektite-engine-download/Source/mixed_signals/scenario_notes.json",
+     "wait": 2500,
      "verify": "your file scenario_notes.json"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=5",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/Source/mixed_signals/tpd_claims.csv",
-     "wait": 1600,
+     "file": "/home/jason/tektite-engine-download/Source/mixed_signals/tpd_claims.csv",
+     "wait": 2500,
      "verify": "your file tpd_claims.csv"
     },
     {
      "do": "clickSel",
      "sel": "button:has-text('put the shipped file back') >> nth=0",
-     "wait": 700
+     "wait": 1500
     },
     {
      "do": "clickSel",
      "sel": "button:has-text('put the shipped file back') >> nth=0",
-     "wait": 700
+     "wait": 1500
     },
     {
      "do": "clickSel",
      "sel": "button:has-text('put the shipped file back') >> nth=0",
-     "wait": 700
+     "wait": 1500
     },
     {
      "do": "clickSel",
      "sel": "button:has-text('put the shipped file back') >> nth=0",
-     "wait": 700
+     "wait": 1500
     },
     {
      "do": "clickSel",
      "sel": "button:has-text('put the shipped file back') >> nth=0",
-     "wait": 700
+     "wait": 1500
     },
     {
      "do": "clickSel",
      "sel": "button:has-text('put the shipped file back') >> nth=0",
-     "wait": 700
+     "wait": 1500
     }
    ]
   },
@@ -114,61 +114,61 @@
    ]
   },
   {
-   "vo": "Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.",
+   "vo": "Same on Assumptions: seven of your own curve files, each picked from your own folder with your own filename — the app accepts any bytes you hand it. Then scroll to the bottom — content ends clear of the footer.",
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/#/story?f=2&k=assumptions",
+     "url": "http://127.0.0.1:8735/#/story?f=2&k=assumptions",
      "ms": 1200
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=0",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/calibration_to_claim_targets_baseline.csv",
-     "wait": 1400,
-     "verify": "calibration_to_claim_targets_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/calibration_targets_2026.csv",
+     "wait": 2300,
+     "verify": "calibration_targets_2026.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=1",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/default_rates_outside_the_table_ages_baseline.csv",
-     "wait": 1400,
-     "verify": "default_rates_outside_the_table_ages_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/rate_defaults_2026.csv",
+     "wait": 2300,
+     "verify": "rate_defaults_2026.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=2",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/gender_factors_baseline.csv",
-     "wait": 1400,
-     "verify": "gender_factors_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/gender_uplifts_v3.csv",
+     "wait": 2300,
+     "verify": "gender_uplifts_v3.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=3",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/incidence_curves_by_attained_age_baseline.csv",
-     "wait": 1400,
-     "verify": "incidence_curves_by_attained_age_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/incidence_select_2026.csv",
+     "wait": 2300,
+     "verify": "incidence_select_2026.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=4",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/occupation_multipliers_baseline.csv",
-     "wait": 1400,
-     "verify": "occupation_multipliers_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/occupation_classes.csv",
+     "wait": 2300,
+     "verify": "occupation_classes.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=5",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/assumed_ip_recovery_curves_baseline.csv",
-     "wait": 1400,
-     "verify": "assumed_ip_recovery_curves_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/ip_recovery_select.csv",
+     "wait": 2300,
+     "verify": "ip_recovery_select.csv"
     },
     {
      "do": "setFiles",
      "sel": "input[type=file] >> nth=6",
-     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/assumptions/assumption_curves_baseline.csv",
-     "wait": 1400,
-     "verify": "assumption_curves_baseline.csv"
+     "file": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/staged_files/human_names/benefit_basis_curves.csv",
+     "wait": 2300,
+     "verify": "benefit_basis_curves.csv"
     },
     {
      "do": "scroll",
@@ -192,7 +192,7 @@
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/#/story?f=3&k=run",
+     "url": "http://127.0.0.1:8735/#/story?f=3&k=run",
      "ms": 1000
     },
     {
@@ -232,7 +232,7 @@
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/#/story?f=4&k=findings",
+     "url": "http://127.0.0.1:8735/#/story?f=4&k=findings",
      "ms": 1400
     },
     {
@@ -257,7 +257,7 @@
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/#/story?f=5&k=graphs",
+     "url": "http://127.0.0.1:8735/#/story?f=5&k=graphs",
      "ms": 1500
     }
    ]
@@ -277,7 +277,7 @@
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/#/story?f=6&k=output",
+     "url": "http://127.0.0.1:8735/#/story?f=6&k=output",
      "ms": 1400
     },
     {
@@ -321,7 +321,7 @@
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/",
+     "url": "http://127.0.0.1:8735/",
      "ms": 1300
     },
     {
@@ -350,7 +350,7 @@
    "act": [
     {
      "do": "gotoUrl",
-     "url": "http://localhost:8734/#/story?f=7&k=signoff",
+     "url": "http://127.0.0.1:8735/#/story?f=7&k=signoff",
      "ms": 1400
     },
     {

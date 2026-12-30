@@ -1,21 +1,21 @@
 {
- "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/desktop_review/build/video/page@5f5b5866db41cb20225330fd7c58c0d8.webm",
- "endMs": 323516,
+ "webm": "/run/media/jason/New Volume/GitHub_Projects/Actuarial-Calculation-Engine/scripts/desktop_review/build/video/page@89f3ba707e450c97f00e7d2543ab7899.webm",
+ "endMs": 393045,
  "timeline": [
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 1,
-   "vo": "Desktop review: the same route as the phone, from the door to the AI assistant, every control live.",
-   "actEndMs": 1651,
-   "durMs": 6720
+   "vo": "Desktop review: the same route as the phone, on the downloadable Tektite Engine repo — cloned fresh and opened from its own folder, the way a new user opens it.",
+   "actEndMs": 1631,
+   "durMs": 9440
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 2,
    "vo": "The door: three ways in — open a saved report, start a new process, or see how it works.",
-   "actEndMs": 8610,
+   "actEndMs": 11417,
    "durMs": 6720
   },
   {
@@ -23,39 +23,39 @@
    "title": "desktop review",
    "step": 3,
    "vo": "Inputs: seven study files, every one hashed by the engine and shown with its digest.",
-   "actEndMs": 16232,
+   "actEndMs": 19040,
    "durMs": 5760
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 4,
-   "vo": "Now update the study the way a human does: load your own file on every input, the six study files picked from the folder one at a time and hashed right here — the EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
-   "actEndMs": 84569,
-   "durMs": 18960
+   "vo": "Now update the study the way a human does, from the downloaded repo: click load your own file on every input and pick the six study files from the Source folder, one at a time — the app hashes each one right here. The EID benchmark frames stay as shipped. Then put the shipped files back with one click each: this build runs on the bytes it shipped, and the engine refuses to mix in anything else.",
+   "actEndMs": 109077,
+   "durMs": 23760
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 5,
    "vo": "Up top, the tabs are numbered steps, the pipeline grouped from the study's insights. One click jumps to Findings.",
-   "actEndMs": 103653,
+   "actEndMs": 132959,
    "durMs": 4960
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 6,
-   "vo": "Same on Assumptions: all seven curve files, downloaded from the app itself and loaded back card by card. Then scroll to the bottom — content ends clear of the footer.",
-   "actEndMs": 177194,
-   "durMs": 5760
+   "vo": "Same on Assumptions: seven of your own curve files, each picked from your own folder with your own filename — the app accepts any bytes you hand it. Then scroll to the bottom — content ends clear of the footer.",
+   "actEndMs": 231734,
+   "durMs": 12240
   },
   {
    "tab": "dr",
    "title": "desktop review",
    "step": 7,
    "vo": "Run everything. The python engine sweeps the whole book, every check on this page.",
-   "actEndMs": 191966,
+   "actEndMs": 261224,
    "durMs": 6720
   },
   {
@@ -63,7 +63,7 @@
    "title": "desktop review",
    "step": 8,
    "vo": "The green summary: eleven sixty-eight of eleven sixty-eight, saved automatically as its own record.",
-   "actEndMs": 201527,
+   "actEndMs": 270799,
    "durMs": 8320
   },
   {
@@ -71,7 +71,7 @@
    "title": "desktop review",
    "step": 9,
    "vo": "Findings: five cards — Death, CI, TPD, IP and IP Termination. Open the IP card.",
-   "actEndMs": 211381,
+   "actEndMs": 280654,
    "durMs": 7680
   },
   {
@@ -79,7 +79,7 @@
    "title": "desktop review",
    "step": 10,
    "vo": "Inside the card: the A/E by year chart, and one layer deeper the exported factor bars — full size on desktop.",
-   "actEndMs": 220584,
+   "actEndMs": 289860,
    "durMs": 5760
   },
   {
@@ -87,7 +87,7 @@
    "title": "desktop review",
    "step": 11,
    "vo": "Pivot bench: re-cut the exported cubes any way Excel would, totals added from the full figures.",
-   "actEndMs": 227552,
+   "actEndMs": 296829,
    "durMs": 2400
   },
   {
@@ -95,7 +95,7 @@
    "title": "desktop review",
    "step": 12,
    "vo": "Put the table into the report.",
-   "actEndMs": 230232,
+   "actEndMs": 299555,
    "durMs": 5440
   },
   {
@@ -103,7 +103,7 @@
    "title": "desktop review",
    "step": 13,
    "vo": "Output: every block draws the real graph right here, with its provenance beside it.",
-   "actEndMs": 237997,
+   "actEndMs": 307323,
    "durMs": 5840
   },
   {
@@ -111,7 +111,7 @@
    "title": "desktop review",
    "step": 14,
    "vo": "Click a block and it opens where it came from — straight to the frame that drew it, with the graph on screen.",
-   "actEndMs": 245149,
+   "actEndMs": 314538,
    "durMs": 4480
   },
   {
@@ -119,7 +119,7 @@
    "title": "desktop review",
    "step": 15,
    "vo": "Take it out: the block leaves the report at once — the toggle says so on the bench it came from.",
-   "actEndMs": 251213,
+   "actEndMs": 320623,
    "durMs": 4960
   },
   {
@@ -127,7 +127,7 @@
    "title": "desktop review",
    "step": 16,
    "vo": "And put it back: one click either way, and the report is exactly what you save.",
-   "actEndMs": 257690,
+   "actEndMs": 327105,
    "durMs": 4320
   },
   {
@@ -135,7 +135,7 @@
    "title": "desktop review",
    "step": 17,
    "vo": "Save this report and comments as its own immutable review record.",
-   "actEndMs": 265149,
+   "actEndMs": 334627,
    "durMs": 5600
   },
   {
@@ -143,7 +143,7 @@
    "title": "desktop review",
    "step": 18,
    "vo": "Back to the door: choose a saved run. One row per record, newest first.",
-   "actEndMs": 272381,
+   "actEndMs": 341924,
    "durMs": 7440
   },
   {
@@ -151,7 +151,7 @@
    "title": "desktop review",
    "step": 19,
    "vo": "Open it: the banner says viewing recorded run, and every figure is the record's own bytes, not the live build.",
-   "actEndMs": 280012,
+   "actEndMs": 349554,
    "durMs": 8000
   },
   {
@@ -159,7 +159,7 @@
    "title": "desktop review",
    "step": 20,
    "vo": "Sign off: four sections on the record itself, collapsed by default. Expand Inputs and the section waits ready to sign.",
-   "actEndMs": 289529,
+   "actEndMs": 359068,
    "durMs": 4800
   },
   {
@@ -167,7 +167,7 @@
    "title": "desktop review",
    "step": 21,
    "vo": "The AI Assistant opens as a drawer and answers from the exported facts alone.",
-   "actEndMs": 301497,
+   "actEndMs": 371025,
    "durMs": 9760
   },
   {
@@ -175,7 +175,7 @@
    "title": "desktop review",
    "step": 22,
    "vo": "Same route, same results as the phone: run, save, open, add, remove, sign off, ask. Verified at fourteen forty by nine hundred.",
-   "actEndMs": 312260,
+   "actEndMs": 381789,
    "durMs": 10320
   }
  ]
