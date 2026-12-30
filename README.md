@@ -1,14 +1,21 @@
 # Tektite Engine
 
-**A self-contained calculation engine that proves its own numbers.**
+**An Actuarial AI Engine that proves its own numbers.**
 
-Tektite Engine supports multiple calculation languages for building apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The actuarial actual-versus-expected (A/E) study in this checkout is the reference illustration, not the definition of the product.
+Tektite Engine is a **general-purpose, auditable calculation engine** supporting multiple calculation languages for building apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The actuarial actual-versus-expected (A/E) study in this checkout is the reference illustration, not the definition of the product.
 
 [Open the live app](https://jasonzheshiou.com/tektite-engine) · [Read the guide](https://jasonzheshiou.com/tektite-engine#/guide) · [Read the engine laws](docs/engine-laws.md)
 
 ## Intent principle
 
 **Every published number comes from the engine, is checked inside the run, reproduces from the shipped inputs, and is delivered by one self-contained app.**
+
+## Actuarial AI Engine capabilities
+
+- **Directed acyclic graph diagram view.** The [Engine canvas](react_port/src/ui/enginecanvas.jsx) shows each card and its declared dependencies as a directed graph. The [DAG checker](scripts/dag_check.py) rejects cycles, missing cards, undeclared dependencies, and broken lineage before a build is published.
+- **AI agent pipeline.** An AI assistant can help draft or inspect changes. A human then validates, approves and runs the exact bytes once, inspects the output, and saves. The [approval flow](react_port/src/ui/control.jsx) keeps the calculation pipeline visible and the browser from becoming a second calculator.
+- **Transparency and audit-able design.** Inputs, assumptions, definitions, calculations, outputs, lineage, and sign-off remain visible. Python performs the calculation; the app presents engine-exported results.
+- **General purpose.** The same card reader can load a different study. The [cashflow fixture](tests/studies/cashflow/) demonstrates use outside actuarial work; the A/E study is an illustration, not the product definition.
 
 ## Principles
 
