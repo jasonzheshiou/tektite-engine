@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SIBLING = Path(os.environ.get("TEKTITE_SIBLING", "/run/media/jason/New Volume/GitHub_Projects/tektite-engine"))
 ORIGIN = "git@github.com:jasonzheshiou/tektite-engine.git"
-RS = ["rsync", "-a", "--delete", "--exclude", "__pycache__", "--exclude", "*.pyc", "--exclude", "node_modules"]
+RS = ["rsync", "-a", "--delete", "--exclude", "__pycache__", "--exclude", "*.pyc", "--exclude", "node_modules", "--exclude", "build/"]
 DIRS = ["engine", "py_mortality", "py_ae", "scripts", "tests", "react_port/src", "react_port/dist",
         "benchmarks", "Source/mixed_signals"]
 FILES = ["requirements.txt", "data/digests.json"]  # LICENSE and the workbook belong to the twin, not the study body
