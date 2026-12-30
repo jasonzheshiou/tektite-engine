@@ -1,12 +1,23 @@
 # Tektite Engine
 
-**An actuarial A/E engine that proves its own numbers.**
+**A self-contained calculation engine that proves its own numbers.**
 
-Tektite Engine turns claims, exposure, and assumptions into actual-versus-expected (A/E) results. It is for actuaries and developers who want a traceable calculation, not a black box.
+Tektite Engine is a Python-first way to build calculation apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The actuarial actual-versus-expected (A/E) study in this checkout is the reference illustration, not the definition of the product.
 
-[Open the live app](https://jasonzheshiou.com/tektite-engine) · [Watch the guide](https://jasonzheshiou.com/guide/films.html) · [Learn the laws with Card Forge](https://jasonzheshiou.com/card-forge/)
+[Open the live app](https://jasonzheshiou.com/tektite-engine) · [Read the guide](https://jasonzheshiou.com/guide/index.html) · [Read the engine laws](docs/engine-laws.md)
 
-[![Open the black box: input, calculation, and output cards](docs/ae_app_guide/posters-full2.jpg)](https://jasonzheshiou.com/guide/films.html)
+## Intent principle
+
+**Every published number comes from the engine, is checked inside the run, reproduces from the shipped inputs, and is delivered by one self-contained app.**
+
+## Principles
+
+- **One calculation authority.** Inputs, assumptions, definitions, and calculations live in engine cards. Python performs the calculation; the browser only places, slices, filters, and draws engine-exported results.
+- **A study is a folder of cards.** `engine/inputs/`, `engine/definitions/`, `engine/calculations/`, and `engine/outputs/` declare what a study reads, means, computes, and shows. The same reader can load a different study; the cashflow fixture in `tests/studies/cashflow/` demonstrates that the kernel is not limited to actuarial work.
+- **The app is the product.** The app and its exported bundle are shipped together as one self-contained HTML artifact. A local server supports fresh runs and saved records. No separate Experience Investigation Dashboard, workbook, or second app is required, and future updates target this app.
+- **Proof belongs to the run.** The internal audit checks completeness, cross-footing, independent repricing, agreement between statistical methods, and byte-identical recomputation. A failed check refuses the build rather than exporting a questionable result.
+- **Reproduction is a witness.** The reproducibility gate recomputes the shipped study and requires the current engine to reproduce the published record at its printed rounding. A separate bundle check proves that the served app carries the engine's current snapshot.
+- **Records do not disappear.** Inputs are hashed, saved records are immutable, and sign-off is bound to the record that was actually run. History is preserved instead of overwritten.
 
 ## Quick start
 
@@ -35,34 +46,36 @@ npm --prefix react_port install
 
 Expected: every gate prints `OK`, including the internal audit and reproducibility check.
 
-## Why it proves itself
+## Illustration: the actuarial A/E study
 
-- **Python is the only calculator.** The browser places, slices, filters, and draws engine-exported bytes; it never derives the study's numbers.
-- **Internal audit:** a fresh run reports **1228/1228 verification checks pass**. `py_ae/audit.py` checks completeness, crossfooting, second-path repricing, credibility, and byte-identical determinism. A miss refuses the build. No dashboard, workbook, or external answer key is needed.
-- **Drift gate:** `scripts/run_reproducibility_check.py` reproduces every printed figure of the shipped signed record at its printed rounding.
-- **Sealed records:** inputs are hashed, saved records are immutable, and sign-off has four sections — Inputs, Assumptions, Calculation, Output.
+The `engine/` cards, `py_ae/` assembler, `Source/mixed_signals/` inputs, and shipped signed record in this checkout implement an actuarial actual-versus-expected study. It compares actual claims with expected claims by benefit and year, using exposure and assumption curves. It is one worked example of the principles, not a requirement that every Tektite study be actuarial.
 
-## What you can do
+A fresh A/E run reports **1228/1228 verification checks pass**. The audit checks that claims are counted once, totals agree at every level, expected claims are repriced by a second path, Byar and chi-squared verdicts agree, credibility rows can be re-derived, and a second full pass is byte-identical. The shipped `run-20261227124846` record preserves its historical **1168/1168** battery; current runs use the **1228-check** internal audit. Four reasonableness flags on the shipped build are warnings, not failures. This is internal proof, not a claim of external validation.
 
-- Hash inputs and assumptions, restore baselines, and stage assumption files for re-pricing.
-- Read A/E by benefit and claim year, open factor evidence, and slice exported facts in the pivot bench.
-- Inspect the calculation graph, output, inference, and replayed AI/demo insights.
-- Sign off a run and create a new immutable record without overwriting history.
+![The A/E app: input, calculation, and output cards](docs/ae_app_guide/posters-full2.jpg)
 
-## Documentation
+## Repository map
 
-- [Human guide](https://jasonzheshiou.com/guide/index.html) — offline screenshots and the full walkthrough.
-- [Films](https://jasonzheshiou.com/guide/films.html) — narrated tab tours and the full story.
-- [Engine laws](docs/engine-laws.md) — the rules that keep calculation and provenance together.
-- `engine/`, `py_ae/`, and `react_port/` — the calculation registry, Python engine, and app.
-
-## Limits and history
-
-On the shipped build, the audit also prints four reasonableness flags; they are warnings, not failures. The shipped `run-20261227124846` record preserves its historical **1168/1168** battery; current runs use the **1228-check** internal audit. The audit is internal proof, not a claim of external validation.
+- `engine/` — the study's card registry: inputs, definitions, calculations, inference, pivots, and outputs.
+- `py_mortality/` — the shared engine kernel used to read and measure cards.
+- `py_ae/` — the A/E study's assembler, calculations, and internal audit.
+- `react_port/` — the app source, exported snapshot, and self-contained build.
+- `tests/studies/cashflow/` — a non-actuarial study used to prove that the engine reads other domains.
+- `scripts/` — export, build, confinement, reproducibility, and repository gates.
+- `data/reports/` — saved records produced by runs of the app.
 
 ## Develop
 
-Edit the engine or app source, then rebuild with `scripts/export_control.py`, `scripts/export_react_snapshot.py`, and `npm --prefix react_port run build`. Run `.venv/bin/python scripts/study_gates.py` before claiming a change. Once per clone, `bash scripts/install_hooks.sh` installs the commit hook.
+Edit engine cards or app source, then rebuild and run the gates:
+
+```bash
+.venv/bin/python scripts/export_control.py
+.venv/bin/python scripts/export_react_snapshot.py
+npm --prefix react_port run build
+.venv/bin/python scripts/study_gates.py
+```
+
+Once per clone, `bash scripts/install_hooks.sh` installs the commit hook. Do not hand-edit `react_port/dist/`; rebuild it from the engine export.
 
 ## License
 
