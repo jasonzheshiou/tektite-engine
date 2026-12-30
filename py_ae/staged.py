@@ -213,10 +213,10 @@ def _moved(base_df, new_df, key: list[str], what: str):
 
 
 def pinned_run() -> dict:
-    """The shipped build's own engine answer: py_ae re-ties every published figure
-    to the frames it was made from, on the pinned bytes, in the same shape a staged
-    run returns. The app asks for this when nothing was swapped (GET run_pipeline);
-    it is the study's battery, never another study's."""
+    """The shipped build's own engine answer: py_ae runs its internal audit on the
+    pinned bytes — every figure proved twice, inside this repo — in the same shape a
+    staged run returns. The app asks for this when nothing was swapped (GET
+    run_pipeline); it is the study's battery, never another study's."""
     t0 = time.time()
     from . import verify
     cs = verify.run_checks()
@@ -240,7 +240,7 @@ def pinned_run() -> dict:
         "checksTotal": len(checks),
         "staged": False,
         "period": period,
-        "against": "the pinned release this build ships",
+        "against": "this build's own bytes — every figure proved twice, internally",
         "inputs": read_files, "files": read_files, "moved": [],
         "runAt": int(time.time() * 1000),
         "seconds": round(time.time() - t0, 1),

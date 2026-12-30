@@ -65,7 +65,7 @@ CARD = {
             "map": "the engine map: {jobs} jobs feeding {outs} exported figures, every one click-traceable",
             "control": "{jobs} engine job cards over {inp} input files — the provenance layer",
             "overview2": "the story Overview — {cards} exported cards with the headline figures",
-            "verification": "{ver} figure blocks cross-checked against the dashboard’s published frames",
+            "verification": "{ver} internal audit checks — every figure proved twice inside this repo",
             "terminology": "the glossary — {gloss} load-bearing terms, each one used somewhere in the app",
             "pipeline": "the intake page — {inp} input files and the assumption sets this build read, then {jobs} run steps in order",
             # the front doors and the published output — a reader here looks at a run's frozen figures,

@@ -1,4 +1,4 @@
-"""openpyxl — the kernel's xlsx loader shipped with the copied engine — imported by py_mortality.wbio, used by no py_ae step since the study tied to the dashboard’s published frames"""
+"""openpyxl — the kernel's xlsx loader shipped with the copied engine — imported by py_mortality.wbio, used by no py_ae step — the standalone engine reads no xlsx answer key"""
 CARD = {
     'id': 'openpyxl',
     'name': 'openpyxl',
@@ -6,7 +6,7 @@ CARD = {
     'library': 'openpyxl',
     'version': '3.1.5',
     'order': 7,
-    'purpose': 'the kernel’s xlsx loader shipped with the copied engine — imported by py_mortality.wbio, used by no py_ae step since the study tied to the dashboard’s published frames',
+    'purpose': 'the kernel’s xlsx loader shipped with the copied engine — imported by py_mortality.wbio, used by no py_ae step — the standalone engine reads no xlsx answer key',
     'used_by': ['inputs', 'calculations', 'outputs'],
 }
 

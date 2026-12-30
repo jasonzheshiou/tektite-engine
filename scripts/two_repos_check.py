@@ -22,7 +22,7 @@ SIBLING = Path(os.environ.get("TEKTITE_SIBLING", "/run/media/jason/New Volume/Gi
 
 # the curated contract: what this study owes its canonical twin, and nothing more
 # (README.md differs on purpose; film media, Source docs and mortality benchmarks stay out)
-DIRS = ["engine", "py_mortality", "py_ae", "scripts", "tests", "react_port/src", "react_port/dist",
+DIRS = ["engine", "py_mortality", "py_ae", "scripts", "tests", "react_port/src", "react_port/dist", "react_port/sample", "defs",
         "benchmarks", "Source/mixed_signals"]
 FILES = ["requirements.txt", "data/digests.json"]  # LICENSE and the workbook are the twin's own, not study-body
 SKIP_NAMES = {"__pycache__", ".ombuild", "node_modules", ".git"}

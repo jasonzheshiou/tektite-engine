@@ -10,7 +10,7 @@ from . import steps
 
 
 def compute() -> dict:
-    t = steps.tie()
+    t = steps.audit()
     return {
         "grid": steps.grid(), "q_all": steps.q_all(), "py_factor": steps.py_factor(),
         "res": steps.results(), "pooled": steps.pooled(), "by_year": steps.by_year(),
@@ -21,5 +21,5 @@ def compute() -> dict:
 
 if __name__ == "__main__":
     out = compute()
-    print(f"published-frames tie: {out['n_checks']} checks, all passing (a miss raises)")
+    print(f"internal audit: {out['n_checks']} checks, all passing (a miss raises)")
     print(steps.headline())

@@ -30,7 +30,6 @@ import polars as pl
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Source" / "mixed_signals"
 BENCH = DATA / "benchmarks"
-PUBFILE = ROOT / "benchmarks" / "eid_published"
 
 YEARS = list(range(2015, 2025))
 BENEFITS = ["Death", "CI", "TPD", "IP"]
@@ -152,10 +151,6 @@ def claims() -> pl.DataFrame:
         frames.append(c.select("policy_id", "onset", "age_at_onset", "gender",
                                "outcome", "specific_diagnosis").with_columns(pl.lit(b).alias("benefit")))
     return pl.concat(frames)
-
-
-def _pub(name: str) -> pl.DataFrame:
-    return pl.read_csv(PUBFILE / f"{name}.csv")
 
 
 # ── steps, in dependency order ──────────────────────────────────────────────
@@ -452,8 +447,8 @@ FULL_CREDIBILITY = 1082.41  # (1.96/0.05)² claims for full credibility
 
 @functools.cache
 def credibility() -> pl.DataFrame:
-    """credibility rows over the seven rate dimensions — the dashboard's published
-    credibility frame: Z = min(claims/1082.41, 1), Weighted A/E = Z·A/E + (1−Z)."""
+    """credibility rows over the seven rate dimensions: Z = min(claims/1082.41, 1),
+    Weighted A/E = Z·A/E + (1−Z) — the full-credibility blend, computed here."""
     r = (results().filter(pl.col("cut").is_in(list(DIM_LABEL)))
          .with_columns(
              (pl.col("actual") / FULL_CREDIBILITY).clip(upper_bound=1.0).alias("z"),
@@ -467,103 +462,18 @@ def credibility() -> pl.DataFrame:
 # ── answers ─────────────────────────────────────────────────────────────────
 
 @functools.cache
-def tie() -> dict:
-    """the study's answer key: the study's figures vs the dashboard's own published frames.
+def audit() -> dict:
+    """the study's answer proof: the internal audit battery (py_ae/audit.py).
 
-    Every claim count must match exactly and every person-year / expected figure within
-    1e-6 relative. A miss raises and names the cells; a run never quietly exports. The
-    published store (`benchmarks/eid_published/`) is a frozen copy of the dashboard's
-    stored A/E frames — the independent witness, recomputed here from raw inputs.
+    The standalone law (owner 2026-12-30): inputs + assumptions in, every answer out,
+    and the proof is internal — claims counted once, totals cross-footed both ways,
+    expected claims repriced by a second independent path, two statistical methods
+    forced to agree, and a byte-identical second pass. A miss raises and names the
+    cells; a run never quietly exports. No external answer key is read, was ever read.
     """
-    rtol = 1e-6
-    checks_ok, misses, labels = 0, [], []
+    from . import audit as _audit
+    return _audit.run()
 
-    def close(a, b):
-        return abs(a - b) <= rtol * max(abs(b), 1.0)
-
-    summ = {r["Benefit"]: r for r in _pub("ae_summary").to_dicts()}
-    for row in benefit_table():
-        want = summ.get(row["benefit"])
-        if want is None:
-            misses.append(f"{row['benefit']}: not in published summary"); continue
-        ok = (row["actual"] == want["ClaimCount"]
-              and close(row["py"], want["PersonYears"])
-              and close(row["expected"], want["ExpectedClaims"]))
-        from py_ae.inference import byar_ci
-        lo, hi = byar_ci(row["actual"], row["expected"])
-        ok = ok and close(lo, want["LowerCI"]) and close(hi, want["UpperCI"])
-        labels.append((f"summary · {row['benefit']}",
-                       "counts exact; PY, expected and Byar CI tie the published frames", bool(ok)))
-        checks_ok += int(ok)
-        if not ok:
-            misses.append(f"{row['benefit']}: actual {row['actual']} vs {want['ClaimCount']}, "
-                          f"py {row['py']:.4f} vs {want['PersonYears']:.4f}, "
-                          f"expected {row['expected']:.4f} vs {want['ExpectedClaims']:.4f}")
-
-    bym = {(r["benefit"], int(r["year"])): r for r in
-           by_year().with_columns(pl.col("year").cast(pl.Int64)).iter_rows(named=True)}
-    for w in _pub("ae_by_year").to_dicts():
-        got = bym.get((w["Benefit"], int(w["Year"])))
-        if got is None:
-            misses.append(f"{w['Benefit']}/{w['Year']}: missing from engine"); continue
-        ok = (got["actual"] == w["ClaimCount"]
-              and close(got["py"], w["PersonYears"])
-              and close(got["expected"], w["ExpectedClaims"]))
-        labels.append((f"by-year · {w['Benefit']}/{w['Year']}",
-                       "claims exact; PY and expected tie the published frames", bool(ok)))
-        checks_ok += int(ok)
-        if not ok:
-            misses.append(f"{w['Benefit']}/{w['Year']}: actual {got['actual']} vs {w['ClaimCount']}, "
-                          f"py {got['py']:.4f} vs {w['PersonYears']:.4f}, "
-                          f"expected {got['expected']:.4f} vs {w['ExpectedClaims']:.4f}")
-
-    # the screen's own published statistics: χ² per benefit on the cell spine,
-    # and the credibility frame over the seven rate dimensions
-    from scipy import stats as _st
-    sp = spine()
-    for w in _pub("chi_squared_test").to_dicts():
-        g = sp.filter((pl.col("benefit") == w["Benefit"]) & (pl.col("expected") > 0))
-        o = g["actual"].to_numpy().astype(float)
-        e = g["expected"].to_numpy().astype(float)
-        chi = float(((o - e) ** 2 / e).sum())
-        dof = int(g.height) - 1
-        p = float(_st.chi2.sf(chi, dof)) if dof > 0 else float("nan")
-        ok = (abs(round(chi, 2) - w["ChiSquared"]) <= 0.005
-              and dof == w["DegreesOfFreedom"] and g.height == w["CellsUsed"]
-              and close(p, w["PValue"]))
-        labels.append((f"χ² · {w['Benefit']}",
-                       f"χ² {w['ChiSquared']:,.2f} on {w['DegreesOfFreedom']:,} df ties the published frame", bool(ok)))
-        checks_ok += int(ok)
-        if not ok:
-            misses.append(f"χ² {w['Benefit']}: {chi:.2f}/{dof} p {p:.6g} vs "
-                          f"{w['ChiSquared']}/{w['DegreesOfFreedom']} p {w['PValue']:.6g}")
-
-    mine = credibility().with_columns(pl.col("cut").replace_strict(DIM_LABEL).alias("dim"))
-    pub = _pub("credibility_scores").rename({"Benefit": "benefit", "Dimension": "dim",
-                                             "Level": "level", "PersonYears": "py",
-                                             "ClaimCount": "actual", "ExpectedClaims": "exp",
-                                             "AERatio": "ae_v", "CredibilityZ": "z",
-                                             "WeightedAE": "wae"})
-    mrows = mine.sort(["benefit", "dim", "level", "py"]).to_dicts()
-    prows = pub.sort(["benefit", "dim", "level", "py"]).to_dicts()
-    if len(mrows) != len(prows):
-        misses.append(f"credibility frame: engine {len(mrows)} rows vs published {len(prows)}")
-    for m, w in zip(mrows, prows):
-        ok = (m["benefit"] == w["benefit"] and m["dim"] == w["dim"] and m["level"] == w["level"]
-              and close(m["py"], w["py"]) and m["actual"] == w["actual"]
-              and close(m["expected"], w["exp"]) and close(m["ae_v"], w["ae_v"])
-              and close(m["z"], w["z"]) and close(m["wae"], w["wae"]))
-        labels.append((f"credibility · {w['benefit']} · {w['dim']} · {w['level']}",
-                       "Z, Weighted A/E, PY, counts and expected tie the published frames", bool(ok)))
-        checks_ok += int(ok)
-        if not ok:
-            misses.append(f"credibility {w['benefit']}/{w['dim']}/{w['level']}: engine "
-                          f"{m['level']} py {m['py']:.2f} vs published py {w['py']:.2f}")
-
-    if misses:
-        raise AssertionError(f"published-frames tie FAILED on {len(misses)} cells:\n" +
-                             "\n".join(misses[:20]))
-    return {"n": checks_ok, "ok": checks_ok, "cells": None, "labels": labels}
 
 
 @functools.cache

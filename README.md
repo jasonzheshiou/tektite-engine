@@ -11,7 +11,7 @@
 An A/E study runs entire books of life, TPD, CI and income-protection claims through
 one question: did actual claims match expected, year by year? Here every answer runs
 through a calculation graph of cards, and every card keeps its own evidence. A fresh
-clone runs the same engine end to end: **1168/1168 verification checks pass**, and the
+clone runs the same engine end to end: **1228/1228 verification checks pass — every one internal**, and the
 shipped record re-hashes to its own stamp, signed section by section.
 
 ## Start here (30 seconds)
@@ -37,7 +37,7 @@ shipped record re-hashes to its own stamp, signed section by section.
    ```bash
    bash scripts/install_hooks.sh
    npm --prefix react_port install
-   .venv/bin/python scripts/study_gates.py   # all 20 green — the engine proves itself
+   .venv/bin/python scripts/study_gates.py   # all 21 green — the engine proves itself
    ```
 
 ## The law of the engine
@@ -71,7 +71,7 @@ every figure on every tab is a byte the Python engine exported.
    re-priced on your bytes, with a receipt listing what was staged and each sha.
    A malformed file is refused with the exact missing columns named.
 3. **Run.** One big **▶ run everything** button. Python sweeps the whole book —
-   1,168 checks — while the bar tracks it. A finished run is saved automatically as
+   1,228 internal audit checks — while the bar tracks it. A finished run is saved automatically as
    its own immutable record.
 4. **Findings.** Five cards — Death, CI, TPD, IP, IP Termination — each with its
    A/E headline and an A/E-by-year chart drawn from engine bytes. Open a card for the
@@ -112,7 +112,7 @@ receipt — the published-frames tie then decides whether the new answer still t
 `data/reports/` is the shared store this app reads and writes:
 
 - `baseline.json` — the pinned study inputs as shipped.
-- `run-20261227124846.json` — the study's run, **1168/1168**, all four sections
+- `run-20261227124846.json` — the study's run, **1168/1168** (the battery as it stood at signing — history stays true), all four sections
   signed (Inputs, Assumptions, Calculation, Output), published as the record Door A
   opens. `latest.json` names it; `index.json` carries each record's stamp.
 - Everything else was removed on 2026-12-30 so a downloader sees exactly one signed

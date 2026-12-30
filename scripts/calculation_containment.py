@@ -58,6 +58,8 @@ PLUMBING = {
                                                # timeout note, transport concat, no study figure (2026-12-19)
     "scripts/pipeline_serve.py": (37, 0),      # process plumbing for the companion endpoints
     "py_ae/staged.py": (18, 0),                # python engine runner — repricing IS arithmetic, owned by py_ae
+    "py_ae/audit.py": (30, 6),                  # Ring 1 internal audit: crossfoot joins, dual-path re-pricing, determinism bytes —
+                                               # the standalone answer-key-free proof the run prints (owner law 2026-12-30)
 }
 
 # The exporter law is a PROPERTY, not a count of every `+` in the file: arithmetic that

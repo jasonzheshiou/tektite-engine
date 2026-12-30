@@ -26,7 +26,7 @@ CARD = {
         {"id": "fig-factor-heat", "name": "A/E across the risk factors", "kind": "heat map"},
         {"id": "benefit-table", "name": "A/E by benefit", "kind": "table"},
         {"id": "verdict", "name": "the verdict", "kind": "text"},
-        {"id": "verification", "name": "the published-frames tie", "kind": "proof"},
+        {"id": "verification", "name": "the internal audit", "kind": "proof"},
     ],
 
     'deck': [
@@ -37,7 +37,7 @@ CARD = {
         {"page": "4", "deck": "by age", "prints": "A/E by attained-age band", "block": "fig-ae-by-ageband", "drawn": "python"},
         {"page": "4", "deck": "by gender", "prints": "A/E by gender, by benefit", "block": "fig-ae-by-gender", "drawn": "python"},
         {"page": "5", "deck": "the factors", "prints": "A/E across occupation, smoker, state, channel, premium type and super", "block": "fig-factor-heat", "drawn": "python"},
-        {"page": "6", "deck": "the tie", "prints": "1,168 figures against the dashboard’s published A/E frames", "block": "verification", "drawn": "app"},
+        {"page": "6", "deck": "the audit", "prints": "every figure proved twice — counted once, cross-footed, repriced, deterministic", "block": "verification", "drawn": "app"},
     ],
 
     'notDrawn': [],

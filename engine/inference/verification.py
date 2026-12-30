@@ -1,4 +1,4 @@
-"""verification — 1,168 checks tie the dashboard's published A/E frames
+"""verification — internal audit checks prove every figure twice, inside this repo
 
 This card also says where it sits in the reader's Output band — `answer` for the order,
 `view`, `tone` and `plain_measured` for the face. The band is built from these bytes.
@@ -6,7 +6,7 @@ This card also says where it sits in the reader's Output band — `answer` for t
 CARD = {
     'id': 'verification',
     'name': 'verification',
-    'plain': '1,168 checks tie the dashboard\u2019s published A/E frames',
+    'plain': 'every figure proved twice inside this repo — counted once, cross-footed, repriced, deterministic',
     'answer': 1,
     'view': 'verification',
     'tone': 'green',
@@ -18,4 +18,4 @@ CARD = {
     "exempt_reason": 'a frame the reader checks figures in — every number on it was computed by the card named beside it',
 }
 
-USES = ['fp-tie']
+USES = ['fp-audit']

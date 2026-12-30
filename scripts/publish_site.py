@@ -29,6 +29,7 @@ DEST = SITE / "tektite-engine.html"
 GUIDE_DEST = SITE / "guide"
 PAGES_FILE_MAX = 25 * 1024 * 1024  # Cloudflare Pages per-file cap
 URL = "https://jasonzheshiou.com/tektite-engine"
+BASE = "https://jasonzheshiou.com"  # the guide serves at site root — the app's links are root-relative
 
 DESCRIPTION = (
     "Tektite Engine — the open-source calculation engine that proves its own "
@@ -159,8 +160,8 @@ def main() -> int:
         print("nothing to deploy — site already current")
 
     check(URL, b"tektite-engine", "the app page")
-    check(URL + "/guide/films.html", b"films", "the guide films page")
-    check("https://jasonzheshiou.com/guide/tabs/01-inputs.mp4", b"\x00", "a guide film stream")
+    check(BASE + "/guide/films.html", b"films", "the guide films page")
+    check(BASE + "/guide/tabs/01-inputs.mp4", b"\x00", "a guide film stream")
     print(f"OK — {URL} serves the current build and the current guide.")
     return 0
 

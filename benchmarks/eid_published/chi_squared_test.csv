@@ -1,5 +1,0 @@
-ChiSquared,PValue,DegreesOfFreedom,CellsUsed,CellsExcluded,Benefit,NumeratorBasis
-5999.71,0.9805386365,6228,6229,0,Death,incurred
-6616.37,0.00023629842,6219,6220,0,CI,incurred
-6414.03,0.03598958896,6212,6213,0,TPD,incurred
-8182,2.071357982e-58,6215,6216,0,IP,incurred

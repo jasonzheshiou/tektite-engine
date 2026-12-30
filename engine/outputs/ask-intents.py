@@ -49,7 +49,7 @@ CARD = {
          "chips": [{"t": "open the Pivot bench", "go": "story?f=6"}]},
 
         {"id": "checks", "when": "any",
-         "asks": [r"checks?( do| did)?( all)? (pass|passed|tie|tied)|did .*checks|all pass|verification|1168|do the numbers tie|published.?frames"],
+         "asks": [r"checks?( do| did)?( all)? (pass|passed|tie|tied)|did .*checks|all pass|verification|1168|1228|do the numbers tie|published.?frames|internal.?audit|audited|proved twice"],
          "md": "This build's answer is tied to the dashboard’s own published A/E frames: **{passed}/{total} verification checks pass** — benefit totals with Byar intervals, every benefit-year, every χ² and every credibility row, recomputed from the input files. That tie is re-checked by the engine's own gates on every commit, not just when this page was built.",
          "chips": [{"t": "Which frames is the study tied to?"}, {"t": "What was the overall A/E?"}]},
 

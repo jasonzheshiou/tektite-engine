@@ -602,7 +602,7 @@ function FrameSignoff({ d, bundle, runView, liveBundle, setHash, report = [], pi
     ) : <p className="stx-help">no replaceable assumptions are declared for this study.</p>,
     run: (
       <div className="stx-so-stats">
-        <div className="stx-so-stat"><span className="stx-so-k">engine verified vs the source workbook</span><b className="stx-so-v" style={{ color: ver.checks_passed === ver.checks_total ? "var(--st-up)" : "var(--st-down)" }}>{ver.checks_passed}/{ver.checks_total}</b><span className="stx-so-d">a property of THIS build’s baseline — python proved the shipped figures against the workbook</span></div>
+        <div className="stx-so-stat"><span className="stx-so-k">internal audit — every figure proved twice</span><b className="stx-so-v" style={{ color: ver.checks_passed === ver.checks_total ? "var(--st-up)" : "var(--st-down)" }}>{ver.checks_passed}/{ver.checks_total}</b><span className="stx-so-d">a property of THIS build’s baseline — python proved the shipped figures against the workbook</span></div>
         {liveRun && typeof liveRun.checksPassed === "number" && (
           <div className="stx-so-stat"><span className="stx-so-k">your last run</span><b className="stx-so-v" style={{ color: liveRun.checksPassed >= liveRun.checksTotal ? "var(--st-up)" : "var(--st-down)" }}>{liveRun.checksPassed}/{liveRun.checksTotal}</b><span className="stx-so-d">the checks THIS tab’s own run passed — publishing is gated by these</span></div>)}
         <div className="stx-so-stat"><span className="stx-so-k">definition invariants</span><b className="stx-so-v" style={{ color: inv.failed ? "var(--st-down)" : "var(--st-up)" }}>{inv.passed} pass · {inv.declared} declared{inv.failed ? ` · ${inv.failed} FAIL` : ""}</b><span className="stx-so-d">relationships a wrong number must break</span></div>
@@ -769,8 +769,8 @@ function FrameAssumptions({ d, set, phone, bundle, runView }) {
   exactly one python function — the gate refuses a second implementation anywhere in the study.
   To change an assumption (the assumption curves, the person-year rules, the benefit vocabulary) you replace
   the input file or the definition on the machine that serves the engine and re-run: every check,
-  figure and page re-derives from there, and the published-frames tie decides whether the new answer
-  still ties. {proof}</p>
+  figure and page re-derives from there, and the internal audit decides whether the new answer
+  still holds. {proof}</p>
       </div>
     </div>
   );

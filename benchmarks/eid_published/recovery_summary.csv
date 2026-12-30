@@ -1,2 +1,0 @@
-ClaimCount,ExpectedClaims,PersonYears,AERatio,LowerCI,UpperCI,Level,Dimension,CredibilityZ,WeightedAE,MeetsMinCohort,ObservedRate,AssumptionRate,Benefit
-13980,15812.47448,19588.91667,0.8841120986,0.8695165406,0.8988912193,All durations,All durations,1,0.8841120986,1,713.6688689,807.2153633,IP Termination

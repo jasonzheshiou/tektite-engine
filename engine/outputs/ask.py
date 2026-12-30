@@ -19,7 +19,7 @@ CARD = {
                     "What is person-years?", "Where do I re-cut the data?"],
     'stage_blurbs': {"input": "the 250,000-policy register, four claim files and the shipped assumption curves — hashed, row-counted, dated",
                      "assumption": "person-years, the realised assumption rate, the A/E ratio — one implementation each, physically checked",
-                     "calculation": "every step from strips to pooled answer ran this build and tied the dashboard’s published frames",
+                     "calculation": "every step from strips to pooled answer ran this build and passed the internal audit — counted once, cross-footed, repriced, deterministic",
                      "output": "what this page shows is what the run exported; the browser re-cuts, it never calculates"},
     'frames': [
         {"frame": 1, "name": "Inputs", "describes": "which data files the numbers come from, hashed and counted", "icon": "📥", "key": "inputs"},

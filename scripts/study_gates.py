@@ -45,6 +45,7 @@ GATES = [
     ["scripts/browser_math_ratchet.py"],
     ["scripts/dist_bundle_check.py"],
     ["scripts/record_engine_check.py"],
+    ["scripts/run_reproducibility_check.py"],
 ]
 
 

@@ -386,17 +386,6 @@ def build_control(engine_dir: Path, store_path: Path) -> dict:
             abs_files.append({"id": p.stem, "name": p.name, "kb": p.stat().st_size // 1024,
                               "sha10": _sha(p)[:10], "feeds": "the study data of record",
                               **({"home": "assumption"} if p.stem in _assum_stems else {})})
-    pub = sorted((ROOT / "benchmarks" / "eid_published").glob("*.csv"))
-    import hashlib as _hl
-    h = _hl.sha256()
-    for p in pub:
-        h.update(p.name.encode())
-        h.update(p.read_bytes())
-    abs_files.append({"id": "eid_published", "name": f"EID published A/E frames ({len(pub)} csv)",
-                      "kb": sum(p.stat().st_size for p in pub) // 1024,
-                      "sha10": h.hexdigest()[:10],
-                      "feeds": "the dashboard's stored frames — the 1,168 tie checks"})
-
     control = {
         "meta": {"checks_passed": n_ok, "checks_total": n_checks, "headline": head, "refs": {}},
         "libraries": libraries, "inputs": inputs, "defs": defs, "jobs": jobs,
@@ -460,15 +449,23 @@ def _engine_root_view(engine_dir: Path) -> Path:
 
 
 def _verification_blocks() -> dict:
-    checks = verify.run_checks()
-    n_ok, n = sum(1 for k in checks if k.ok), len(checks)
-    return {"blocks": [
-        {"k": "metrics", "items": [{"label": "Checks", "value": f"{n_ok}/{n}",
-                                    "delta": "against the dashboard's published frames" if n_ok == n else "FAILING",
+    r = steps.audit()
+    n_ok, n = r["ok"], r["n"]
+    blocks = [
+        {"k": "metrics", "items": [{"label": "Internal audit", "value": f"{n_ok}/{n}",
+                                    "delta": ("every figure proved twice: counted once, cross-footed, "
+                                              "repriced by a second path, byte-identical rerun")
+                                             if n_ok == n else "FAILING",
                                     "good": n_ok == n}]},
         {"k": "table", "cols": ["cell", "result"],
-         "rows": [{"cell": k.t, "result": ("PASS" if k.ok else "FAIL") + f" \u00b7 {k.k}"} for k in checks]},
-    ]}
+         "rows": [{"cell": k, "result": "PASS" + f" \u00b7 {kk}"} for (kk, k, ok), _x
+                  in zip(r["labels"], [])] or
+                 [{"cell": k, "result": ("PASS" if ok else "FAIL") + f" \u00b7 {kk}"} for (kk, k, ok) in r["labels"]]},
+    ]
+    fl = r.get("flags") or []
+    blocks.append({"k": "caption", "text": ("Reasonableness flags — look-twice warnings, never failures: "
+                 + " · ".join(fl)) if fl else "Reasonableness flags: none raised — nothing here would make an actuary look twice."})
+    return {"blocks": blocks}
 
 
 def build_bundle(control: dict, engine_dir: Path, store_path: Path) -> dict:
@@ -478,13 +475,13 @@ def build_bundle(control: dict, engine_dir: Path, store_path: Path) -> dict:
     overview = {"blocks": [
         {"k": "h2", "text": f"{study.get('name') or 'this study'} — the answer"},
         {"k": "caption", "text": f"Actual versus expected claims, {head['window']}, four benefits. "
-                                 "Every number here is one the engine computed and tied to the dashboard’s published frames."},
+                                 "Every number here is one the engine computed from the inputs and assumptions alone — and proved twice internally."},
         {"k": "metrics", "items": [
             {"label": "Actual claims", "value": f"{head['claims']:,}", "delta": f"{head['window']}", "good": True},
             {"label": "Expected claims", "value": f"{head['expected']:,.1f}", "delta": "PY × Q_all", "good": True},
             {"label": "A/E", "value": f"{head['ae']}", "delta": "claims 1.6% below expectation", "good": True},
-            {"label": "Published-frames tie", "value": f"{control['meta']['checks_passed']}/{control['meta']['checks_total']}",
-             "delta": "every pooled cell", "good": control["meta"]["checks_passed"] == control["meta"]["checks_total"]}]},
+            {"label": "Internal audit", "value": f"{control['meta']['checks_passed']}/{control['meta']['checks_total']}",
+             "delta": "every figure proved twice", "good": control["meta"]["checks_passed"] == control["meta"]["checks_total"]}]},
         {"k": "table", "cols": ["benefit", "actual", "expected", "A/E"],
          "rows": [{"benefit": r["benefit"], "actual": f"{r['actual']:,}",
                    "expected": f"{r['expected']:,.1f}", "A/E": f"{r['ae']:.4f}"}

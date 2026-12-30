@@ -876,7 +876,7 @@ const mkVals = (boot, cube) => {
       {cube === "pooled" && f?.headline ? <div className="an-dim" style={{ margin: "0 0 .4rem" }}>
         <b>study totals</b> the published whole book is <b>{fmtN(f.headline.claims, "actual claims")}</b> actual claims
         against <b>{fmtN(f.headline.expected, "expected claims")}</b> expected over {f.headline.window}
-        — <b>A/E {f.headline.ae}</b>, tied 1,168/1,168 to the dashboard’s published frames.
+        — <b>A/E {f.headline.ae}</b>, every figure proved twice by the internal audit.
         The cuts overlap — each cut covers the whole book on its own — so every cut column agrees to the same line and the row total repeats the book once per cut.
       </div> : null}
       <div className="an-narr">{narr} — <b>{pivot ? `${pivot.rk.length} rows × ${pivot.ck.length} cols` : "∑ Values field is empty — tick a measure in the Field List"}</b>
