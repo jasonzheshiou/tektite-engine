@@ -32,6 +32,13 @@ shipped record re-hashes to its own stamp, signed section by section.
 
    Door **read the report** opens the one signed record shipped in this repo
    immediately; door **start a new process** re-runs the whole study on your machine.
+4. **Prove it yourself** (two extra commands, once per clone):
+
+   ```bash
+   bash scripts/install_hooks.sh
+   npm --prefix react_port install
+   .venv/bin/python scripts/study_gates.py   # all 20 green — the engine proves itself
+   ```
 
 ## The law of the engine
 
