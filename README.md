@@ -5,20 +5,33 @@
 **Open the app: <https://jasonzheshiou.com/tektite-engine>**
 (hosted on Cloudflare Pages as a single self-contained file — no server, no install)
 
-A fresh clone runs the same engine end to end: **1168/1168 verification checks pass**, and the two shipped records re-hash to their own stamps.
-
-
 **Play this game to build this Tektite Engine yourself: [Card Forge](https://jasonzheshiou.com/card-forge/)**
 — a two-minute pixel puzzle escape whose five rooms teach the engine's five laws: Python is the only calculator, the frames run in one order, no number is stamped unproved, four seals open the publish gate, and the record freezes under its own hash.
 
-The hosted page is a full walkthrough of an A/E experience study: **how this works**
-plays twelve narrated room tours plus the full film, right in the browser. The
-**read the report** and **run fresh numbers** doors read live engine records, so they
-need the Python engine on your machine — three commands, below.
-
 An A/E study runs entire books of life, TPD, CI and income-protection claims through
 one question: did actual claims match expected, year by year? Here every answer runs
-through a calculation graph of cards, and every card keeps its own evidence.
+through a calculation graph of cards, and every card keeps its own evidence. A fresh
+clone runs the same engine end to end: **1168/1168 verification checks pass**, and the
+shipped record re-hashes to its own stamp, signed section by section.
+
+## Start here (30 seconds)
+
+1. **Watch how it works** — open `docs/ae_app_guide/films.html` in any browser:
+   twelve narrated room tours, the two-minute full story, and two films of a real
+   person driving the app from a fresh clone of this repo, files and all.
+   The full screenshot guide is `docs/ae_app_guide/index.html`.
+2. **Or just open the app shell**: `react_port/dist/index.html` in any browser —
+   the walkthroughs play there too; live records need the local server below.
+3. **Run the real thing** (three commands):
+
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+   .venv/bin/python scripts/serve_control.py
+   # open http://127.0.0.1:8734
+   ```
+
+   Door **read the report** opens the one signed record shipped in this repo
+   immediately; door **start a new process** re-runs the whole study on your machine.
 
 ## The law of the engine
 
@@ -34,31 +47,102 @@ through a calculation graph of cards, and every card keeps its own evidence.
 That law is why the engine is safe under AI-assisted development: agents may only code
 through the existing foundation, and the gates refuse any change that breaks proof.
 
-## Install, run, develop
+## How to use the app, room by room
 
-- **Just open it:** `react_port/dist/index.html` in any browser shows the app shell
-  and every walkthrough; live records need the local server below.
-- **Run the full app:** `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`,
-  then `.venv/bin/python scripts/serve_control.py` and open `http://127.0.0.1:8734`.
-  Upload a claims extract at **Inputs**, press **Run**, and the study answers itself.
-- **Develop:** the source is `react_port/src/` (React, no framework server). Edit, then
-  `npm --prefix react_port install && npm --prefix react_port run build` regenerates the
-  single-file bundle in `react_port/dist/`. A study change flows through
-  `scripts/export_control.py` → `scripts/export_react_snapshot.py` → the build, and
-  `.venv/bin/python scripts/study_gates.py` must run all-green before anything is claimed.
-  Once per clone run `bash scripts/install_hooks.sh` — the commit hook re-runs the whole
-  suite, and the `hooks_check` gate insists it is installed.
-- The Python packages (`engine/`, `py_ae/`, `scripts/`, `tests/`) are the calculator:
-  the card graph, the A/E derivations and the gate suite. `pytest` exercises the engine;
-  `tests/` and `react_port/dist/parity/` hold the committed ground truth.
+The eight tabs are one pipeline, left to right. Nothing is computed in the browser —
+every figure on every tab is a byte the Python engine exported.
+
+1. **Inputs — the files of record.** The study inputs are hashed by SHA256 and listed
+   with their bytes (see [Where the input files live](#where-the-input-files-live)).
+   Each card has **load your own file**: pick any file and the app hashes it and shows
+   exactly what your bytes did. A supplied input is *audited*, never silently
+   re-published — press **put the shipped file back** to restore the shipped bytes
+   with one click. The engine refuses to run on replaced inputs; this is deliberate.
+2. **Assumptions — the pricing deck.** Seven curve cards (incidence, recovery,
+   gender, occupation, defaults, calibration, benefit basis). Same idea, different
+   law: here **your own files are honoured** — stage any of them and the next run is
+   re-priced on your bytes, with a receipt listing what was staged and each sha.
+   A malformed file is refused with the exact missing columns named.
+3. **Run.** One big **▶ run everything** button. Python sweeps the whole book —
+   1,168 checks — while the bar tracks it. A finished run is saved automatically as
+   its own immutable record.
+4. **Findings.** Five cards — Death, CI, TPD, IP, IP Termination — each with its
+   A/E headline and an A/E-by-year chart drawn from engine bytes. Open a card for the
+   factor-level evidence and the Python that made it.
+5. **Pivot bench.** Actual ÷ expected sliced any way you like, ratio-of-sums totals.
+6. **Output.** Everything the study publishes, as the engine exported it.
+7. **Sign off.** Four approvals live on the record itself — **Inputs, Assumptions,
+   Calculation, Output**. Expand a section, review it, sign with a name (typed notes
+   autosave), edit or withdraw. A run cannot be published until every section is
+   signed; a run with failed checks cannot be signed at all.
+8. **Calculation.** The engine's own graph and figures, node by node, from the run
+   that made them.
+
+Records are immutable and hash-verified. Reviewing and re-signing creates a **new**
+record; a saved record is never edited.
+
+## Where the input files live
+
+The shipped study's bytes sit in this repo, hashed in `data/digests.json`:
+
+| card | file | what it is |
+|---|---|---|
+| death_claims | `Source/mixed_signals/death_claims.csv` | claim rows: benefit, occurrence and payment dates |
+| ci_claims | `Source/mixed_signals/ci_claims.csv` | critical-illness claim rows |
+| tpd_claims | `Source/mixed_signals/tpd_claims.csv` | total-permanent-disability claim rows |
+| ip_claims | `Source/mixed_signals/ip_claims.csv` | income-protection claim rows |
+| exposure | `Source/mixed_signals/exposure.csv` | person-years by month × age × sex × class |
+| scenario_notes | `Source/mixed_signals/scenario_notes.json` | study scenario notes read at run |
+| EID benchmark frames | `benchmarks/eid_published/` (13 csv, shown as one card) | published external A/E frames the tie-check reads |
+
+Assumption baselines are downloadable from each Assumptions card (**download the
+baseline**) and are byte-identical to what the published figures were priced with.
+To change the study honestly: replace files through the app, press run, read the
+receipt — the published-frames tie then decides whether the new answer still ties.
+
+## Saved records and sign-off
+
+`data/reports/` is the shared store this app reads and writes:
+
+- `baseline.json` — the pinned study inputs as shipped.
+- `run-20261227124846.json` — the study's run, **1168/1168**, all four sections
+  signed (Inputs, Assumptions, Calculation, Output), published as the record Door A
+  opens. `latest.json` names it; `index.json` carries each record's stamp.
+- Everything else was removed on 2026-12-30 so a downloader sees exactly one signed
+  report. Sign-offs live in `index.json` beside the checks they vouch for — open the
+  Sign off tab and you see who approved what, when.
 
 ## What is in the box
 
-- `react_port/dist/index.html` — the whole app as one file (UI, exported data, charts).
-- `AE_excel_process.xlsx` — the same A/E calculation process as an Excel workbook:
-  the spreadsheet world the engine reproduces card-by-card and proves against.
-- `docs/engine-laws.md` — the full contract, written as enforceable law.
-- `engine/`, `py_ae/`, `defs/` — cards, derivations, definitions and vocabulary.
+| folder | what it is |
+|---|---|
+| `react_port/dist/index.html` | the whole app as one file: UI, exported data, charts |
+| `react_port/src/` | the app's source (React; it never calculates) |
+| `engine/` | the calculation graph: cards, definitions, vocabulary — the only calculator |
+| `py_ae/` | the A/E derivations (exposure, actual, expected, A/E, tests) |
+| `py_mortality/` | mortality tables and the guide/static helper |
+| `defs/definitions.json` | the study's definitions file the engine reads |
+| `insight_bridge/`, `_engine_ae/` | the AI claim-insight bridge and its export scaffolding |
+| `scripts/` | the runner and the gate suite: `serve_control.py`, `study_gates.py`, exports |
+| `tests/` | pytest ground truth |
+| `benchmarks/` | published external EID frames + the screen set the recommendation ladder uses |
+| `Source/mixed_signals/` | the study's input files (table above) |
+| `data/digests.json` | SHA256 of every input and output the study ships |
+| `data/reports/` | the saved-record store (previous section) |
+| `docs/ae_app_guide/` | the human guide: `index.html`, `films.html`, all films + captions |
+| `docs/engine-laws.md` | the full contract, written as enforceable law |
+| `AE_excel_process.xlsx` | the same A/E process as an Excel workbook — the spreadsheet world the engine reproduces card-by-card |
+| `requirements.txt`, `LICENSE` | pins and MIT terms |
+
+## Develop
+
+Edit `react_port/src/` (React, no framework server), then
+`npm --prefix react_port install && npm --prefix react_port run build` regenerates the
+single-file bundle in `react_port/dist/`. A study change flows through
+`scripts/export_control.py` → `scripts/export_react_snapshot.py` → the build, and
+`.venv/bin/python scripts/study_gates.py` must run all-green before anything is
+claimed. Once per clone run `bash scripts/install_hooks.sh` — the commit hook re-runs
+the whole suite, and the `hooks_check` gate insists it is installed.
 
 ## Model setup (live insights)
 

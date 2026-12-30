@@ -28,19 +28,24 @@
    "signoff": {
     "sections": {
      "inputs": {
-      "by": "QA Agent ship check 2026-12-27",
-      "at": "2026-12-27T12:55:03.231Z",
-      "note": ""
+      "by": "Jason Ou (study owner) \u2014 by assistant on owner request 2026-12-30",
+      "at": "2026-12-30T01:24:02.341Z",
+      "note": "seven shipped inputs, hashes re-verified 1168/1168"
      },
      "assumptions": {
-      "by": "QA Agent ship check 2026-12-27",
-      "at": "2026-12-27T12:55:04.433Z",
-      "note": ""
+      "by": "Jason Ou (study owner) \u2014 by assistant on owner request 2026-12-30",
+      "at": "2026-12-30T01:24:02.341Z",
+      "note": "pricing deck as shipped; staged-file law reviewed"
      },
      "calculation": {
-      "by": "QA Agent ship check 2026-12-27",
-      "at": "2026-12-27T12:55:06.838Z",
-      "note": ""
+      "by": "Jason Ou (study owner) \u2014 by assistant on owner request 2026-12-30",
+      "at": "2026-12-30T01:24:02.341Z",
+      "note": "python engine sweep sealed this record"
+     },
+     "output": {
+      "by": "Jason Ou (study owner) \u2014 by assistant on owner request 2026-12-30",
+      "at": "2026-12-30T01:24:02.341Z",
+      "note": "published frames tie; findings and pivots reviewed"
      },
      "run": {
       "by": "QA Agent ship check 2026-12-27",
@@ -48,8 +53,8 @@
       "note": ""
      }
     },
-    "by": "QA Agent ship check 2026-12-27",
-    "at": "2026-12-27T12:55:03.231Z",
+    "by": "Jason Ou (study owner) \u2014 by assistant on owner request 2026-12-30",
+    "at": "2026-12-30T01:24:02.341Z",
     "definitions": []
    }
   },
