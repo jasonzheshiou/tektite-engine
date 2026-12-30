@@ -392,7 +392,7 @@ def build_control(engine_dir: Path, store_path: Path) -> dict:
     for p in pub:
         h.update(p.name.encode())
         h.update(p.read_bytes())
-    abs_files.append({"id": "eid_published", "name": "EID published A/E frames (7 csv)",
+    abs_files.append({"id": "eid_published", "name": f"EID published A/E frames ({len(pub)} csv)",
                       "kb": sum(p.stat().st_size for p in pub) // 1024,
                       "sha10": h.hexdigest()[:10],
                       "feeds": "the dashboard's stored frames — the 1,168 tie checks"})
