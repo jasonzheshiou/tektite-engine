@@ -2,9 +2,9 @@
 
 **A self-contained calculation engine that proves its own numbers.**
 
-Tektite Engine is a Python-first way to build calculation apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The actuarial actual-versus-expected (A/E) study in this checkout is the reference illustration, not the definition of the product.
+Tektite Engine supports multiple calculation languages for building apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The actuarial actual-versus-expected (A/E) study in this checkout is the reference illustration, not the definition of the product.
 
-[Open the live app](https://jasonzheshiou.com/tektite-engine) · [Read the guide](https://jasonzheshiou.com/guide/index.html) · [Read the engine laws](docs/engine-laws.md)
+[Open the live app](https://jasonzheshiou.com/tektite-engine) · [Read the guide](https://jasonzheshiou.com/tektite-engine#/guide) · [Read the engine laws](docs/engine-laws.md)
 
 ## Intent principle
 
@@ -12,9 +12,8 @@ Tektite Engine is a Python-first way to build calculation apps whose results can
 
 ## Principles
 
-- **One calculation authority.** Inputs, assumptions, definitions, and calculations live in engine cards. Python performs the calculation; the browser only places, slices, filters, and draws engine-exported results.
+- **One calculation authority.** Inputs, assumptions, definitions, and calculations live in engine cards. The engine performs the calculation in the card's declared language; the browser only places, slices, filters, and draws engine-exported results.
 - **A study is a folder of cards.** `engine/inputs/`, `engine/definitions/`, `engine/calculations/`, and `engine/outputs/` declare what a study reads, means, computes, and shows. The same reader can load a different study; the cashflow fixture in `tests/studies/cashflow/` demonstrates that the kernel is not limited to actuarial work.
-- **The app is the product.** The app and its exported bundle are shipped together as one self-contained HTML artifact. A local server supports fresh runs and saved records. No separate Experience Investigation Dashboard, workbook, or second app is required, and future updates target this app.
 - **Proof belongs to the run.** The internal audit checks completeness, cross-footing, independent repricing, agreement between statistical methods, and byte-identical recomputation. A failed check refuses the build rather than exporting a questionable result.
 - **Reproduction is a witness.** The reproducibility gate recomputes the shipped study and requires the current engine to reproduce the published record at its printed rounding. A separate bundle check proves that the served app carries the engine's current snapshot.
 - **Records do not disappear.** Inputs are hashed, saved records are immutable, and sign-off is bound to the record that was actually run. History is preserved instead of overwritten.
