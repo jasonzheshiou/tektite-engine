@@ -131,7 +131,7 @@ receipt — the published-frames tie then decides whether the new answer still t
 | `data/reports/` | the saved-record store (previous section) |
 | `docs/ae_app_guide/` | the human guide: `index.html`, `films.html`, all films + captions |
 | `docs/engine-laws.md` | the full contract, written as enforceable law |
-| `AE_excel_process.xlsx` | the same A/E process as an Excel workbook — the spreadsheet world the engine reproduces card-by-card |
+| `benchmarks/ae_excel_process/` | the same A/E process as an Excel workbook (`AE_excel_process.xlsx`) — the spreadsheet world the engine reproduces card-by-card |
 | `requirements.txt`, `LICENSE` | pins and MIT terms |
 
 ## Develop
