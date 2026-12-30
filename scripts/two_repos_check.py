@@ -2,7 +2,7 @@
 """Two repos, one body — the A/E study and its canonical twin must never drift.
 
 The canonical twin is https://github.com/jasonzheshiou/tektite-engine, checked
-out beside this repo (default: /run/media/jason/New Volume/tektite-engine-sync,
+out beside this repo (default: /run/media/jason/New Volume/GitHub_Projects/tektite-engine,
 override with TEKTITE_SIBLING). This gate compares every curated path — the
 engine, the scripts, the built app, the requirements pins — byte for byte, in
 both directions, and fails on any difference or any one-sided file.
@@ -18,7 +18,7 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SIBLING = Path(os.environ.get("TEKTITE_SIBLING", "/run/media/jason/New Volume/tektite-engine-sync"))
+SIBLING = Path(os.environ.get("TEKTITE_SIBLING", "/run/media/jason/New Volume/GitHub_Projects/tektite-engine"))
 
 # the curated contract: what this study owes its canonical twin, and nothing more
 # (README.md differs on purpose; film media, Source docs and mortality benchmarks stay out)
