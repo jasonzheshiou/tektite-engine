@@ -20,14 +20,14 @@ const frameHref = (d, key) => {
 
 export function ReportDoor({ bundle, hash, runApi }) {
   const arg = (hash.split("/")[1] || "").split("?")[0];
-  const [st, setSt] = useState({ loading: true, shown: null, rec: null, note: null, local: false });
+  const [st, setSt] = useState({ loading: true, shown: null, rec: null, note: null, local: false, shipped: false });
 
   useEffect(() => {
     let live = true;
     (async () => {
-      let recs = [], latest = null, reachable = false;
+      let recs = [], latest = null, reachable = false, shipped = false;
       const j = await sharedLatest();
-      if (j) { reachable = true; recs = j.reports; latest = j.latest; }
+      if (j) { reachable = !j.shipped; shipped = !!j.shipped; recs = j.reports; latest = j.latest; }
       else { recs = readRuns(); latest = localLatest(); }
       const wantId = arg || latest || null;
       const rec = wantId ? recs.find((r) => r.id === wantId) : null;
@@ -35,7 +35,7 @@ export function ReportDoor({ bundle, hash, runApi }) {
       if (!rec) {
         // Nothing published at this address: show the shipped build and SAY so — never pretend
         // the shipped build was published, and never open a different run silently (D-057).
-        setSt({ loading: false, shown: bundle, rec: null, local: !reachable,
+        setSt({ loading: false, shown: bundle, rec: null, local: !reachable && !shipped, shipped,
           note: arg ? `no run with that address is in the ${reachable ? "shared store" : "browser’s store"} — showing the shipped build instead`
                     : "nothing has been published yet — showing the shipped build; press ▶ run it to produce a run" });
         return;
@@ -43,10 +43,10 @@ export function ReportDoor({ bundle, hash, runApi }) {
       try {
         const b = await openReportBundle(rec);
         if (!live) return;
-        setSt({ loading: false, shown: b, rec, local: !reachable,
+        setSt({ loading: false, shown: b, rec, local: !reachable && !shipped, shipped,
           note: arg && arg !== latest ? `an archived run opened by its own address` : null });
       } catch (e) {
-        if (live) setSt({ loading: false, shown: bundle, rec: null, local: !reachable,
+        if (live) setSt({ loading: false, shown: bundle, rec: null, local: !reachable && !shipped, shipped,
           note: `that run could not be opened (${String((e && e.message) || e).slice(0, 80)}) — showing the shipped build instead` });
       }
     })();
@@ -107,7 +107,8 @@ export function ReportDoor({ bundle, hash, runApi }) {
       </div>
 
       {st.rec && <p className="om-report-how">showing published run <b>{st.rec.name}</b> · saved {st.rec.saved_at}
-        {st.local ? " — the latest pointer here is browser-local: no shared store is reachable, so other browsers may see a different latest" : null}</p>}
+        {st.local ? " — the latest pointer here is browser-local: no shared store is reachable, so other browsers may see a different latest" : null}
+        {st.shipped ? " — this is the store shipped inside this file: every reader of this copy sees the same record, signed the same way; stamping or republishing takes the study server" : null}</p>}
       {st.note && <p className="om-report-how note">{st.note}</p>}
 
       <div className={"om-report-verdict " + (verdict && verdict.tone === "down" ? "down" : "up")}>

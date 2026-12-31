@@ -226,7 +226,7 @@ export async function sharedReportList(seedBundle) {
   try {
     const r = await fetch("/api/reports", { cache: "no-store" });
     const j = await r.json();
-    if (!r.ok || !Array.isArray(j.reports)) return null;
+    if (!r.ok || !Array.isArray(j.reports)) return shippedFallback();
     let list = j.reports;
     localStorage.setItem(SHARED_KEY, "1"); localStorage.setItem(RUNS_KEY, JSON.stringify(list));
     if (seedBundle && !list.some((x) => x.id === "baseline")) {
@@ -235,7 +235,39 @@ export async function sharedReportList(seedBundle) {
       if (put.reports) list = put.reports;
     }
     return list;
-  } catch { localStorage.removeItem(SHARED_KEY); return null; }
+  } catch { return shippedFallback(); }
+}
+
+export function shippedStore() {
+  // The store THIS file shipped: export_react_snapshot bakes the shipped baseline plus
+  // the published run (stamp and all) and build.mjs gzips those bytes in beside the
+  // bundle. Reading them invents nothing — opening one still re-hashes the bytes against
+  // the store's own pin, the same law as the shared store.
+  try {
+    const raw = window.__OM_STORE__;
+    if (!raw) return null;
+    const bin = atob(raw);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const j = JSON.parse(new TextDecoder().decode(ungzip(bytes)));
+    return j && Array.isArray(j.reports) ? j : null;
+  } catch { return null; }
+}
+
+async function shippedFallback() {
+  // No shared store answered. The shipped copy is the honest second answer — read-only:
+  // SHARED_KEY is not set, so saving or stamping from this page still says “offline”
+  // in words instead of pretending the world will see it. RUNS_KEY gets the same
+  // mirror the shared path writes, so record views (Sign off especially) find the
+  // record they were opened from; a remove clears the mirror only — reopening the
+  // picker re-reads the shipped bytes, because those cannot be deleted.
+  const s = shippedStore();
+  if (s) {
+    try { if (!localStorage.getItem(RUNS_KEY)) localStorage.setItem(RUNS_KEY, JSON.stringify(s.reports)); } catch { /* private mode */ }
+    return s.reports;
+  }
+  try { localStorage.removeItem(SHARED_KEY); } catch { /* private mode */ }
+  return null;
 }
 
 export async function openReportBundle(r) {
@@ -304,10 +336,17 @@ export async function sharedLatest() {
   try {
     const r = await fetch("/api/reports", { cache: "no-store" });
     const j = await r.json();
-    if (!r.ok) return null;
+    if (!r.ok) return shippedLatest();
     localStorage.setItem(SHARED_KEY, "1");
     return { latest: j.latest || null, reports: Array.isArray(j.reports) ? j.reports : [] };
-  } catch { return null; }
+  } catch { return shippedLatest(); }
+}
+
+function shippedLatest() {
+  // The published pointer shipped inside this file. Flagged shipped:true so Door A says
+  // “the store published in this file” rather than implying a live shared store.
+  const s = shippedStore();
+  return s ? { latest: s.latest || null, reports: s.reports, shipped: true } : null;
 }
 
 // D-877: a sign-off counts when it travels on the run record. The approval is written onto the
