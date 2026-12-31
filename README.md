@@ -4,7 +4,7 @@
 
 Tektite Engine is a **general-purpose, auditable calculation engine** supporting multiple calculation languages for building apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The Actuarial AI agent assisted Life Insurance Experience Study in this checkout is a demonstration of the engine in use, not the definition of the product.
 
-[Open the live app](https://jasonzheshiou.com/tektite-engine) · [Read the guide](https://jasonzheshiou.com/tektite-engine#/guide) · [Read the engine laws](docs/engine-laws.md)
+[Open the live app](https://jasonzheshiou.com/tektite-engine-app) · [Read the guide](https://jasonzheshiou.com/tektite-engine-app#/guide) · [Read the engine laws](docs/engine-laws.md)
 
 ## Intent principle
 
@@ -53,7 +53,7 @@ Tektite Engine is a **general-purpose, auditable calculation engine** supporting
 
 ### Try the hosted app
 
-Open <https://jasonzheshiou.com/tektite-engine> — no install. The static shell is also in `react_port/dist/index.html`; the local server enables runs and saved records.
+Open <https://jasonzheshiou.com/tektite-engine-app> — no install. The static shell is also in `react_port/dist/index.html`; the local server enables runs and saved records.
 
 ### Run it locally
 
