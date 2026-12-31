@@ -1,6 +1,6 @@
 # Tektite Engine
 
-**A calculation engine that proves its own numbers.**
+**An auditable calculation engine that shows its work.**
 
 Tektite Engine is a **general-purpose, auditable calculation engine** supporting multiple calculation languages for building apps whose results can be traced, audited, and reproduced. The engine computes; the app presents. The Actuarial AI agent assisted Life Insurance Experience Study in this checkout is a demonstration of the engine in use, not the definition of the product.
 
